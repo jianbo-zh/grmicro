@@ -1,0 +1,69 @@
+syntax = "proto2";
+
+package common.iproto;
+option go_package = "git.grandrace.cn/iproto/ipark/v3/common;common";
+
+enum ChassisMode {
+  COMPLETE_MANUAL = 0;  // human drive
+  COMPLETE_AUTO_DRIVE = 1;
+  AUTO_STEER_ONLY = 2;  // only steer
+  AUTO_SPEED_ONLY = 3;  // include throttle and brake
+  EMERGENCY_MODE = 4;
+}
+enum ChassisGear {
+  GEAR_NEUTRAL = 0;
+  GEAR_DRIVE = 1;
+  GEAR_REVERSE = 2;
+  GEAR_PARKING = 3;
+  GEAR_LOW = 4;
+  GEAR_INVALID = 5;
+  GEAR_NONE = 6;
+}
+enum DrivingState {
+  // _MANUAL: human drive(joystick control, etc.)
+  // _AUTO: auto drive
+  // _REMOTE: remote drive(g29, mobile phone, pad, etc.)
+  // _FAULT: some err happens
+  // 0b0000000: bootup
+  // 0b______1: operation
+  // 0b_____1_: maintenance
+  // 0b____1__: _lock
+  // 0b___1___: _manual
+  // 0b__1____: _auto
+  // 0b_1_____: _remote
+  // 0b1______: _fault
+  // 0b0000101: operation_lock
+  // 0b0001001: operation_manual
+  // 0b0010001: operation_auto
+  // 0b1000001: operation_fault
+  // 0b0000110: maintenance_lock
+  // 0b0001010: maintenance_manual
+  // 0b0010010: maintenance_auto
+  // 0b0100010: maintenance_remote
+  // 0b1000010: maintenance_fault
+
+  OPERATION = 1;
+  MAINTENANCE = 2;
+
+  MODE = 3;
+
+  LOCK = 4;
+  MANUAL = 8;
+  AUTO = 16;
+  REMOTE = 32;
+  FAULT = 64;
+
+  STATE = 124;
+
+  UNKNOWN_STATE = -1;
+  BOOTUP = 0;
+  OPERATION_LOCK = 5;
+  OPERATION_MANUAL = 9;
+  OPERATION_AUTO = 17;
+  OPERATION_FAULT = 65;
+  MAINTENANCE_LOCK = 6;
+  MAINTENANCE_MANUAL = 10;
+  MAINTENANCE_AUTO = 18;
+  MAINTENANCE_REMOTE = 34;
+  MAINTENANCE_FAULT = 66;
+}

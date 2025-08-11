@@ -1,0 +1,114 @@
+syntax = "proto2";
+
+package common_component.common_alarm;
+option go_package = "parkdata/v2;v2";
+
+message AlarmInfo {
+  enum Type {
+    ALARM_OCCUR = 0;
+    ALARM_RECOVER = 1;
+    ALARM_EVENT = 2;
+  }
+  enum Level {
+    INFO = 0;
+    WARNNING = 1;
+    ERROR = 2;
+    FAULT = 3;
+  }
+  enum Ignore {
+    NOT_IGNORE = 0;
+    IGNORE_ONCE = 1;
+    IGNORE_REPEATED = 2;
+  }
+  enum Effect {
+    EFFECT_NOTHING = 0;
+    EFFECT_MANUAL = 1;
+    EFFECT_AUTO = 2;
+    EFFECT_REMOTE = 4;
+    EFFECT_MANUAL_AUTO = 3;
+    EFFECT_MANUAL_REMOTE = 5;
+    EFFECT_AUTO_REMOTE = 6;
+    EFFECT_MANUAL_AUTO_REMOTE = 7;
+  }
+  message Detail {
+    optional string module_name = 1; // 数据来源模块
+    // 这是告警数据更新时间，精度到ns
+    optional uint64 uuid = 2;
+    optional Type type = 3;
+    optional Level level = 4;
+    optional Ignore can_ignore = 5;
+    optional Effect effect_state = 6;
+    optional string des = 7;
+  }
+  optional uint32 id = 1;
+  // 关联告警，为下游告警，即关联告警的产生会直接导致本告警的产生
+  repeated uint32 associated_ids = 2;
+  optional Detail detail = 3;
+}
+
+// 算法端使用
+// 返回
+message AlarmRes {
+  optional uint32 id = 1;
+  optional uint64 uuid = 2;
+}
+// end 算法端使用
+
+// 算法端使用
+// 模块心跳请求
+message AliveData {
+  // 这是心跳请求更新时间，精度到ns
+  optional uint64 uuid = 1;
+  repeated uint32 enable_id = 2;
+}
+// end 算法端使用
+
+message IgnoreAlarm {
+  enum TakeEffective {
+    NOT_EFFECTIVE = 0;
+    SINGLE_EFFECTIVE = 1;
+    LONGTERM_EFFECTIVE = 2;
+  }
+  optional uint32 id_begin = 1 [ default = 65535 ];
+  optional uint32 id_end = 2 [ default = 65535 ];
+  optional TakeEffective effective = 3 [ default = SINGLE_EFFECTIVE ];
+  repeated uint32 except_ids = 4;
+};
+
+message SelfChecking {
+  // 算法端使用
+  enum SupportType {
+    CAN_NOT = 0;
+    CAN_MANUAL = 1;
+    CAN_AUTO = 2;
+    CAN_REMOTE = 4;
+    CAN_MANUAL_AUTO = 3;
+    CAN_MANUAL_REMOTE = 5;
+    CAN_AUTO_REMOTE = 6;
+    CAN_MANUAL_AUTO_REMOTE = 7;
+  }
+  optional SupportType support_state = 1;
+  // end 算法端使用
+  repeated AlarmInfo effect_alarms = 2;
+  // key表示精简展示的id，value表示可忽略的id,用/分隔2级id，3级以后用->表示层级关系，用,分隔
+  map<uint32, string> associated_alarms = 3;
+};
+
+// 模块状态通知
+message ModulesStatus {
+  enum Status {
+    ALIVE = 0;
+    DIED = 1;
+    ALARM = 2;
+    BOOTUP = 3;
+  }
+  message ModulesInfo {
+    optional uint32 start_id = 1;
+    optional uint32 end_id = 2;
+    optional Status status = 3;
+  }
+  // 算法端使用
+  optional bool all_process_ok = 1;
+  // end 算法端使用
+  map<string, ModulesInfo> hmi_modules = 2;
+};

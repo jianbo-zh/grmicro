@@ -1,0 +1,166 @@
+syntax = "proto3";
+
+package common.media;
+option go_package = "git.grandrace.cn/iproto/ipark/v3/media;media";
+
+//枚举，音频流使用类型。
+enum StreamUsage {
+    STREAM_USAGE_UNKNOWN             =0; 	//未知类型。
+    STREAM_USAGE_MUSIC               =1;	//音乐。
+    STREAM_USAGE_VOICE_COMMUNICATION =2;    //VoIP语音通话。
+    STREAM_USAGE_VOICE_ASSISTANT     =3;	//语音播报。
+    STREAM_USAGE_ALARM               =4;	//报警、闹钟。
+    STREAM_USAGE_VOICE_MESSAGE       =5;	//语音消息。
+    STREAM_USAGE_RINGTONE            =6; 	//铃声。
+    STREAM_USAGE_NOTIFICATION        =7; 	//通知。
+    STREAM_USAGE_ACCESSIBILITY       =8; 	//无障碍。
+    STREAM_USAGE_MOVIE               =9; 	//电影或视频。
+    STREAM_USAGE_GAME                =10; 	//游戏。
+    STREAM_USAGE_AUDIOBOOK           =11;	//有声读物（包括听书、相声、评书）、听新闻、播客等。
+    STREAM_USAGE_NAVIGATION          =12;	//导航。
+    STREAM_USAGE_VIDEO_COMMUNICATION =13; 	//VoIP视频通话。
+}
+//枚举，可获取的设备种类。
+enum DeviceUsage{
+    MEDIA_OUTPUT_DEVICES 	=0;// 	媒体输出设备。
+    MEDIA_INPUT_DEVICES 	=1;// 	媒体输入设备。
+    ALL_MEDIA_DEVICES 	    =2;// 	所有媒体设备。
+    CALL_OUTPUT_DEVICES 	=3;// 	通话输出设备。
+    CALL_INPUT_DEVICES 	    =4;// 	通话输入设备。
+    ALL_CALL_DEVICES 	    =5;// 	所有通话设备。
+}
+
+//枚举，设备角色。
+enum DeviceRole{
+    INPUT_DEVICE 	=0;// 	输入设备角色。
+    OUTPUT_DEVICE 	=1;// 	输出设备角色。
+}
+//枚举，设备类型。
+enum DeviceType{
+    INVALID 	        =0;// 	无效设备。
+    EARPIECE 	        =1;// 	听筒。
+    SPEAKER 	        =2;// 	扬声器。
+    WIRED_HEADSET 	    =3;// 	有线耳机，带麦克风。
+    WIRED_HEADPHONES 	=4;// 	有线耳机，无麦克风。
+    MIC 	            =15;// 	麦克风。
+    USB_HEADSET 	    =22;// 	USB耳机，带麦克风。
+    DEFAULT 	        =1000;//默认设备类型。
+}
+
+
+
+
+//枚举，音频状态。
+enum AudioState{
+    STATE_INVALID   =0;// 	无效状态。
+    STATE_NEW       =1;// 	创建新实例状态。
+    STATE_PREPARED 	=2;// 	准备状态。
+    STATE_RUNNING 	=3;// 	运行状态。
+    STATE_STOPPED 	=4;// 	停止状态。
+    STATE_RELEASED 	=5;// 	释放状态。
+    STATE_PAUSED 	=6;// 	暂停状态。
+}
+//枚举，中断类型。
+enum InterruptType{
+    INTERRUPT_TYPE_BEGIN 	=0;// 	音频播放中断事件开始。
+    INTERRUPT_TYPE_END 	    =1;// 	音频播放中断事件结束。
+}
+//枚举，音频打断类型。
+enum InterruptForceType{
+    INTERRUPT_FORCE 	=0;// 	强制打断类型，即具体操作已由系统强制执行。
+    INTERRUPT_SHARE 	=1;// 	共享打断类型，即系统不执行具体操作，通过InterruptHint提示并建议应用操作，应用可自行决策下一步处理方式。
+}
+
+//枚举，中断提示。
+//当用户监听到音频中断（即收到InterruptEvent事件）时，将获取此信息。
+//此类型表示根据焦点策略，当前需要对音频流的具体操作（如暂停、调整音量等）。
+enum InterruptHint{
+    INTERRUPT_HINT_NONE 	=0;// 	无提示。
+    INTERRUPT_HINT_RESUME 	=1;//   提示音频恢复，应用可主动触发开始渲染或开始采集的相关操作。此操作无法由系统强制执行，其对应的InterruptForceType一定为INTERRUPT_SHARE类型。
+    INTERRUPT_HINT_PAUSE 	=2;//	提示音频暂停，暂时失去音频焦点。后续待焦点可用时，会出现INTERRUPT_HINT_RESUME事件。
+    INTERRUPT_HINT_STOP 	=3;// 	提示音频停止，彻底失去音频焦点。
+    INTERRUPT_HINT_DUCK 	=4;// 	提示音频躲避开始，音频降低音量播放，而不会停止。
+    INTERRUPT_HINT_UNDUCK 	=5;// 	提示音量躲避结束，音频恢复正常音量。
+}
+
+//播放中断时，应用接收的中断事件。
+message InterruptEvent{
+    InterruptType   eventType    =1;//	 	 	中断事件类型，开始或是结束。
+    InterruptForceType forceType =2;// 	 	    操作是由系统执行或是由应用程序执行。
+    InterruptHint hintType       =3;// 	 	 	中断提示。
+}
+//音量改变时，应用接收的事件。
+message VolumeEvent{
+    StreamUsage volumeType =1;// 	 		音量流类型。
+    int32 volume 	           =2;// 		音量等级，可设置范围通过getMinVolume和getMaxVolume获取。
+    bool updateUi       =3;// 	  	在UI中显示音量变化，true为显示，false为不显示。
+}
+//音频场景
+enum AudioScene{
+    AUDIO_SCENE_DEFAULT 	=0;// 	默认音频场景。
+   
+}
+//枚举， 音频声道。
+enum AudioChannel{
+    CHANNEL_0 	   =0;// 	0单声道。
+    CHANNEL_1 	   =1;// 	单声道。
+    CHANNEL_2 	   =2;// 	双声道。
+    CHANNEL_3      =3;// 	三声道。
+    CHANNEL_4      =4;// 	四声道。
+    CHANNEL_5      =5;// 	五声道。
+    CHANNEL_6      =6;// 	六声道。
+    CHANNEL_7      =7;// 	七声道。
+    CHANNEL_8      =8;// 	八声道。
+    CHANNEL_9      =9;// 	九声道。
+    CHANNEL_10     =10;// 	十声道。
+    CHANNEL_12     =12;// 	十二声道。
+    CHANNEL_14     =14;// 	十四声道。
+    CHANNEL_16     =16;// 	十六声道。
+}
+
+enum AudioEncodingType{
+    ENCODING_TYPE_INVALID 	=0;// 	无效。
+    ENCODING_TYPE_RAW 	    =1;// 	PCM编码
+    ENCODING_TYPE_WAV       =2;//   wav编码
+    ENCODING_TYPE_MP3       =3;//   MP3
+    
+}
+
+//设备属性数组类型，为AudioDeviceDescriptor的数组
+message AudioDeviceDescriptors{
+    repeated AudioDeviceDescriptor list =1; // 设备列表
+}
+
+//描述音频设备。
+message AudioDeviceDescriptor {
+     DeviceRole deviceRole =1;//设备角色。
+    
+     DeviceType 	DeviceType=2;//设备类型。
+    
+     int32 id =3;// 	设备id，唯一。
+    
+     string name=4;	//设备名称。
+    
+     string address=5;//设备地址。
+    
+    repeated int32 sampleRates =6;//	是支持的采样率。
+    
+     int32 channelCounts =7;//支持的通道数。
+    
+     int32 channelMasks=8;//支持的通道掩码。
+    
+     string displayName=9;//	设备显示名。
+    
+    repeated AudioEncodingType encodingTypes=10;//支持的编码类型。
+   
+}
+message DeviceUsageRequest {
+    DeviceUsage usage = 1;
+}
+service Audio {
+    // 获取音频设备列表
+    rpc GetDevices (DeviceUsageRequest) returns (AudioDeviceDescriptors) {}
+   
+    
+    }
+

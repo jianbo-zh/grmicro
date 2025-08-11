@@ -1,0 +1,38 @@
+syntax = "proto2";
+
+package common.iproto;
+option go_package = "git.grandrace.cn/iproto/ipark/v3/parkdata;parkdata";
+
+import "modules/common_msgs/iproto_msgs/cmd_type.proto";
+import "modules/common_msgs/iproto_msgs/header.proto";
+import "modules/common_msgs/iproto_msgs/collect_data.proto";
+
+// 服务器维系两张表 一张车机上报 一张用户操作  当不一致时使用车机信息
+// 环境信息服务
+service ParkData {
+  // 设备登录 保持双向流
+  // 第一次连接带上设备ID,之后携带关键指标信息,同时监听下发指令
+  rpc ReportMeasures(stream common.iproto.CollectData)
+      returns (stream common.iproto.CollectDataReply);
+
+  // 发送请求，流形式
+  rpc SendCmdStream(stream EventMsg) returns (stream EventMsg);
+
+  // 发送请求
+  rpc SendCmd(EventMsg) returns (EventMsg);
+}
+
+// 传输多个参数时使用
+message EventMsg {
+  optional common.iproto.CmdType cmd = 1;
+  optional common.iproto.Header header = 2;
+  message MeasureValue {
+    oneof measure_type {
+      int64 int64_value = 1;
+      double double_value = 2;
+      string string_value = 3;
+      bytes bytes_value = 4;
+    }
+  }
+  map<string, MeasureValue> args = 3;
+}

@@ -1,0 +1,289 @@
+syntax = "proto3";
+
+package jiuyouzx.carmeasure.v1;
+option go_package = "grmicro/pkg/pb/micro/carmeasure/v1;carmeasureV1";
+
+import "google/protobuf/duration.proto";
+
+import "zzz/v1/type.proto";
+import "zzz/v1/coord.proto";
+import "zzz/v1/collect_data.proto";
+
+// CarMeasure 车辆指标
+service CarMeasure {
+    rpc CarSpeed(Device) returns (CarSpeedReply);
+    rpc CarLonLat(Device) returns (CarLonLatReply);
+    rpc CarHeading(Device) returns (CarHeadingReply);
+    rpc CarSupportType(Device) returns (CarSupportTypeReply);
+    rpc CarDrivingState(Device) returns (CarDrivingStateReply);
+    rpc CarRemainingPower(Device) returns (CarRemainingPowerReply);
+    rpc CarInRoad(Device) returns (CarInRoadReply);
+    rpc CarLoad(Device) returns (CarLoadReply);
+    rpc CarEstop(Device) returns (CarEstopReply);
+    rpc CarSupportAuto(Device) returns (CarSupportAutoReply);
+    rpc CarMeasure(CarMeasureRequest) returns (CarMeasureReply);
+    rpc CarMeasures(CarMeasuresRequest) returns (CarMeasuresReply);
+    rpc CarPowerEstimate(Device) returns (CarPowerEstimateReply);
+
+    rpc MetricModuleStatus(Device) returns (MetricModuleStatusReply);
+    rpc MetricBatData(Device) returns (MetricBatDataReply);
+    rpc MetricChassisData(Device) returns (MetricChassisDataReply);
+    rpc MetricGpsData(Device) returns (MetricGpsDataReply);
+    rpc MetricGpsStatus(Device) returns (MetricGpsStatusReply);
+    rpc MetricGuardianData(Device) returns (MetricGuardianDataReply);
+    rpc MetricFenceData(Device) returns (MetricFenceDataReply);
+    rpc MetricFenceId(Device) returns (MetricFenceIdReply);
+    rpc MetricUltrasonicData(Device) returns (MetricUltrasonicDataReply);
+    rpc MetricLocalizationData(Device) returns (MetricLocalizationDataReply);
+    rpc MetricPerceptionObstacles(Device) returns (MetricPerceptionObstaclesReply);
+    rpc MetricSysInfo(Device) returns (MetricSysInfoReply);
+
+    rpc EventAlarmReport(Device) returns (EventAlarmReportReply);
+    rpc EventAlarmSupport(Device) returns (EventAlarmSupportReply);
+    rpc EventChassisState(Device) returns (EventChassisStateReply);
+    rpc EventChassisError(Device) returns (EventChassisErrorReply);
+    rpc EventEmergencyBrake(Device) returns (EventEmergencyBrakeReply);
+    rpc EventCurrentVersion(Device) returns (EventCurrentVersionReply);
+    rpc EventResourceProgress(Device) returns (EventResourceProgressReply);
+    rpc EventSolType(Device) returns (EventSolTypeReply);
+    rpc EventGuardianStatus(Device) returns (EventGuardianStatusReply);
+    rpc EventVoiceAnnouncements(Device) returns (EventVoiceAnnouncementsReply);
+    rpc EventPInCarDetect(Device) returns (EventPInCarDetectReply);
+    rpc EventLocatedType(Device) returns (EventLocatedTypeReply);
+    rpc EventAutoPhase(Device) returns (EventAutoPhaseReply);
+    rpc EventVehicleState(Device) returns (EventVehicleStateReply);
+    rpc EventPowerOn(Device) returns (EventPowerOnReply);
+    rpc EventNearbyPOI(Device) returns (EventNearbyPOIReply);
+    rpc EventUOCState(Device) returns (EventUOCStateReply);
+}
+
+message Device {
+    string device_id = 1;
+}
+
+message CarSpeedReply {
+    uint64 uuid = 1;
+    float speed = 2;
+}
+
+message CarLonLatReply {
+    uint64 uuid = 1;
+    jiuyouzx.zzz.v1.Coord coord = 2;
+}
+
+message CarHeadingReply {
+    uint64 uuid = 1;
+    float heading = 2;
+}
+
+message CarSupportTypeReply {
+    uint64 uuid = 1;
+    int32 support_type = 2;
+}
+
+message CarDrivingStateReply {
+    uint64 uuid = 1;
+    int32 vehicle_state = 2;
+}
+
+message CarRemainingPowerReply {
+    uint64 uuid = 1;
+    float soc = 2;
+}
+
+message CarInRoadReply {
+    uint64 uuid = 1;
+    bool in_road = 2;
+}
+
+message CarLoadReply {
+    uint64 uuid = 1;
+    int32 car_load = 2;
+}
+
+message CarEstopReply {
+    uint64 uuid = 1;
+    bool is_estop = 2;
+}
+
+message CarSupportAutoReply {
+    uint64 uuid = 1;
+    bool is_support = 2;
+}
+
+message CarMeasureRequest {
+    string device_id = 2;
+    string key = 3;
+}
+
+message CarMeasureReply {
+    map<string,jiuyouzx.zzz.v1.Value> measure = 1;
+}
+
+message CarMeasuresRequest {
+    string device_id = 2;
+    repeated string keys = 3;
+}
+
+message CarMeasuresReply {
+    message Measure {
+        map<string,jiuyouzx.zzz.v1.Value> measure = 1;
+    }
+    map<string,Measure> measures = 1;
+}
+
+message CarPowerEstimateReply {
+    google.protobuf.Duration one_percent_duration = 1;
+    google.protobuf.Duration one_percent_parking_duration = 2;
+    google.protobuf.Duration one_percent_moving_duration = 3;
+    float one_percent_moving_mileage = 4;
+    float remaining_power = 5;
+    google.protobuf.Duration remaining_duration = 6;
+    float remaining_mileage = 7;
+}
+
+message MetricModuleStatusReply {
+    jiuyouzx.zzz.v1.CollectData.Common common = 1;
+    jiuyouzx.zzz.v1.CollectData.Metric_ModuleStatus data = 2;
+}
+
+message MetricBatDataReply {
+    jiuyouzx.zzz.v1.CollectData.Common common = 1;
+    jiuyouzx.zzz.v1.CollectData.Metric_BatData data = 2;
+}
+
+message MetricChassisDataReply {
+    jiuyouzx.zzz.v1.CollectData.Common common = 1;
+    jiuyouzx.zzz.v1.CollectData.Metric_ChassisData data = 2;
+}
+
+message MetricGpsDataReply {
+    jiuyouzx.zzz.v1.CollectData.Common common = 1;
+    jiuyouzx.zzz.v1.CollectData.Metric_GpsData data = 2;
+}
+
+message MetricGpsStatusReply {
+    jiuyouzx.zzz.v1.CollectData.Common common = 1;
+    jiuyouzx.zzz.v1.CollectData.Metric_GpsStatus data = 2;
+}
+
+message MetricGuardianDataReply {
+    jiuyouzx.zzz.v1.CollectData.Common common = 1;
+    jiuyouzx.zzz.v1.CollectData.Metric_GuardianData data = 2;
+}
+
+message MetricFenceDataReply {
+    jiuyouzx.zzz.v1.CollectData.Common common = 1;
+    jiuyouzx.zzz.v1.CollectData.Metric_FenceData data = 2;
+}
+
+message MetricFenceIdReply {
+    jiuyouzx.zzz.v1.CollectData.Common common = 1;
+    jiuyouzx.zzz.v1.CollectData.Metric_FenceId data = 2;
+}
+
+message MetricUltrasonicDataReply {
+    jiuyouzx.zzz.v1.CollectData.Common common = 1;
+    jiuyouzx.zzz.v1.CollectData.Metric_UltrasonicData data = 2;
+}
+
+message MetricLocalizationDataReply {
+    jiuyouzx.zzz.v1.CollectData.Common common = 1;
+    jiuyouzx.zzz.v1.CollectData.Metric_LocalizationData data = 2;
+}
+
+message MetricPerceptionObstaclesReply {
+    jiuyouzx.zzz.v1.CollectData.Common common = 1;
+    jiuyouzx.zzz.v1.CollectData.Metric_PerceptionObstacles data = 2;
+}
+
+message MetricSysInfoReply {
+    jiuyouzx.zzz.v1.CollectData.Common common = 1;
+    jiuyouzx.zzz.v1.CollectData.Metric_SysInfo data = 2;
+}
+
+message EventAlarmReportReply {
+    jiuyouzx.zzz.v1.CollectData.Common common = 1;
+    jiuyouzx.zzz.v1.CollectData.Event_AlarmReport data = 2;
+}
+
+message EventAlarmSupportReply {
+    jiuyouzx.zzz.v1.CollectData.Common common = 1;
+    jiuyouzx.zzz.v1.CollectData.Event_AlarmSupport data = 2;
+}
+
+message EventChassisStateReply {
+    jiuyouzx.zzz.v1.CollectData.Common common = 1;
+    jiuyouzx.zzz.v1.CollectData.Event_ChassisState data = 2;
+}
+
+message EventChassisErrorReply {
+    jiuyouzx.zzz.v1.CollectData.Common common = 1;
+    jiuyouzx.zzz.v1.CollectData.Event_ChassisError data = 2;
+}
+
+message EventEmergencyBrakeReply {
+    jiuyouzx.zzz.v1.CollectData.Common common = 1;
+    jiuyouzx.zzz.v1.CollectData.Event_EmergencyBrake data = 2;
+}
+
+message EventCurrentVersionReply {
+    jiuyouzx.zzz.v1.CollectData.Common common = 1;
+    jiuyouzx.zzz.v1.CollectData.Event_CurrentVersion data = 2;
+}
+
+message EventResourceProgressReply {
+    jiuyouzx.zzz.v1.CollectData.Common common = 1;
+    jiuyouzx.zzz.v1.CollectData.Event_ResourceProgress data = 2;
+}
+
+message EventSolTypeReply {
+    jiuyouzx.zzz.v1.CollectData.Common common = 1;
+    jiuyouzx.zzz.v1.CollectData.Event_SolType data = 2;
+}
+
+message EventGuardianStatusReply {
+    jiuyouzx.zzz.v1.CollectData.Common common = 1;
+    jiuyouzx.zzz.v1.CollectData.Event_GuardianStatus data = 2;
+}
+
+message EventVoiceAnnouncementsReply {
+    jiuyouzx.zzz.v1.CollectData.Common common = 1;
+    jiuyouzx.zzz.v1.CollectData.Event_VoiceAnnouncements data = 2;
+}
+
+message EventPInCarDetectReply {
+    jiuyouzx.zzz.v1.CollectData.Common common = 1;
+    jiuyouzx.zzz.v1.CollectData.Event_PInCarDetect data = 2;
+}
+
+message EventLocatedTypeReply {
+    jiuyouzx.zzz.v1.CollectData.Common common = 1;
+    jiuyouzx.zzz.v1.CollectData.Event_LocatedType data = 2;
+}
+
+message EventAutoPhaseReply {
+    jiuyouzx.zzz.v1.CollectData.Common common = 1;
+    jiuyouzx.zzz.v1.CollectData.Event_AutoPhase data = 2;
+}
+
+message EventVehicleStateReply {
+    jiuyouzx.zzz.v1.CollectData.Common common = 1;
+    jiuyouzx.zzz.v1.CollectData.Event_VehicleState data = 2;
+}
+
+message EventPowerOnReply {
+    jiuyouzx.zzz.v1.CollectData.Common common = 1;
+    jiuyouzx.zzz.v1.CollectData.Event_PowerOn data = 2;
+}
+
+message EventNearbyPOIReply {
+    jiuyouzx.zzz.v1.CollectData.Common common = 1;
+    jiuyouzx.zzz.v1.CollectData.Event_NearbyPOI data = 2;
+}
+
+message EventUOCStateReply {
+    jiuyouzx.zzz.v1.CollectData.Common common = 1;
+    jiuyouzx.zzz.v1.CollectData.Event_UOCState data = 2;
+}
+

@@ -1,0 +1,34 @@
+syntax = "proto2";
+
+package common.iproto;
+option go_package = "git.grandrace.cn/iproto/ipark/v3/perception;perception";
+
+enum UIObstacleType {
+  UNKNOWN = 0;
+  UNKNOWN_MOVABLE = 1;
+  UNKNOWN_UNMOVABLE = 2;
+  PEDESTRIAN = 3;  // Pedestrian, usually determined by moving behavior.
+  BICYCLE = 4;     // bike, motor bike
+  VEHICLE = 5;     // Passenger car or truck.
+};
+
+message UIPerceptionObstacle {
+  optional uint32 id = 1;
+  optional UIObstacleType type = 2;
+  optional double px = 3; // utm 
+  optional double py = 4;
+  optional double pz = 5;
+  optional double spd_x = 6;
+  optional double spd_y = 7;
+  optional double spd_z = 8;
+  optional double dir_x = 9;
+  optional double dir_y = 10;
+  optional double dir_z = 11;
+  optional double distance = 12;  // 与当前车辆的距离（米）
+  optional double azimuth = 13;   // 方位角（度，0-360，正北为0）
+};
+
+// 感知障碍物
+message UIPerceptionObstacles {
+  repeated UIPerceptionObstacle obstacles = 1;
+};

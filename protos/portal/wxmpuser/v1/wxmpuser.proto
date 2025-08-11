@@ -1,0 +1,1587 @@
+syntax = "proto3";
+
+package jiuyouzx.wxmpuser.v1;
+option go_package = "grmicro/pkg/pb/portal/wxmpuser/v1;wxmpuserV1";
+
+import "google/api/annotations.proto";
+// import "google/protobuf/empty.proto";
+import "openapi/v3/annotations.proto";
+
+import "zzz/v1/poi.proto";
+import "zzz/v1/coord.proto";
+
+// 小程序用户端
+service Applet {
+
+  // 授权登录接口
+  rpc Login(LoginRequest) returns (LoginReply) {
+    option (openapi.v3.operation) = {
+      summary : "微信登录"
+    };
+    option (google.api.http) = {
+      post : "/applet/login",
+      body : "*"
+    };
+  }
+
+  // 会员信息
+  rpc GetUser(GetUserRequest) returns (GetUserReply) {
+    option (openapi.v3.operation) = {
+      summary : "个人中心 - 信息"
+    };
+    option (google.api.http) = {
+      get : "/applet/user"
+    };
+  }
+
+  // 获取微信手机号
+  rpc GetUserPhoneNumber(GetUserPhoneNumberRequest) returns (GetUserPhoneNumberReply) {
+    option (openapi.v3.operation) = {
+      summary : "个人中心 - 微信手机号"
+    };
+    option (google.api.http) = {
+      get : "/applet/user/phone",
+    };
+  }
+
+  // 会员信息
+  rpc UpdateUser(UpdateUserRequest) returns (UpdateUserReply) {
+    option (openapi.v3.operation) = {
+      summary : "个人中心 - 更新"
+    };
+    option (google.api.http) = {
+      post : "/applet/user"
+      body : "*"
+    };
+  }
+
+  // 上传头像
+  rpc UploadAvatar(UploadAvatarRequest) returns (UploadAvatarReply) {
+    option (openapi.v3.operation) = {
+      summary : "个人中心 - 修改头像"
+    };
+    option (google.api.http) = {
+      post : "/applet/headimage/upload"
+      body : "*"
+    };
+  }
+
+  // 景区列表接口
+  rpc GetScenicAreas(GetScenicAreasRequest) returns (GetScenicAreasReply) {
+    option (openapi.v3.operation) = {
+      summary : "景区列表"
+    };
+    option (google.api.http) = {
+      get : "/applet/scenicareas/list"
+    };
+  }
+
+  // 景区地图接口（poi列表）
+  rpc GetScenicAreaMap(GetScenicAreaMapRequest)
+      returns (GetScenicAreaMapReply) {
+    option (openapi.v3.operation) = {
+      summary : "景区地图"
+    };
+    option (google.api.http) = {
+      get : "/applet/scenicarea/map"
+    };
+  }
+
+  // 车辆运营列表
+  rpc GetCars(GetCarsRequest) returns (GetCarsReply) {
+    option (openapi.v3.operation) = {
+      summary : "车辆列表（运营中）"
+    };
+    option (google.api.http) = {
+      get : "/applet/scenicarea/cars",
+    };
+  };
+
+  // 车辆收费信息（编号、状态、押金、计费）
+  rpc GetCarChargeInfo(GetCarChargeInfoRequest) returns (GetCarChargeInfoReply) {
+    option (openapi.v3.operation) = {
+      summary : "v2.8 - 车辆收费信息"
+    };
+    option (google.api.http) = {
+      get : "/applet/car/info/charge"
+    };
+  }
+
+  // 车辆订单信息（驾驶模式、时长、里程、费用等）
+  rpc GetCarControlInfo(GetCarControlInfoRequest)
+      returns (GetCarControlInfoReply) {
+    option (openapi.v3.operation) = {
+      summary : "车辆操控信息"
+    };
+    option (google.api.http) = {
+      get : "/applet/car/info/control"
+    };
+  }
+
+  // 预约车辆（生成订单，并返回支付凭证）
+  rpc CreateOrder(CreateOrderRequest) returns (CreateOrderReply) {
+    option (openapi.v3.operation) = {
+      summary : "订单相关 - 创建订单"
+    };
+    option (google.api.http) = {
+      post : "/applet/order/create",
+      body : "*",
+    };
+  };
+
+  // 支付押金
+  rpc PayDeposit(PayDepositRequest) returns (PayDepositReply) {
+    option (openapi.v3.operation) = {
+      summary : "订单相关 - 支付押金"
+    };
+    option (google.api.http) = {
+      post : "/applet/order/deposit/pay",
+      body : "*",
+    };
+  };
+
+  // 取消支付押金
+  rpc CancelPayDeposit(CancelPayDepositRequest) returns (CancelPayDepositReply) {
+    option (openapi.v3.operation) = {
+      summary : "订单相关 - 取消支付押金"
+    };
+    option (google.api.http) = {
+      post : "/applet/order/deposit/pay/cancel",
+      body : "*",
+    };
+  };
+
+  // 检查预约支付结果（选型）
+  rpc CheckPayDepositResult(CheckPayDepositResultRequest)
+      returns (CheckPayDepositResultReply) {
+    option (openapi.v3.operation) = {
+      summary : "订单相关 - 验证支付押金结果"
+    };
+    option (google.api.http) = {
+      post : "/applet/order/deposit/pay/check",
+      body : "*",
+    };
+  };
+
+  // 取消订单（开始用车之前）
+  rpc CancelOrder(CancelOrderRequest) returns (CancelOrderReply) {
+    option (openapi.v3.operation) = {
+      summary : "订单相关 - 取消订单"
+    };
+    option (google.api.http) = {
+      get : "/applet/order/cancel"
+    };
+  }
+
+  // 结束用车（结束订单）
+  rpc EndOrder(EndOrderRequest) returns (EndOrderReply) {
+    option (openapi.v3.operation) = {
+      summary : "订单相关 - 结束订单"
+    };
+    option (google.api.http) = {
+      post : "/applet/order/end"
+      body : "*"
+    };
+  }
+
+  // 闪灯寻车？
+  rpc FlashingLight(FlashingLightRequest) returns (FlashingLightReply) {
+    option (openapi.v3.operation) = {
+      summary : "车辆操控 - 闪灯寻车"
+    };
+    option (google.api.http) = {
+      get : "/applet/car/flashinglight"
+    };
+  }
+
+  // 开始用车（开锁）
+  rpc UnlockCar(UnlockCarRequest) returns (UnlockCarReply) {
+    option (openapi.v3.operation) = {
+      summary : "车辆操控 - 开锁用车"
+    };
+    option (google.api.http) = {
+      post : "/applet/car/unlock",
+      body : "*",
+    };
+  };
+
+  // 临时锁车
+  rpc LockCar(LockCarRequest) returns (LockCarReply) {
+    option (openapi.v3.operation) = {
+      summary : "车辆操控 - 临时锁车"
+    };
+    option (google.api.http) = {
+      post : "/applet/car/lock",
+      body : "*",
+    };
+  };
+
+  // SetEndPoint 设置目的地
+  rpc SetEndPoint(SetEndPointRequest) returns (SetEndPointReply) {
+    option (openapi.v3.operation) = {
+      summary : "车辆操控 - 设置目的地"
+    };
+    option (google.api.http) = {
+      post : "/applet/car/endpoint",
+      body : "*",
+    };
+  }
+
+  // 切换自动模式（成功则同时返回路径规划？）
+  rpc AutoDrivingMode(AutoDrivingModeRequest) returns (AutoDrivingModeReply) {
+    option (openapi.v3.operation) = {
+      summary : "车辆操控 - 切换自动驾驶"
+    };
+    option (google.api.http) = {
+      post : "/applet/car/autodriving",
+      body : "*",
+    };
+  };
+
+  // 切换手动模式
+  rpc ManualDrivingMode(ManualDrivingModeRequest)
+      returns (ManualDrivingModeReply) {
+    option (openapi.v3.operation) = {
+      summary : "车辆操控 - 切换手动驾驶"
+    };
+    option (google.api.http) = {
+      post : "/applet/car/manualdriving",
+      body : "*",
+    };
+  };
+
+  // 订单紧急呼救sos
+  rpc EmergencyCall(EmergencyCallRequest) returns (EmergencyCallReply) {
+    option (openapi.v3.operation) = {
+      summary : "紧急呼叫"
+    };
+    option (google.api.http) = {
+      post : "/applet/order/emergencycall",
+      body : "*",
+    };
+  };
+
+  // 订单列表
+  rpc ListOrders(ListOrdersRequest) returns (ListOrdersReply) {
+    option (openapi.v3.operation) = {
+      summary : "订单列表"
+    };
+    option (google.api.http) = {
+      get : "/applet/order/list",
+    };
+  };
+
+  // 订单详情
+  rpc GetOrder(GetOrderRequest) returns (GetOrderReply) {
+    option (openapi.v3.operation) = {
+      summary : "订单详情"
+    };
+    option (google.api.http) = {
+      get : "/applet/order/info",
+    };
+  };
+
+  // 订单统计
+  rpc GetOrderStats(GetOrderStatsRequest) returns (GetOrderStatsReply) {
+    option (openapi.v3.operation) = {
+      summary : "订单统计"
+    };
+    option (google.api.http) = {
+      get : "/applet/order/stats",
+    };
+  };
+
+  // 车辆数据轮询接口
+  rpc PollingData(PollingDataRequest) returns (PollingDataReply) {
+    option (openapi.v3.operation) = {
+      summary : "轮询接口"
+    };
+    option (google.api.http) = {
+      post : "/applet/polling/aggregation",
+      body : "*",
+    };
+  }
+
+  // 意见反馈接口
+  rpc AddFeedback(AddFeedbackRequest) returns (AddFeedbackReply) {
+    option (openapi.v3.operation) = {
+      summary : "意见反馈"
+    };
+    option (google.api.http) = {
+      post : "/applet/feedback",
+      body : "*",
+    };
+  }
+
+  // 景区联系电话
+  rpc GetOperationPhones(GetOperationPhonesRequest) returns (GetOperationPhonesReply) {
+    option (openapi.v3.operation) = {
+      summary : "景区联系电话"
+    };
+    option (google.api.http) = {
+      get : "/applet/scenicarea/phones",
+    };
+  }
+
+  // 评价订单
+  rpc CommentOrder(CommentOrderRequest) returns (CommentOrderReply) {
+    option (openapi.v3.operation) = {
+      summary : "v2.5 - 评价订单"
+    };
+    option (google.api.http) = {
+      post : "/applet/order/review"
+      body : "*"
+    };
+  }
+
+  // 可选站点列表
+  rpc GetOptionalStops(GetOptionalStopsRequest) returns (GetOptionalStopsReply) {
+    option (openapi.v3.operation) = {
+      summary : "yokee - 可选站点列表"
+    };
+    option (google.api.http) = {
+      post : "/applet/shuttle/optional_stops",
+      body : "*"
+    };
+  }
+
+  // 可选班次列表
+  rpc GetOptionalFlights(GetOptionalFlightsRequest) returns (GetOptionalFlightsReply) {
+    option (openapi.v3.operation) = {
+      summary : "yokee - 可选班次列表(改)"
+    };
+    option (google.api.http) = {
+      get : "/applet/shuttle/optional_flights",
+    };
+  }
+
+  // 获取车辆班次详情
+  rpc GetFlightInfo(GetFlightInfoRequest) returns (GetFlightInfoReply) {
+    option (openapi.v3.operation) = {
+      summary : "yokee - 车辆班次详情(改)"
+    };
+    option (google.api.http) = {
+      get : "/applet/shuttle/flight_info",
+    };
+  }
+
+  // 获取车辆行驶轨迹
+  rpc GetFlightTrace(GetFlightTraceRequest) returns (GetFlightTraceReply) {
+    option (openapi.v3.operation) = {
+      summary : "yokee - 车辆班次轨迹"
+    };
+    option (google.api.http) = {
+      get : "/applet/shuttle/flight_trace",
+    };
+  }
+
+  // 获取优惠卷
+  rpc GetCoupons(GetCouponsRequest) returns (GetCouponsReply) {
+    option (openapi.v3.operation) = {
+      summary : "yokee - 优惠卷列表"
+    };
+    option (google.api.http) = {
+      get : "/applet/shuttle/coupons",
+    };
+  }
+
+  // 创建接驳订单
+  rpc CreateFlightOrder(CreateFlightOrderRequest) returns (CreateFlightOrderReply) {
+    option (openapi.v3.operation) = {
+      summary : "yokee - 创建接驳订单(改)"
+    };
+    option (google.api.http) = {
+      post : "/applet/shuttle/create_order",
+      body : "*"
+    };
+  }
+
+  // 支付接驳订单
+  rpc PrepayFlightOrder(PrepayFlightOrderRequest) returns (PrepayFlightOrderReply) {
+    option (openapi.v3.operation) = {
+      summary : "yokee - 支付接驳订单"
+    };
+    option (google.api.http) = {
+      post : "/applet/shuttle/pay_order",
+      body : "*",
+    };
+  };
+
+  // 取消支付接驳订单
+  rpc CancelPrepayFlightOrder(CancelPrepayFlightOrderRequest) returns (CancelPrepayFlightOrderReply) {
+    option (openapi.v3.operation) = {
+      summary : "yokee - 取消支付接驳订单"
+    };
+    option (google.api.http) = {
+      post : "/applet/shuttle/cancel_pay_order",
+      body : "*",
+    };
+  };
+
+  // 取消接驳订单
+  rpc CancelFlightOrder(CancelFlightOrderRequest) returns (CancelFlightOrderReply) {
+    option (openapi.v3.operation) = {
+      summary : "yokee - 取消接驳订单"
+    };
+    option (google.api.http) = {
+      post : "/applet/shuttle/cancel_order",
+      body : "*"
+    };
+  }
+
+  // 开始接驳订单
+  rpc StartFlightOrder(StartFlightOrderRequest) returns (StartFlightOrderReply) {
+    option (openapi.v3.operation) = {
+      summary : "yokee - 开始接驳订单"
+    };
+    option (google.api.http) = {
+      post : "/applet/shuttle/start_order",
+      body : "*"
+    };
+  }
+
+  // 完成接驳订单
+  rpc FinishFlightOrder(FinishFlightOrderRequest) returns (FinishFlightOrderReply) {
+    option (openapi.v3.operation) = {
+      summary : "yokee - 完成接驳订单"
+    };
+    option (google.api.http) = {
+      post : "/applet/shuttle/finish_order",
+      body : "*"
+    };
+  }
+
+  // 获取接驳订单列表
+  rpc GetFlightOrderList(GetFlightOrderListRequest) returns (GetFlightOrderListReply) {
+    option (openapi.v3.operation) = {
+      summary : "yokee - 获取接驳订单列表"
+    };
+    option (google.api.http) = {
+      get : "/applet/shuttle/order_list",
+    };
+  }
+
+  // 获取接驳订单详情
+  rpc GetFlightOrder(GetFlightOrderRequest) returns (GetFlightOrderReply) {
+    option (openapi.v3.operation) = {
+      summary : "yokee - 获取接驳订单详情"
+    };
+    option (google.api.http) = {
+      get : "/applet/shuttle/order_info",
+    };
+  }
+
+  // 获取订单站点列表
+  rpc GetOrderStops(GetOrderStopsRequest) returns (GetOrderStopsReply) {
+    option (openapi.v3.operation) = {
+      summary : "yokee - 获取订单站点列表(改)"
+    };
+    option (google.api.http) = {
+      get : "/applet/shuttle/order_stops",
+    };
+  }
+
+  // 发起订单申诉
+  rpc LaunchOrderAppeal(LaunchOrderAppealRequest) returns (LaunchOrderAppealReply) {
+    option (openapi.v3.operation) = {
+      summary : "yokee - 发起订单申诉(改)"
+    };
+    option (google.api.http) = {
+      post : "/applet/launch_appeal",
+      body : "*"
+    };
+  }
+
+  // 取消订单申诉
+  rpc CancelOrderAppeal(CancelOrderAppealRequest) returns (CancelOrderAppealReply) {
+    option (openapi.v3.operation) = {
+      summary : "yokee - 取消订单申诉"
+    };
+    option (google.api.http) = {
+      post : "/applet/cancel_appeal",
+      body : "*"
+    };
+  }
+
+  // 订单申诉列表
+  rpc GetOrderAppealList(GetOrderAppealListRequest) returns (GetOrderAppealListReply) {
+    option (openapi.v3.operation) = {
+      summary : "yokee - 订单申诉列表"
+    };
+    option (google.api.http) = {
+      get : "/applet/appeal_list",
+    };
+  }
+
+  // 订单申诉详情
+  rpc GetOrderAppeal(GetOrderAppealRequest) returns (GetOrderAppealReply) {
+    option (openapi.v3.operation) = {
+      summary : "yokee - 订单申诉详情"
+    };
+    option (google.api.http) = {
+      get : "/applet/appeal_info",
+    };
+  }
+
+  rpc ScanQrcodeNotify(ScanQrcodeNotifyRequest) returns (ScanQrcodeNotifyReply) {
+    option (openapi.v3.operation) = {
+      summary : "v2.8 - 扫车二维码回调"
+    };
+    option (google.api.http) = {
+      post : "/applet/scan_qrcode_notify",
+      body : "*"
+    };
+  }
+}
+
+message ScanQrcodeNotifyRequest {
+  int32 car_id = 2;
+}
+message ScanQrcodeNotifyReply {
+  uint32 code = 1;
+  string message = 2;
+}
+
+message Route {
+  int32 id = 1;
+  repeated jiuyouzx.zzz.v1.Poi0 stops = 2;
+}
+
+message RoutePath {
+  int32 id = 1;
+  // 站点
+  repeated jiuyouzx.zzz.v1.Poi0 stops = 2;
+  // 轨迹
+  repeated jiuyouzx.zzz.v1.CoordPath paths = 3;
+}
+
+message GetFlightInfoRequest {
+  // 车辆班次ID
+  int32 flight_id = 1;
+  // 到站点ID
+  // int32 arrival_stop_id = 2;
+  // 到站点序号
+  int32 arrival_stop_index = 3;
+}
+message GetFlightInfoReply {
+  message Data {
+    // 班次ID
+    Flight flight = 2;
+    // 剩余时长（分钟）
+    float remaining_duration = 4;
+    // 剩余里程（千米）
+    float remaining_mileage = 5;
+    // 剩余站点数
+    int32 remaining_stops = 6;
+  }
+  uint32 code = 1;
+  string message = 2;
+  Data data = 3;
+}
+
+message GetFlightTraceRequest{
+  // 车辆班次ID
+  int32 flight_id = 1;
+}
+message GetFlightTraceReply{
+  message Data {
+    // 路线
+    RoutePath route = 1;
+    // 轨迹
+    RoutePath trace = 2;
+  }
+  uint32 code = 1;
+  string message = 2;
+  // 行驶轨迹
+  Data data = 3;
+}
+
+message GetOptionalStopsRequest{
+  int32 scenic_area_id = 1;
+  // 上车点ID
+  int32 start_stop_id = 2;
+  // 下车点ID
+  int32 end_stop_id = 3;
+}
+message GetOptionalStopsReply{
+  uint32 code = 1;
+  string message = 2;
+  repeated jiuyouzx.zzz.v1.Poi0 data = 3;
+}
+
+message Flight {
+  // ID
+  int32 id = 1;
+  // 班次号(ymdhms_carid)
+  string flight_no = 2;
+  // 车辆ID
+  int32 car_id = 3;
+  // 车辆名称
+  string car_name = 4;
+  // 车辆当前坐标
+  jiuyouzx.zzz.v1.CoordPoint car_coord = 5;
+  // 状态
+  int32 state = 6;
+  // 当前站点
+  int32 curr_stop_id = 7;
+  // 当前站点序号
+  int32 curr_stop_index = 8;
+  // 发车时间
+  string departure_time = 9;
+  // 运营路线
+  Route operation_route = 10;
+}
+
+message GetOptionalFlightsRequest{
+  int32 scenic_area_id = 1;
+  // 上车点ID
+  int32 start_stop_id = 2;
+  // 下车点ID
+  int32 end_stop_id = 3;
+    // 购票数量
+  uint32 ticket_count = 4;
+}
+message GetOptionalFlightsReply{
+  message Data {
+    // 班次ID
+    Flight flight = 2;
+    // 上车点ID
+    // int32 start_stop_id = 3;
+    // 上车点序号
+    int32 start_stop_index = 4;
+    // 下车点ID
+    // int32 end_stop_id = 5;
+    // 下车点序号
+    int32 end_stop_index = 6;
+    // 剩余时长（分钟）
+    float remaining_duration = 7;
+    // 剩余里程（千米）
+    float remaining_mileage = 8;
+    // 剩余站点数
+    int32 remaining_stops = 9;
+    // 剩余座位
+    int32 remaining_seats = 10;
+    // 可售座位
+    int32 available_seats = 11;
+    // 总座位数
+    int32 total_seats = 12;
+    // 订单金额
+    float order_amount = 13;
+    // 座位表占位数量
+    uint32 seat_table_occupied_seats = 14;
+  }
+  uint32 code = 1;
+  string message = 2;
+  repeated Data data = 3;
+}
+
+message Coupon {
+  // ID
+  int32 id = 1;
+  // 名称
+  string name = 2;
+  // 优惠卷编号
+  string coupon_no = 3;
+  // 景区ID
+  int32 scenic_area_id = 4;
+  // 用户编号
+  int32 user_id = 5;
+  // 限制金额（单位：分）
+  float limit_amount = 6;
+  // 优惠金额（单位：分）
+  float coupon_amount = 7;
+  // 使用状态（1-未使用、2-已使用、3-已过期）
+  int32 status = 8;
+  // 有效期开始时间
+  string available_time = 9;
+  // 有效期结束时间
+  string expiration_time = 10;
+  // 发放时间
+  string create_time = 11;
+}
+
+message GetCouponsRequest{
+  int32 scenic_area_id = 1;
+  // 状态（0-全部、1-未使用、2-已使用、3-已过期）
+  int32 state = 2;
+}
+message GetCouponsReply {
+  uint32 code = 1;
+  string message = 2;
+  repeated Coupon coupons = 3;
+}
+
+message FlightOrder {
+  int32 id = 1;
+  // 订单单号
+  string order_no = 2;
+  // 订单类型（1-租车订单 2-接驳订单）
+  int32 order_type = 3;
+  // 车辆班次
+  Flight flight = 4;
+  // 上车点
+  jiuyouzx.zzz.v1.Poi0 start_stop = 5;
+  // 下车点
+  jiuyouzx.zzz.v1.Poi0 end_stop = 6;
+  // 上车点序号
+  int32 start_stop_index = 7;
+  // 下车点序号
+  int32 end_stop_index = 8;
+  // 车辆ID
+  int32 car_id = 9;
+  // 车辆名称
+  string car_name = 10;
+  // 购票数量
+  uint32 ticket_count = 11;
+  // 实付金额
+  float deposit_amount = 12;
+  // 订单原价
+  float original_amount = 13;
+  // 实付金额
+  float order_amount = 14;
+  // 优惠金额
+  float coupon_amount = 15;
+  // 优惠卷ID
+  int32 coupon_id = 16;
+  // 优惠卷名称
+  string coupon_name = 17;
+  // 订单状态(0-待支付、1-待使用、2-进行中、4-待退费、5-已完成、6-已取消)
+  int32 order_state = 18;
+  // 取消原因
+  string cancel_reason = 19;
+  // 订单备注
+  string remark = 20;
+  // 支付时间
+  string deposit_time = 21;
+  // 下单时间
+  string create_time = 22;
+  // 完成时间
+  string finish_time = 23;
+}
+
+message CreateFlightOrderRequest{
+  // 班次ID
+  int32 flight_id = 1;
+  // 上车点ID
+  // int32 start_stop_id = 2;
+  // 上车点序号
+  int32 start_stop_index = 3;
+  // 下车点ID
+  // int32 end_stop_id = 4;
+  // 下车点序号
+  int32 end_stop_index = 5;
+  // 购票数量
+  uint32 ticket_count = 6;
+  // 优惠卷编号
+  string coupon_no = 7;
+}
+message CreateFlightOrderReply{
+  uint32 code = 1;
+  string message = 2;
+  FlightOrder data = 3;
+}
+
+message PrepayFlightOrderRequest {
+  // 订单ID
+  uint32 order_id = 1;
+}
+message PrepayFlightOrderReply {
+  uint32 code = 1;
+  string message = 2;
+  // 微信支付参数
+  PayParam data = 3;
+}
+
+message CancelPrepayFlightOrderRequest {
+  // 订单ID
+  uint32 order_id = 1;
+}
+message CancelPrepayFlightOrderReply {
+  uint32 code = 1;
+  string message = 2;
+}
+
+message CancelFlightOrderRequest{
+  // 订单ID
+  uint32 order_id = 1;
+  // 取消原因
+  string reason = 2;
+}
+message CancelFlightOrderReply{
+  uint32 code = 1;
+  string message = 2;
+}
+
+message StartFlightOrderRequest{
+  uint32 order_id = 1;
+}
+message StartFlightOrderReply{
+  uint32 code = 1;
+  string message = 2;
+}
+
+message FinishFlightOrderRequest{
+  uint32 order_id = 1;
+}
+message FinishFlightOrderReply {
+  uint32 code = 1;
+  string message = 2;
+}
+
+message GetFlightOrderListRequest{
+  // 订单状态(-1-全部、0-待支付、1-待使用、2-进行中、4-待退费、5-已完成、6-已取消)
+  int32 state = 1;
+  int32 page_no = 2;
+  int32 page_size = 3;
+}
+message GetFlightOrderListReply{
+  uint32 code = 1;
+  string message = 2;
+  repeated FlightOrder data = 3;
+  int32 page_size = 4;
+  int32 page_no = 5;
+  int32 total_page = 6;
+  int32 total_count = 7;
+}
+
+message GetFlightOrderRequest{
+  uint32 order_id = 1;
+}
+message GetFlightOrderReply{
+  uint32 code = 1;
+  string message = 2;
+  FlightOrder data = 3;
+}
+
+message GetOrderStopsRequest{
+  uint32 order_id = 1;
+}
+message GetOrderStopsReply{
+  message Stops {
+    // 停靠点
+    jiuyouzx.zzz.v1.Poi0 stop = 1;
+    // 停靠点序号
+    int32 stop_index = 2;
+  }
+  uint32 code = 1;
+  string message = 2;
+  // 停车点列表
+  repeated Stops data = 3;
+}
+
+message File {
+  // ID
+  int32 id = 1;
+  // URL
+  string url = 2;
+}
+
+enum AppealType {
+  UNKNOWN = 0;
+  // 订单多付款
+  OVERPAYMENT = 1;
+  // 其他
+  OTHER = 2;
+}
+
+message Appeal {
+  int32 id = 1;
+  // 订单ID
+  uint32 order_id = 2;
+  // 订单编号
+  string order_no = 3;
+  // 申诉类型（1-订单多付款 2-其他）
+  AppealType type = 4;
+  // 下车点ID
+  jiuyouzx.zzz.v1.Poi0 end_stop = 5;
+  // 下车点序号
+  int32 end_stop_index = 6;
+  // 下车点图片
+  File end_stop_image = 7;
+  // 申诉备注
+  string comment = 8;
+  // 申诉状态(1-申述中、2-申诉成功、3-申诉失败、4-已取消、5-待退款)
+  int32 status = 9;
+  // 退款金额(单位元)
+  float refund_amount = 10;
+  // 审核备注
+  string review_comment = 11;
+  // 审核时间
+  string review_time = 12;
+  // 申诉时间
+  string create_time = 13;
+}
+
+message LaunchOrderAppealRequest{
+  // 订单ID
+  uint32 order_id = 1;
+  // 申诉类型
+  AppealType type = 2;
+  // // 下车点ID
+  // int32 end_stop_id = 3;
+  // 下车点序号
+  int32 end_stop_index = 4;
+  // 下车点图片
+  File end_stop_image = 5;
+  // 申诉备注
+  string comment = 6;
+}
+message LaunchOrderAppealReply{
+  uint32 code = 1;
+  string message = 2;
+  Appeal data = 3;
+}
+
+message CancelOrderAppealRequest{
+  // 申述ID
+  uint32 appeal_id = 1;
+}
+message CancelOrderAppealReply{
+  uint32 code = 1;
+  string message = 2;
+}
+
+message GetOrderAppealListRequest{
+  // 申诉状态(0-全部、1-申诉中、2-申诉成功、3-申诉失败)
+  int32 status = 1;
+  int32 page_no = 2;
+  int32 page_size = 3;
+}
+message GetOrderAppealListReply{
+  uint32 code = 1;
+  string message = 2;
+  repeated Appeal data = 3;
+  int32 page_size = 4;
+  int32 page_no = 5;
+  int32 total_page = 6;
+  int32 total_count = 7;
+}
+
+message GetOrderAppealRequest{
+  // 申述ID
+  uint32 appeal_id = 1;
+}
+message GetOrderAppealReply{
+  message Data {
+    // 申述数据
+    Appeal appeal = 1;
+    // 订单数据
+    FlightOrder order = 2;
+  }
+  uint32 code = 1;
+  string message = 2;
+  Appeal data = 3;
+}
+
+message CommentOrderRequest {
+  // 订单ID
+  int32 order_id = 1;
+  // 评分
+  int32 score = 2;
+  // 评价备注
+  string comment = 3;
+}
+message CommentOrderReply {
+  uint32 code = 1;
+  string message = 2;
+}
+
+message GetUserPhoneNumberRequest {
+  // 微信手机号获取凭证
+  string code = 1;
+}
+message GetUserPhoneNumberReply {
+  uint32 code = 1;
+  string message = 2;
+  // 手机号
+  string data = 3;
+}
+
+message TestRequest {}
+message TestReply {}
+
+message GetOperationPhonesRequest {
+  int32 scenic_area_id = 1;
+}
+message GetOperationPhonesReply {
+  uint32 code = 1;
+  string message = 2;
+  // 联系人电话
+  repeated string data = 3;
+}
+
+message GetOrderRequest {
+  int32 order_id = 1;
+}
+message GetOrderReply {
+  message Data {
+    int32 id = 1;
+    // 订单单号
+    string order_no = 2;
+    // 设备编号
+    string device_id = 3;
+    // 用车时长（秒）
+    float order_time_second = 4;
+    // 行驶里程（米）
+    float order_mileage_meter = 5;
+    // 订单金额（元）
+    float order_amount = 6;
+    // 押金金额（元）
+    float deposit_amount = 7;
+    // 退款金额
+    float refund_amount = 8;
+    // 订单状态(0-待付押金、1-待使用、2-进行中、4-待退费、5-已完成、6-已取消)
+    int32 order_state = 9;
+    // 押金状态(0-无押金、1-待付押金、2-已付押金)
+    int32 deposit_state = 10;
+    // 退款状态(0-无退款、1-待退款、2-已退款)
+    int32 refund_state = 11;
+    // 紧急状态(0-无紧急、1-紧急呼救、2-已取消紧急呼救)
+    int32 emergency_state = 12;
+    // 押金时间
+    string deposit_time = 13;
+    // 下单时间
+    string create_time = 14;
+    // 起步价价格
+    float start_time_price = 15;
+    // 起步价时间（分钟）
+    int32 start_time_unit = 16;
+    // 正常收费价格
+    float normal_time_price = 17;
+    // 正常收费单位（分钟）
+    int32 normal_time_unit = 18;
+  }
+
+  uint32 code = 1;
+  string message = 2;
+  Data data = 3;
+}
+
+message User {
+  string nickname = 1;
+  string avatar_url = 2;
+  string phone = 3;
+}
+
+message LoginAccountRequest {
+  // 账号
+  string username = 1;
+  // 密码
+  string password = 2;
+}
+message LoginAccountReply {
+  message Data {
+    string token = 1;
+    User user = 2;
+  }
+  uint32 code = 1;
+  string message = 2;
+  Data data = 3;
+}
+
+
+message LoginRequest { string wxCode = 1; }
+message LoginReply {
+  message Data {
+    string token = 1;
+    User user = 2;
+  }
+  uint32 code = 1;
+  string message = 2;
+  Data data = 3;
+}
+
+message GetUserRequest {}
+message GetUserReply {
+  uint32 code = 1;
+  string message = 2;
+  User data = 3;
+}
+
+message UpdateUserRequest {
+  string nickname = 1;
+  // string avatar_url = 2;
+  string phone = 3;
+}
+message UpdateUserReply {
+  uint32 code = 1;
+  string message = 2;
+}
+
+message UploadAvatarReply {
+  uint32 code = 1;
+  string message = 2;
+  string headimg_url = 3;
+}
+message UploadAvatarRequest { bytes image = 1; }
+
+message ScenicArea {
+  int32 id = 1;
+  string code = 2;
+  string name = 3;
+  string address = 4;
+  // 经度（WGS84坐标系）
+  double wgs_lon = 5;
+  // 纬度（WGS84坐标系）
+  double wgs_lat = 6;
+  // 经度（GCJ02坐标系）
+  double gcj_lon = 7;
+  // 纬度（GCJ02坐标系）
+  double gcj_lat = 8;
+  // 经度（百度地图坐标系）
+  double bd_lon = 9;
+  // 纬度（百度地图坐标系）
+  double bd_lat = 10;
+}
+message GetScenicAreasRequest {
+  // 经度
+  double gcj_lon = 1;
+  // 纬度
+  double gcj_lat = 2;
+}
+message GetScenicAreasReply {
+  uint32 code = 1;
+  string message = 2;
+  repeated ScenicArea data = 3;
+}
+
+// 地图定义（景区：POI与地图）
+message ParkMap {
+
+  message File {
+    // 文件名（filesha1+后缀， 示例：1d23706cf8b4c26b7cdf39f5b3c8ce03bb0412e4.png）
+    string file_name = 2;
+    // 下载地址
+    string download_url = 3;
+  }
+
+    // POI
+  message POI {
+
+    // 类型
+    enum Type {
+      // 未知
+      Unknown = 0;
+      // 停车点
+      ParkingSpot = 1;
+      // 景点
+      TouristSpot = 2;
+      // 厕所
+      Toilet = 3;
+      // 商铺
+      Shop = 4;
+      // 出入口
+      EntranceAndExit = 5;
+    }
+
+    // ID
+    int32 id = 1;
+    // 名称
+    string name = 2;
+    // 类型（1-停车点、2-景点、3-厕所、4-商铺、5-出入口）
+    Type type = 3;
+    // 经度（WGS84坐标系-GPS坐标国际标准）
+    double wgs_lon = 5;
+    // 纬度（WGS84坐标系-GPS坐标国际标准）
+    double wgs_lat = 6;
+    // 经度（GCJ02坐标系-中国坐标偏移标准）
+    double gcj_lon = 7;
+    // 纬度（GCJ02坐标系-中国坐标偏移标准）
+    double gcj_lat = 8;
+    // 经度（百度地图坐标系）
+    double bd_lon = 9;
+    // 纬度（百度地图坐标系）
+    double bd_lat = 10;
+    // 简介
+    string intro_text = 11;
+    // 图集
+    repeated File image_files = 12;
+    // 语音播报
+    File audio_file = 13;
+    // 视频讲解
+    File vedio_file = 14;
+    // 播报范围（单位：米）
+    int32 audio_radius = 15;
+    // 停车区域半径（单位：米）
+    int32 parking_area_radius = 16;
+  }
+
+  // // 高清地图
+  // message HDMaps {
+  //   // 地图文件
+  //   // 规划使用地图
+  //   File base_map = 1;
+  //   // 路由地图
+  //   File routing_map = 2;
+  //   // dv使用，降采样
+  //   File sim_map = 3;
+  //   // 围栏地图
+  //   File fence_map = 4;
+  // }
+
+  // 当前版本（示例：20240513175520.123456）
+  string version = 1;
+  
+  // 景区ID
+  int32 scenic_area_id = 2;
+
+  // POI点
+  repeated POI pois = 3;
+
+  // // 高清地图
+  // HDMaps hd_maps = 4;
+
+  // 景区时区
+  int32 timezone = 5;
+}
+
+message GetScenicAreaMapRequest {
+  int32 scenic_area_id = 1;
+}
+message GetScenicAreaMapReply {
+  uint32 code = 1;
+  string message = 2;
+  ParkMap data = 3;
+}
+
+message Car {
+  int32 id = 1;
+  string name = 2;
+  // 设备ID
+  string device_id = 3;
+  // 使用状态(1-空闲中、2-预约中、3-租用中)
+  int32 use_state = 4;
+  // 经度（WGS84坐标系-GPS坐标国际标准）
+  double wgs_lon = 5;
+  // 纬度（WGS84坐标系-GPS坐标国际标准）
+  double wgs_lat = 6;
+  // 经度（GCJ02坐标系-中国坐标偏移标准）
+  double gcj_lon = 7;
+  // 纬度（GCJ02坐标系-中国坐标偏移标准）
+  double gcj_lat = 8;
+  // 经度（百度地图坐标系）
+  double bd_lon = 9;
+  // 纬度（百度地图坐标系）
+  double bd_lat = 10;
+  // 车辆朝向
+  double car_heading = 11;
+}
+message GetCarsRequest { 
+  int32 scenic_area_id = 1; 
+}
+message GetCarsReply {
+  uint32 code = 1;
+  string message = 2;
+  repeated Car cars = 3;
+}
+
+message ChargeInfo {
+  int32 id = 1;
+  // 名称
+  string name = 2;
+  // 图片
+  string image = 3;
+  // 设备编号
+  string device_id = 4;
+  // 使用状态(1-空闲中、2-预约中、3-租用中、6-调度中)
+  int32 use_state = 5;
+  // 剩余电量
+  int32 remaining_power = 6;
+  // 起步价价格
+  float start_time_price = 7;
+  // 起步价时间（分钟）
+  int32 start_time_unit = 8;
+  // 正常收费价格
+  float normal_time_price = 9;
+  // 正常收费单位（分钟）
+  int32 normal_time_unit = 10;
+  // 押金
+  float deposit_amount = 11;
+  // 封顶金额
+  float capped_day_amount = 12;
+  // 是否在线（true-在线、false-离线）
+  bool is_online = 13;
+  // 是否可以被租用
+  bool can_be_rented = 14;
+}
+message GetCarChargeInfoRequest { int32 id = 1; }
+message GetCarChargeInfoReply {
+  uint32 code = 1;
+  string message = 2;
+  ChargeInfo data = 3;
+}
+
+
+message RemainingInfo {
+  int32 id = 1;
+  // 名称
+  string name = 2;
+  // 图片
+  string image = 3;
+  // 设备编号
+  string device_id = 4;
+  // 全状态
+  int32 state = 5;
+  // 使用状态(1-空闲中、2-预约中、3-租用中、6-调度中)
+  int32 use_state = 6;
+  // 剩余电量
+  int32 remaining_power = 7;
+  // 剩余时间
+  float remaining_hour = 8;
+  // 剩余里程（km）
+  float remaining_kilometer = 9;
+}
+
+message GetCarRemainingInfoRequest {
+  // 设备编号
+  string device_id = 1;
+}
+message GetCarRemainingInfoReply {
+  uint32 code = 1;
+  string message = 2;
+  RemainingInfo data = 3;
+}
+
+message ControlInfo {
+  int32 id = 1;
+  // 名称
+  string name = 2;
+  // 图片
+  string image = 3;
+  // 设备编号
+  string device_id = 4;
+  // 运营子状态（1-空闲中、2-预约中、3-租用中）
+  int32 use_state = 5;
+  // 驾驶状态（-1-未知、0-启动中、5-运营锁车、9-运营手动、17-运营自动、65-运营故障、6-维护锁车、10-维护手动、18-维护自动、34-维护远程、66-维护故障）
+  int32 driving_state = 6;
+  // 剩余电量
+  int32 remaining_power = 7;
+  // 订单编号
+  string order_no = 8;
+  // 订单时长（秒）
+  int32 order_time_second = 9;
+  // 订单里程（米）
+  int32 order_mileage_meter = 10;
+  // 订单费用
+  float order_cost_amount = 11;
+  // 支持切换状态
+  int32 support_type = 12;
+  // 紧急状态(0-无紧急、1-紧急呼救、2-已取消紧急呼救)
+  int32 emergency_state = 13;
+  // 订单状态(0-待付押金、1-待使用、2-进行中、4-待退费、5-已完成、6-已取消)
+  int32 order_state = 14;
+}
+message GetCarControlInfoRequest { int32 order_id = 1; }
+message GetCarControlInfoReply {
+  uint32 code = 1;
+  string message = 2;
+  ControlInfo data = 3;
+}
+
+message CreateOrderRequest { 
+  int32 car_id = 1; 
+}
+message CreateOrderReply {
+  uint32 code = 1;
+  string message = 2;
+  Order data = 3;
+}
+
+message PayParam {
+  int32 order_id = 1;
+  string out_trade_no = 2;
+  string prepay_id = 3;
+  string appid = 4;
+  string time_stamp = 5;
+  string nonce_str = 6;
+  string package = 7;
+  string sign_type = 8;
+  string pay_sign = 9;
+}
+
+message PayDepositRequest { int32 order_id = 1; }
+message PayDepositReply {
+  uint32 code = 1;
+  string message = 2;
+  PayParam data = 3;
+}
+
+message CancelPayDepositRequest { int32 order_id = 1; }
+message CancelPayDepositReply {
+  uint32 code = 1;
+  string message = 2;
+}
+
+message CheckPayDepositResultRequest { int32 order_id = 1; }
+message CheckPayDepositResultReply {
+  uint32 code = 1;
+  string message = 2;
+  // 是否支付押金
+  bool data = 3;
+}
+
+message CancelOrderRequest { int32 order_id = 1; }
+message CancelOrderReply {
+  uint32 code = 1;
+  string message = 2;
+}
+
+message EndOrderRequest { int32 order_id = 1; }
+message EndOrderReply {
+  uint32 code = 1;
+  string message = 2;
+}
+
+message FlashingLightRequest { int32 order_id = 1; }
+message FlashingLightReply {
+  uint32 code = 1;
+  string message = 2;
+}
+
+message UnlockCarRequest { int32 order_id = 1; }
+message UnlockCarReply {
+  uint32 code = 1;
+  string message = 2;
+}
+
+message LockCarRequest { int32 order_id = 1; }
+message LockCarReply {
+  uint32 code = 1;
+  string message = 2;
+}
+
+message AutoDrivingModeRequest { int32 order_id = 1; }
+message AutoDrivingModeReply {
+  uint32 code = 1;
+  string message = 2;
+}
+
+message ManualDrivingModeRequest { int32 order_id = 1; }
+message ManualDrivingModeReply {
+  uint32 code = 1;
+  string message = 2;
+}
+
+message EmergencyCallRequest { 
+  enum Type {
+    // 发送SOS
+    Emit = 0;
+    // 取消SOS
+    Cancel = 1;
+  }
+
+  // 订单ID
+  int32 order_id = 1;
+  // 类型（0-发送、1-取消）
+  Type type = 3;
+}
+message EmergencyCallReply {
+  uint32 code = 1;
+  string message = 2;
+}
+
+message Order {
+  int32 id = 1;
+  // 订单单号
+  string order_no = 2;
+  // 设备编号
+  string device_id = 3;
+  // 用车时长（秒）
+  float order_time_second = 4;
+  // 行驶里程（米）
+  float order_mileage_meter = 5;
+  // 订单金额（元）
+  float order_amount = 6;
+  // 押金金额（元）
+  float deposit_amount = 7;
+  // 退款金额
+  float refund_amount = 8;
+  // 订单状态(0-待付押金、1-待使用、2-进行中、4-待退费、5-已完成、6-已取消)
+  int32 order_state = 9;
+  // 押金状态(0-无押金、1-待付押金、2-已付押金)
+  int32 deposit_state = 10;
+  // 退款状态(0-无退款、1-待退款、2-已退款)
+  int32 refund_state = 11;
+  // 紧急状态(0-无紧急、1-紧急呼救、2-已取消紧急呼救)
+  int32 emergency_state = 12;
+  // 押金时间
+  string deposit_time = 13;
+  // 下单时间
+  string create_time = 14;
+}
+message ListOrdersRequest {
+  // 订单状态（0-全部、1-进行中、2-退费中、3-已完成、4-已取消）
+  int32 state = 1;
+  int32 page = 2; 
+  int32 page_size = 3;
+}
+message ListOrdersReply {
+  uint32 code = 1;
+  string message = 2;
+  repeated Order data = 3;
+  int32 pageSize = 4;
+  int32 pageNo = 5;
+  int32 totalPage = 6;
+  int32 totalCount = 7;
+}
+
+message GetOrderStatsRequest {}
+message GetOrderStatsReply {
+  message Data {
+    // 进行中
+    int32 doing_count = 1;
+    // 退费中
+    int32 refunding_count = 2;
+    // 已完成
+    int32 finish_count = 3;
+    // 已取消
+    int32 cancel_count = 4;
+  }
+  uint32 code = 1;
+  string message = 2;
+  Data data = 3;
+}
+
+message SetEndPointRequest {
+  int32 order_id = 1;
+  // 经度（WGS84坐标系-GPS坐标国际标准）
+  double wgs_lon = 5;
+  // 纬度（WGS84坐标系-GPS坐标国际标准）
+  double wgs_lat = 6;
+}
+
+message SetEndPointReply {
+  uint32 code = 1;
+  string message = 2;
+  repeated jiuyouzx.zzz.v1.CoordPath data = 3;
+}
+
+message PollingDataRequest {
+  // 景区ID
+  int32 scenic_area_id = 1;
+  // 订单ID（没有可不传）
+  int32 order_id = 2;
+}
+
+message PollingDataReply {
+  message Data {
+    // 最新车辆信息
+    repeated Car cars = 1;
+    // 订单播报信息
+    repeated int32 nearby_pois = 2;
+    // 车辆控制信息
+    ControlInfo control_info = 3;
+  }
+  uint32 code = 1;
+  string message = 2;
+  Data data = 3;
+}
+
+message AddFeedbackRequest {
+  int32 scenic_area_id = 1;
+  string content = 2;
+}
+message AddFeedbackReply {
+  uint32 code = 1;
+  string message = 2;
+}

@@ -1,0 +1,81 @@
+syntax = "proto3";
+
+package jiuyouzx.carauth.v1;
+option go_package = "grmicro/pkg/pb/micro/carauth/v1;carauthV1";
+
+import "zzz/v1/car.proto";
+import "zzz/v1/operator.proto";
+
+service CarAuth {
+  // 检查车辆操控权限
+  rpc CheckAuth(CheckAuthRequest) returns (CheckAuthReply);
+
+  // 申请车辆操控权限
+  rpc ApplyUseRights(ApplyUseRightsRequest) returns (UseRights);
+
+  // 释放车辆操控权限
+  rpc ReleaseUseRights(ReleaseUseRightsRequest) returns (UseRights);
+}
+
+// 权限集(使用场景)
+enum ActionSet {
+  UNKNOWN = 0;
+  // [运营]揽客调度
+  OPS_DISPATCH_ATTRACTION_CUSTOMERS = 1;
+  // [运营]部署车辆调度
+  OPS_DISPATCH_DEPLOYMENT_VEHICLES = 2;
+  // [用户]租用车辆
+  USER_RENTAL = 3;
+  // [用户]自由调度
+  USER_DISPATCH = 4;
+}
+
+enum PRNCallback {
+  // 无回调
+  None = 0;
+  // 调度回调
+  DISPATCH = 1;
+}
+
+message UseRights {
+  jiuyouzx.zzz.v1.Operator user = 1;
+  // 使用场景
+  ActionSet action_set = 2;
+  // 被动释放通知回调
+  PRNCallback prn_callback = 6;
+  // 被动释放通知回调参数(passive_release_notify)
+  bytes prn_callback_param = 7;
+}
+
+message ApplyUseRightsRequest {
+  // 权限集合
+  ActionSet action_set = 2;
+  // 被动释放通知回调
+  PRNCallback prn_callback = 5;
+  // 被动释放通知回调参数
+  bytes prn_callback_param = 6;
+  // 车辆设备ID
+  string device_id = 7;
+  // 是否干运行
+  // 如果为true，则不申请权限，只检查权限是否可以申请
+  // 如果为false，则申请权限
+  // 默认值为false
+  bool dryrun = 8;
+}
+
+message ReleaseUseRightsRequest {
+  // 权限集合
+  ActionSet action_set = 2;
+  // 车辆设备ID
+  string device_id = 3;
+}
+
+message CheckAuthRequest {
+  jiuyouzx.zzz.v1.Operator user = 1;
+  jiuyouzx.zzz.v1.Action action = 2;
+  string device_id = 3;
+}
+
+message CheckAuthReply {
+  bool is_permission = 1;
+}

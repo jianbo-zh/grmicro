@@ -1,0 +1,12 @@
+syntax = "proto2";
+package apollo.hdmap;
+
+import "modules/map/proto/map_id.proto";
+import "modules/map/proto/map_geometry.proto";
+
+message Fence {
+  optional Id id = 1;
+  optional Polygon polygon = 2;
+  optional double inner_speed_limit = 3;
+  optional double outer_speed_limit = 4;
+}

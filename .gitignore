@@ -1,0 +1,15 @@
+# 已有忽略条目请手动合并 (若仓库原有 .gitignore, 需编辑而非新建)
+
+# 动态生成的 compose 片段
+scripts/deploy/compose/generated/*.yaml
+
+# 发行制品
+/dist/
+
+.DS_Store
+/.vscode
+/layout/
+.goreleaser.yaml
+/scripts/
+Makefile
+Taskfile.yml

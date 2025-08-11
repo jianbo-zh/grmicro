@@ -1,0 +1,247 @@
+syntax = "proto2";
+
+package jiuyouzx.zzz.v1;
+option go_package = "grmicro/pkg/pb/zzz/v1;zzzV1";
+
+import "google/protobuf/timestamp.proto";
+
+// 文件
+message File {
+    required string file_path = 1;
+    required string file_sha1 = 2;
+    required string download_url = 3;
+}
+
+// 经纬度坐标
+message GpsLoc {
+    required double wgs_lon = 1;
+    required double wgs_lat = 2;
+    required double gcj_lon = 3;
+    required double gcj_lat = 4;
+    required double bd_lon = 5;
+    required double bd_lat = 6;
+}
+
+// 资源清单
+message ResourceManifest {
+    repeated File resources = 1;
+}
+
+// CMD_UPDATE_STATIC_CONFIG
+// 固化型配置（文件配置）
+message StaticConfig {
+    message Config {
+      // 获取类型
+      enum Type {
+        DOWNLOAD_URL = 0;
+        DATA_BASE64 = 1;
+      }
+  
+      // 配置版本号
+      optional string version = 1;
+      // 配置名称(文件路径)
+      // 约定路径结构： /modules/resource/guardian/conf/normal_guardian.conf
+      required string name = 2;
+      // 获取类型
+      required Type type = 3;
+      // 下载地址URL
+      optional string download_url = 4;
+      // 文件内容base64
+      optional string data_base64 = 5;
+      // 文件校验码sha1
+      required string file_sha1 = 6;
+      // 依赖资源清单
+      // 约定路径结构： /modules/resource/guardian/data/xxyyzz.png
+      optional ResourceManifest resource_manifest = 7;
+    }
+  
+    // 配置说明
+    optional string remark = 1;
+    // 配置项目
+    repeated Config configs = 2;
+    // 配置下发唯一标识（时间戳，精度到ns）
+    required uint64 uuid = 4;
+}
+
+// CMD_UPDATE_DYNAMIC_CONFIG
+// 动态型配置（全局配置）
+// 统一一个proto，多端同步走指标
+message DynamicConfig {
+    // message Planning {
+    // }
+  
+    // message CarUi {
+    // }
+  
+    // optional Planning planning = 1;
+    // optional CarUi carui = 2;
+}
+
+// 景区配置
+message ParkConfig {
+    // 景区ID
+    required int32 scenic_area_id = 1;
+    // 景区UTM时区
+    required int32 timezone = 2;
+    // 到poi点的距离，米（poi到高精度地图lane上的s投影,也就是车距离poi多少米范围内开始播报）
+    // 前向
+    required double max_forward_s = 3;
+    // 后向
+    required double max_back_s = 4;
+    // poi点到道路中心线的距离阈值，米（poi到高精度地图lane上的l投影）
+    required double max_l = 6;
+}
+
+// 高精地图配置
+message HdMapConfig {
+    // 规划使用地图
+    required File base_map = 1;
+    // 路由地图
+    required File routing_map = 2;
+    // dv使用，降采样
+    required File sim_map = 3;
+    // 围栏地图
+    required File fence_map = 4;
+}
+
+// POI配置
+message PoiConfig {
+    message POI {
+      // 类型
+      enum Type {
+        // 未知
+        Unknown = 0;
+        // 停车点
+        ParkingSpot = 1;
+        // 景点
+        TouristSpot = 2;
+        // 厕所
+        Toilet = 3;
+        // 商铺
+        Shop = 4;
+        // 出入口
+        EntranceAndExit = 5;
+      }
+  
+      // ID
+      required int32 id = 1;
+      // 名称
+      required string name = 2;
+      // 类型
+      required Type type = 3;
+      // 别名
+      optional string alias = 4;
+      // 经纬度
+      required GpsLoc gps_loc = 5;
+      // 简介
+      optional string intro_text = 11;
+      // 图集
+      repeated File image_files = 12;
+      // 语音播报
+      optional File audio_file = 13;
+      // 视频讲解
+      optional File vedio_file = 14;
+      // 播报范围（单位：米）
+      optional int32 audio_radius = 15;
+      // 停车区域半径（单位：米）
+      optional int32 parking_area_radius = 16;
+      // 缩放等级
+      optional int32 level = 17;
+    }
+  
+    repeated POI pois = 2;
+}
+
+
+// CarUI配置
+message CarUiConfig {
+    message MapLayer {
+      required GpsLoc southwest = 1;
+      required GpsLoc northeast = 2;
+      required File layer_file = 3;
+    }
+  
+    message SoundEffect {
+      // 预约成功音效
+      optional File booking_success = 1;
+      // 临时锁车音效
+      optional File temporary_lock = 2;
+      // 解锁车辆音效
+      optional File unlock_vehicle = 3;
+      // 车辆归还音效
+      optional File return_vehicle = 4;
+      // 主动安全提醒
+      optional File proactive_safety_reminder = 5;
+      // 主动安全触发
+      optional File proactive_safety_trigger = 6;
+      // 地理围栏提醒
+      optional File geofence_reminder = 7;
+      // 地理围栏触发
+      optional File geofence_trigger = 8;
+      // 电量不足提醒
+      optional File low_battery_reminder = 9;
+    }
+  
+    message Admin {
+      optional uint32 id = 1;
+      optional string nickname = 2;
+      optional string phone = 3;
+    }
+  
+    // 彩绘地图
+    required MapLayer map = 1;
+    // 播放音效
+    required SoundEffect sound_effect = 2;
+    // 新手视频
+    repeated File newbie_videos = 4;
+    // 背景音乐
+    repeated File bgms = 5;
+    // 用车二维码
+    optional string qrcode_user = 6;
+    // 运维二维码
+    optional string qrcode_admin = 7;
+    // 运维人员
+    repeated Admin admins = 9;
+}
+
+
+// 广告配置
+message AdConfig {
+    message Ad {
+      message File {
+        required string file_name = 2;
+        required string download_url = 3;
+      }
+  
+      enum Type {
+        IMAGE = 0;
+        VIDEO = 1;
+      }
+  
+      enum Space {
+        CAR_UI = 0;
+        AD_SCREEN = 1;
+      }
+  
+      // 广告名称
+      required string name = 1;
+      // 广告类型
+      required Type type = 2;
+      // 广告位置
+      required Space space = 3;
+      // 广告文件
+      repeated File files = 4;
+      // 广告开始时间
+      required google.protobuf.Timestamp start_time = 8;
+      // 广告结束时间
+      required google.protobuf.Timestamp end_time = 9;
+      // 播放日期
+      repeated int32 play_dates = 10;
+      // 播放星期
+      repeated int32 paly_weeks = 11;
+      // 播放时间
+      repeated int32 play_hours = 12;
+    }
+  
+    repeated Ad ads = 1;
+}

@@ -1,0 +1,91 @@
+syntax = "proto3";
+
+package jiuyouzx.filestorage.v1;
+option go_package = "grmicro/pkg/pb/micro/filestorage/v1;filestorageV1";
+
+import "google/protobuf/timestamp.proto";
+import "google/api/annotations.proto";
+
+// 文件存储服务
+service FileStorage {
+    rpc SaveFile(SaveFileRequest) returns (File);
+    rpc GetFiles(GetFilesRequest) returns (GetFilesReply);
+    rpc GetFile(GetFileRequest) returns (File);
+    rpc GetFileData(GetFileDataRequest) returns (GetFileDataReply);
+
+    // 上传文件
+    rpc UploadFile(UploadFileRequest) returns (UploadFileReply) {
+        option (google.api.http) = {
+        post : "/filestorage/file/upload"
+        body : "*"
+        };
+    }
+}
+
+message UploadFileRequest {
+    // 景区ID
+    int32 scenic_area_id = 1;
+    // 文件类型(1-图片、2-音频、3-视频、4-Pb文件、5-Bin文件)
+    int32 file_type = 2;
+    // 文件分类（1-POI点、2-停车点、3-地图文件）
+    int32 file_category = 3;
+    // MimeType（选填）
+    string mime_type = 4;
+    // 文件后缀
+    string file_suffix = 5;
+    // 文件数据
+    bytes file_data = 6;
+}
+message UploadFileReply {
+    uint32 code = 1;
+    string message = 2;
+    File file = 3;
+}
+
+message File {
+    int32 id = 1;
+    int32 creator_id = 2;
+    int32 scenic_area_id = 3;
+    int32 file_category = 4;
+    int32 file_type = 5;
+    string file_sha1 = 6;
+    string file_path = 7;
+    string mime_type = 8;
+    string file_suffix = 9;
+    string download_url = 10;
+    google.protobuf.Timestamp create_time = 11;
+    google.protobuf.Timestamp update_time = 12;
+    // 兼容以前版本
+    string url = 13;
+}
+
+message SaveFileRequest {
+    int32 scenic_area_id = 1;
+    int32 creator_id = 2;
+    string group = 3;
+    int32 file_type = 4;
+    int32 file_category = 5;
+    string file_suffix = 6;
+    string mime_type = 7;
+    bytes file_data = 8;
+    // 存储类型(1-本地存储、2-OSS存储)
+    int32 storage_type = 9;
+}
+
+message GetFilesRequest {
+    repeated int32 file_ids = 1;
+}
+message GetFilesReply {
+    repeated File files = 1;
+}
+
+message GetFileRequest {
+    int32 file_id = 1;
+}
+
+message GetFileDataRequest {
+    int32 file_id = 1;
+}
+message GetFileDataReply {
+    bytes data = 1;
+}

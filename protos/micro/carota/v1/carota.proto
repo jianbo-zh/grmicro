@@ -1,0 +1,158 @@
+syntax = "proto3";
+
+package jiuyouzx.carota.v1;
+option go_package = "grmicro/pkg/pb/micro/carota/v1;carotaV1";
+
+import "google/protobuf/empty.proto";
+import "google/protobuf/timestamp.proto";
+import "zzz/v1/ota.proto";
+
+// 消息推送服务
+service CarOTA {
+  // 创建OTA升级模式
+  rpc AddOtaBtree(AddOtaBtreeRequest) returns (OtaBtree);
+  // 删除OTA升级模式
+  rpc DeleteOtaBtree(DeleteOtaBtreeRequest) returns (google.protobuf.Empty);
+  // OTA升级模式列表
+  rpc ListOtaBtree(ListOtaBtreeRequest) returns (ListOtaBtreeReply);
+  // 创建OTA软件配置版本
+  rpc AddOtaVersion(AddOtaVersionRequest) returns (OtaVersion);
+  // OTA升级模式列表
+  rpc ListOtaVersion(ListOtaVersionRequest) returns (ListOtaVersionReply);
+  // 删除OTA版本
+  rpc DeleteOtaVersion(DeleteOtaVersionRequest) returns (google.protobuf.Empty);
+  // 升级OTA版本车辆列表
+  rpc ListOtaDeploy(ListOtaDeployRequest) returns (ListOtaDeployReply);
+  // 获取车辆OTA部署详情
+  rpc GetCarOtaDeploy(GetCarOtaDeployRequest) returns (OtaDeploy);
+  // 发送OTA版本到车辆
+  rpc DeployOtaVersion(DeployOtaVersionRequest) returns (google.protobuf.Empty);
+  // 更新OTA部署进度
+  rpc UpdateOtaDeployProgress(UpdateOtaDeployProgressRequest) returns (google.protobuf.Empty);
+}
+
+message OtaBtree {
+  int32 id = 1; // OTA升级模式ID
+  string name = 2; // OTA升级模式名称
+  string remark = 3; // OTA升级模式备注
+  int32 file_id = 4; // OTA升级模式文件ID
+  google.protobuf.Timestamp create_time = 5; // 创建时间
+  google.protobuf.Timestamp update_time = 6; // 更新时间
+}
+
+message AddOtaBtreeRequest {
+  string name = 1;
+  string remark = 2;
+  int32 file_id = 3;
+}
+
+message DeleteOtaBtreeRequest {
+  int32 id = 1; // OTA升级模式ID
+}
+
+message ListOtaBtreeRequest {
+  string name = 1;
+  int32 page_no = 2;
+  int32 page_size = 3;
+}
+message ListOtaBtreeReply {
+  repeated OtaBtree btrees = 1;
+  int32 page_no = 2;
+  int32 page_size = 3;
+  int32 total_page = 4;
+  int32 total_count = 5;
+}
+
+message OtaVersion {
+  int32 id = 1;
+  string name = 2;
+  string version = 3;
+  optional int32 scenic_area_id = 4;
+  optional int32 car_model_id = 6;
+  jiuyouzx.zzz.v1.OtaContent ota_content = 8;
+  int32 state = 9;
+  google.protobuf.Timestamp create_time = 10;
+  google.protobuf.Timestamp update_time = 11;
+}
+
+message AddOtaVersionRequest {
+  // 版本名称
+  string name = 1;
+  // 版本号
+  string version = 2;
+  // OTA升级模式ID
+  int32 ota_btree_id = 3;
+  // 景区ID
+  int32 scenic_area_id = 4;
+  // 车辆型号ID
+  int32 car_model_id = 5;
+  // 景区配置文件
+  string park_manifest = 11;
+  // OTASource文件ID
+  int32 ota_source_file_id = 12;
+}
+
+message ListOtaVersionRequest {
+  int32 scenic_area_id = 1;
+  int32 model_id = 2;
+  string name = 3;
+  string version = 4;
+  int32 page_no = 5;
+  int32 page_size = 6;
+}
+message ListOtaVersionReply {
+  repeated OtaVersion data = 1;
+  int32 page_no = 2;
+  int32 page_size = 3;
+  int32 total_page = 4;
+  int32 total_count = 5;
+}
+
+message DeleteOtaVersionRequest {
+  int32 id = 1;
+}
+
+message OtaDeploy {
+  int32 id = 1;
+  int32 uuid = 2;
+  int32 car_id = 3;
+  string car_name = 4;
+  string device_id = 5;
+  int32 ota_version_id = 6;
+  string ota_version_name = 7;
+  string ota_version_number = 8;
+  int32 state = 9;
+  string errmsg = 10;
+  jiuyouzx.zzz.v1.OTAProgress progress = 11;
+  google.protobuf.Timestamp create_time = 12;
+  google.protobuf.Timestamp update_time = 13;
+}
+
+message ListOtaDeployRequest {
+  int32 ota_version_id = 1;
+  int32 page_no = 5;
+  int32 page_size = 6;
+
+}
+message ListOtaDeployReply {
+  repeated OtaDeploy data = 1;
+  int32 page_no = 2;
+  int32 page_size = 3;
+  int32 total_page = 4;
+  int32 total_count = 5;
+}
+
+message GetCarOtaDeployRequest {
+  int32 car_id = 1;
+  int32 ota_version_id = 2;
+}
+
+message DeployOtaVersionRequest {
+  int32 ota_version_id = 1;
+  repeated int32 car_ids = 2;
+}
+
+message UpdateOtaDeployProgressRequest {
+  string device_id = 1;
+  jiuyouzx.zzz.v1.OTAProgress ota_progress = 2;
+}

@@ -1,0 +1,6 @@
+openssl genrsa -out ca.key 2048
+openssl req -x509 -new -nodes -key ca.key -subj "/CN=CA/O=Grandrace" -days 36500 -out ca.crt
+
+openssl genrsa -out server.key 2048
+openssl req -new -key server.key -config ./ssl.cnf -subj "/CN=grgrpc.grandrace.tech" -out server.csr
+openssl x509 -req -in server.csr -CA ./ca.crt -CAkey ./ca.key -CAcreateserial -days 36500 -extensions v3_req -extfile ssl.cnf -out server.crt

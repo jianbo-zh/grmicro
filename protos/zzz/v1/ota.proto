@@ -1,0 +1,110 @@
+syntax = "proto3";
+
+package jiuyouzx.zzz.v1;
+option go_package = "grmicro/pkg/pb/zzz/v1;zzzV1";
+
+// OTA升级数据
+message OtaContent {
+    enum RequestSource {
+        UNKNOWN = 0;
+        LOCAL_SERVER = 1;           //本地客户端
+        DEV_SERVER = 2;             //开发测试服务器
+        PRO_SERVER = 3;             //正式运营服务器
+    }
+    // 行为树内容(std:base64)
+    string bt_content = 1;
+    // 行为树内容签名(std:base64)
+	string bt_content_signature = 2;
+    // OTA升级内容（OTASource prototxt 序列化）(std:base64)
+	string ota_content = 3;
+    // OTA升级内容签名(std:base64)
+	string ota_content_signature = 4;
+    // 请求来源
+    RequestSource req_source = 5;
+}
+
+// OTA升级进度
+message OTAProgress {
+    message PkgProgress {
+        enum OTAStage{
+            UNKNOWN = 0;
+            UPGRADING = 1;
+            UPGRADE_SUCCESS = 2;
+            ROLLBACK_SUCCESS = 3;
+            ROLLBACK_FAILED = 4;
+            DOWNLOAD_FAILED = 5;
+            ROLLING_BACK = 6;
+            DOWNLOADING = 7;
+            UPGRADE_FAILED = 8;
+            RESTART_CHECKING = 9;
+            CHECK_SUCCESS = 10;
+        }
+        // 包名
+        string pkg_name = 1;
+        // 状态描述
+        string stage = 2;
+        // 进度百分比
+        double progress = 3;
+        // 状态枚举
+        OTAStage ota_stage = 4;
+    }
+
+    int64 uuid = 1;
+    // 多个包的升级进度
+    repeated PkgProgress progress = 2;
+    // 升级是否完成
+    bool completed = 3;
+}
+
+enum SourceType {
+    APOLLO_DOCKER_IMAGE = 0;
+    APOLLO_CORE_FILE = 1;
+    CARUI_DEB_PACKAGE = 2;
+    CARUI_CONFIG_FILE = 3;
+    PARK_MANIFEST = 4;
+    PERCEPTION_MODEL = 5;
+    AI_AGENT_AUDIO = 6;
+    APOLLO_CONFIG_FILE = 7;
+    OTA_DEB_PACKAGE = 8;
+}
+
+message DockerImage {
+    SourceType source_type = 1;
+    string version = 2;
+    string registry = 3;
+    string image_name = 4;
+    string tag = 5;
+    string image_id = 6;
+}
+
+message OssFile {
+    SourceType source_type = 1;
+    string version = 2;
+    string region = 3;
+    string endpoint = 4;
+    string bucket_name = 5;
+    string object_name = 6;
+    string sha1 = 7;
+}
+
+message HttpFile {
+    SourceType source_type = 1;
+    string version = 2;
+    string url = 3;
+    string sha1 = 4;
+}
+
+// OTA升级内容
+message OTASource {
+    repeated DockerImage docker_image = 1;
+    repeated OssFile oss_file = 2;
+    repeated HttpFile http_file = 3;
+}
+
+enum OTAStatus {
+    UNKNOWN = 0;
+    STARTED = 1;                //已启动升级
+    FAILED = 2;                 //无法调用到升级程序
+    INVALID_SIGNATURE = 3;      //签名错误
+    BUSY = 4;                   //当前已有升级项在执行
+}

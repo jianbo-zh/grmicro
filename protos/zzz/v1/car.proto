@@ -1,0 +1,324 @@
+syntax = "proto3";
+
+package jiuyouzx.zzz.v1;
+option go_package = "grmicro/pkg/pb/zzz/v1;zzzV1";
+
+import "google/protobuf/timestamp.proto";
+import "zzz/v1/map.proto";
+import "zzz/v1/coord.proto";
+import "zzz/v1/ota.proto";
+
+enum Action {
+    ACTION_UNKNOWN = 0;
+    // 用户操作
+    ACTION_USER_SOS_LOCK_CAR = 1;
+    ACTION_USER_LOCK_CAR = 2;
+    ACTION_USER_UNLOCK_CAR = 3;
+    ACTION_USER_RETURN_CAR = 4;
+    ACTION_USER_AUTO_DRIVING = 5;
+    ACTION_USER_MANUAL_DRIVING = 6;
+
+    // 运维操作
+    ACTION_DEVOPS_ENTER_MAINTAIN_MODE = 100;
+    ACTION_DEVOPS_EXIT_MAINTAIN_MODE = 101;
+    ACTION_DEVOPS_UNLOCK_CAR = 102;
+    ACTION_DEVOPS_LOCK_CAR = 103;
+    ACTION_DEVOPS_RETURN_CAR = 104;
+    ACTION_DEVOPS_AUTO_DRIVING = 105;
+    ACTION_DEVOPS_MANUAL_DRIVING = 106;
+    ACTION_DEVOPS_START_CAMERA_STREAM = 107;
+    ACTION_DEVOPS_STOP_CAMERA_STREAM = 108;
+
+    // 管理员操作
+    ACTION_ADMIN_RETURN_CAR = 200;
+    ACTION_ADMIN_UPDATE_MAP_VERSION = 201;
+    ACTION_ADMIN_UPDATE_STATIC_CONFIGS = 202;
+    ACTION_ADMIN_QUERY_LOG_BAG_FILES = 203;
+    ACTION_ADMIN_PACK_UPLOAD_FILES = 204;
+    ACTION_ADMIN_REMOTE_OPERATION_LOGIN = 205;
+    ACTION_ADMIN_REMOTE_OPERATION_LOGOUT = 206;
+    ACTION_ADMIN_DEPLOY_OTA_VERSION = 207;
+    ACTION_ADMIN_UPDATE_FLIGHT_ROUTES = 208; // 发送班次路由
+
+    // 任务系统操作
+    ACTION_TASK_SYSTEM_RETURN_CAR = 300;
+    ACTION_TASK_SYSTEM_UPDATE_FLIGHT_SEAT = 301;
+
+    // 调度系统操作
+    ACTION_DISPATCH_PLAN_PATH = 400;
+    ACTION_DISPATCH_START = 401;
+    ACTION_DISPATCH_RESTART = 402;
+    ACTION_DISPATCH_LOCK_CAR = 403;
+}
+
+message CommonCheckOnlineRequest {
+    string device_id = 1;
+}
+message CommonCheckOnlineReply {
+    bool is_online = 1;
+}
+
+message UserUnlockCarRequest {
+    string device_id = 2;
+}
+message UserUnlockCarReply {}
+
+message UserSOSLockCarRequest {
+    string device_id = 2;
+}
+message UserSOSLockCarReply {}
+
+message UserLockCarRequest {
+    string device_id = 2;
+}
+message UserLockCarReply {}
+
+message UserReturnCarRequest {
+    string device_id = 2;
+}
+message UserReturnCarReply {}
+
+message UserAutoDrivingRequest {
+    string device_id = 2;
+}
+message UserAutoDrivingReply {}
+
+message UserManualDrivingRequest {
+    string device_id = 2;
+}
+message UserManualDrivingReply {}
+
+message DevopsEnterMaintainModeRequest {
+    string device_id = 2;
+}
+message DevopsEnterMaintainModeReply {}
+
+message DevopsExitMaintainModeRequest {
+    string device_id = 2;
+}
+message DevopsExitMaintainModeReply {}
+
+message DevopsUnlockCarRequest {
+    string device_id = 2;
+}
+message DevopsUnlockCarReply {}
+
+message DevopsLockCarRequest {
+    string device_id = 2;
+}
+message DevopsLockCarReply {}
+
+message DevopsReturnCarRequest {
+    string device_id = 2;
+}
+message DevopsReturnCarReply {}
+
+// 摄像头分辨率（宽高比）
+enum Resolution {
+    RES_UNKNOWN = 0;// 未知分辨率
+    RES_360P    = 1;// 360p
+    RES_480P    = 2;// 480p
+    RES_720P    = 3;// 720p
+    RES_1080P   = 4;// 1080p
+}
+// 推流编码格式枚举
+enum VideoCodec {
+    CODEC_UNKNOWN = 0;  // 未知编码
+    CODEC_JPEG    = 1;  // JPEG（单帧）
+    CODEC_H264    = 2;  // H.264
+    CODEC_H265    = 3;  // H.265
+    CODEC_MJPEG   = 4;  // MJPEG（多帧JPEG）
+}
+message DevopsStartCameraStreamRequest {
+    string device_id = 2;
+    uint32 camera_id = 3;
+    string push_url     = 4;  // 推流目标地址（如RTMP://192.168.1.100/live）
+    VideoCodec codec    = 5;  // 视频编码格式（默认H264）
+    Resolution resolution = 6;  // 推流分辨率（需设备支持）
+    int32 fps           = 7;  // 推流帧率（需设备支持，默认30）
+}
+message DevopsStartCameraStreamReply {}
+
+message DevopsStopCameraStreamRequest {
+    string device_id = 2;
+    uint32 camera_id = 3;
+}
+message DevopsStopCameraStreamReply {}
+
+message AdminReturnCarRequest {
+    string device_id = 2;
+}
+message AdminReturnCarReply {}
+
+message AdminUpdateMapVersionRequest {
+    message Data {
+        bytes map_manifest = 1;
+    }
+    string device_id = 2;
+    Data data = 3;
+}
+message AdminUpdateMapVersionReply {}
+
+message AdminUpdateStaticConfigsRequest {
+    message Data {
+        bytes config_bs = 1;
+    }
+    string device_id = 2;
+    Data data = 3;
+}
+message AdminUpdateStaticConfigsReply {}
+
+message AdminQueryLogBagFilesRequest {
+    message Data {
+        repeated string module_names = 1;
+        google.protobuf.Timestamp start_time = 2;
+        google.protobuf.Timestamp end_time = 3;
+    }
+    string device_id = 2;
+    Data data = 3;
+}
+message AdminQueryLogBagFilesReply {
+    message Data {
+        message File {
+            string file_name = 1;
+            int64 file_size_bytes = 2;
+            google.protobuf.Timestamp create_time = 3;
+        }
+        message ModuleFiles {
+            string module_name = 1;
+            repeated File files = 2;
+        }
+        repeated ModuleFiles module_files = 1;
+    }
+    Data data = 1;
+}
+
+message AdminUploadLogBagFilesRequest {
+    message Data {
+        uint64 task_id = 1;
+        repeated string file_names = 2;
+      
+        message Auth {
+          string host = 1;
+          int32 port = 2;
+          string username = 3;
+          string password = 4;
+        }
+        Auth auth = 4;
+    }
+    string device_id = 2;
+    Data data = 3;
+}
+message AdminUploadLogBagFilesReply {
+    message Data {
+        string dl_name = 1;
+    }
+    Data data = 1;
+}
+
+message AdminRemoteOperationLoginRequest {
+    message Data {
+        string vpn_tool = 1;
+        string user = 2;
+        string password = 3;
+    }
+    string device_id = 2;
+    Data data = 3;
+}
+message AdminRemoteOperationLoginReply{}
+
+message AdminRemoteOperationLogoutRequest {
+    message Data {
+        string vpn_tool = 1;
+    }
+    string device_id = 2;
+    Data data = 3;
+}
+message AdminRemoteOperationLogoutReply{}
+
+message AdminUpdateFlightRoutesRequest {
+    string device_id = 2;
+}
+message AdminUpdateFlightRoutesReply {}
+
+message DevopsAutoDrivingRequest {
+    string device_id = 2;
+}
+message DevopsAutoDrivingReply {}
+
+message DevopsManualDrivingRequest {
+    string device_id = 2;
+}
+message DevopsManualDrivingReply {}
+
+message TaskSystemReturnCarRequest {
+    string device_id = 2;
+}
+message TaskSystemReturnCarReply {}
+
+message TaskSystemUpdateFlightSeatRequest {
+    string device_id = 2;
+    int32 stop_id = 3;
+    uint32 saled_seat_num = 4;
+    uint32 get_on_num = 5;
+    uint32 get_off_num = 6;
+    uint32 total_seat_num = 7;
+    uint32 row_seat_num = 8;
+    repeated bool seat_table = 9;
+}
+message TaskSystemUpdateFlightSeatReply {}
+
+message DispatchPlanPathRequest {
+    message Data {
+        Coord start = 1;
+        Coord end = 2;
+        double heading = 3;
+        string map_version = 4;
+        bool is_around_obstacles = 5;
+    }
+    string device_id = 2;
+    Data data = 3;
+}
+message DispatchPlanPathReply {
+    RoutingPath routing_path = 1;
+}
+
+message DispatchStartRequest {
+    message Data {
+        HDMapPath hdmap_path = 1;
+        bool is_around_obstacles = 5;
+    }
+    string device_id = 2;
+    Data data = 3;
+}
+message DispatchStartReply {}
+
+message DispatchRestartRequest {
+    message Data {
+        bool is_around_obstacles = 5;
+    }
+    string device_id = 2;
+    Data data = 3;
+}
+message DispatchRestartReply {}
+
+message DispatchLockCarRequest {
+    message Data {
+        bool is_maintain = 1;
+    }
+    string device_id = 2;
+    Data data = 3;
+}
+message DispatchLockCarReply {}
+
+message AdminDeployOtaVersionRequest {
+    message Data {
+        int64 uuid = 3;
+        OtaContent ota_content = 4;
+    }
+    string device_id = 2;
+    Data data = 3;
+}
+message AdminDeployOtaVersionReply {
+    OTAStatus ota_status = 1;
+}

@@ -1,0 +1,258 @@
+syntax = "proto3";
+
+package jiuyouzx.carconfig.v1;
+option go_package = "grmicro/pkg/pb/micro/carconfig/v1;carconfigV1";
+
+// import "google/protobuf/empty.proto";
+import "google/protobuf/timestamp.proto";
+
+// 消息推送服务
+service Config {
+  // 创建基础配置（文件）
+  rpc CreateBaseConfig(CreateBaseConfigRequest) returns (CarConfig);
+  // 创建景区配置
+  rpc CreateScenicAreaConfig(CreateScenicAreaConfigRequest) returns (CarConfig);
+  // 创建高精地图配置
+  rpc CreateHdMapConfig(CreateHdMapConfigRequest) returns (CarConfig);
+  // 创建景区POI配置
+  rpc CreatePoiConfig(CreatePoiConfigRequest) returns (CarConfig);
+  // 创建CarUI配置
+  rpc CreateCarUiConfig(CreateCarUiConfigRequest) returns (CarConfig);
+  // 获取配置
+  rpc GetCarConfig(GetCarConfigRequest) returns (CarConfig);
+  // 获取多个配置
+  rpc GetCarConfigs(GetCarConfigsRequest) returns (GetCarConfigsReply);
+  // 获取配置列表
+  rpc GetCarConfigList(GetCarConfigListRequest) returns (GetCarConfigListReply);
+  // 删除配置包
+  rpc DeleteCarConfig(DeleteCarConfigRequest) returns (DeleteCarConfigReply);
+  // 下发配置到车端
+  rpc SendConfigToCar(SendConfigToCarRequest) returns (SendConfigToCarReply);
+  // 创建配置包
+  rpc CreateCarConfigPack(CreateCarConfigPackRequest) returns (CarConfigPack);
+  // 获取配置
+  rpc GetCarConfigPack(GetCarConfigPackRequest) returns (CarConfigPack);
+  // 获取配置包列表
+  rpc GetCarConfigPackList(GetCarConfigPackListRequest) returns (GetCarConfigPackListReply);
+  // 删除配置包
+  rpc DeleteCarConfigPack(DeleteCarConfigPackRequest) returns (DeleteCarConfigPackReply);
+  // 下发配置到车端
+  rpc SendConfigPackToCar(SendConfigPackToCarRequest) returns (SendConfigPackToCarReply);
+  // 获取配置下发进度
+  rpc GetDownloadProcess(GetDownloadProcessRequest) returns (GetDownloadProcessReply);
+  // 更新车辆配置状态
+  rpc UpdateConfigStatus(UpdateConfigStatusRequest) returns (UpdateConfigStatusReply);
+}
+
+message UpdateConfigStatusRequest {
+  string device_id = 1;
+  string config_path = 2;
+  string version = 3;
+  string remark = 4;
+}
+message UpdateConfigStatusReply {
+}
+
+message File {
+  int32 id = 1;
+  string file_path = 2;
+  string file_sha1 = 3;
+}
+
+message CarConfig {
+  // 配置ID
+  int32 id = 1;
+  // 景区ID
+  int32 scenic_area_id = 2;
+  int32 model_id = 3;
+  int32 car_id = 4;
+  // 适配车辆版本
+  string car_version = 5;
+  // 配置名称（存储路径）
+  string name = 6;
+  // 配置备注
+  string remark = 7;
+  // 配置版本号
+  string version = 8;
+  // 配置存储路径
+  string save_path = 9;
+  // 配置类型（1-基础配置 2-景区配置 3-高精度地图 4-POI配置）
+  int32 content_type = 12;
+  // 配置内容字段（1-file_id 2-pbtext）
+  int32 content_field = 13;
+  // 配置文件ID
+  int32 content_file_id = 14;
+  // 配置内容（pbtext格式）
+  string content_pbtext = 15;
+  // 内容sha1校验
+  string content_sha1 = 16;
+  // 资源清单
+  repeated int32 resource_file_ids = 17;
+  // 创建时间
+  google.protobuf.Timestamp create_time = 18;
+}
+
+message CarConfigPack {
+  // 配置ID
+  int32 id = 1;
+  // 景区ID
+  int32 scenic_area_id = 2;
+  int32 model_id = 3;
+  int32 car_id = 4;
+  // 适配车辆版本
+  string car_version = 5;
+  // 配置名称（存储路径）
+  string name = 6;
+  // 配置备注
+  string remark = 7;
+  // 配置版本号
+  string version = 8;
+  // 资源清单
+  repeated int32 config_ids = 9;
+  // 创建时间
+  google.protobuf.Timestamp create_time = 10;
+}
+
+message CreateBaseConfigRequest {
+  int32 scenic_area_id = 1;
+  int32 model_id = 2;
+  int32 car_id = 3;
+  string car_version = 4;
+  string name = 5;
+  string remark = 6;
+  string save_path = 7;
+  int32 content_file_id = 8;
+}
+
+message CreateScenicAreaConfigRequest {
+  string name = 1;
+  string remark = 2;
+  int32 scenic_area_id = 3;
+}
+
+message CreateHdMapConfigRequest {
+  string name = 1;
+  string remark = 2;
+  int32 scenic_area_id = 3;
+}
+
+message CreatePoiConfigRequest {
+  string name = 1;
+  string remark = 2;
+  int32 scenic_area_id = 3;
+}
+
+message CreateCarUiConfigRequest {
+  string name = 1;
+  string remark = 2;
+  int32 scenic_area_id = 3;
+}
+
+message GetCarConfigRequest {
+  int32 config_id = 1;
+}
+
+message GetCarConfigsRequest {
+  repeated int32 config_ids = 1;
+}
+message GetCarConfigsReply {
+  repeated CarConfig data = 3;
+}
+
+message GetCarConfigListRequest {
+  string name = 1;
+  int32 scenic_area_id = 2;
+  int32 model_id = 3;
+  int32 car_id = 4;
+  string car_version = 5;
+  int32 offset = 6;
+  int32 limit = 7;
+}
+
+message GetCarConfigListReply {
+  repeated CarConfig data = 3;
+  uint32 total_count = 4;
+}
+
+message DeleteCarConfigRequest {
+  int32 config_id = 1;
+}
+
+message DeleteCarConfigReply {
+}
+
+message SendConfigToCarRequest {
+  int32 config_id = 1;
+  repeated int32 car_ids = 2;
+  string remark = 3;
+}
+
+message SendConfigToCarReply {
+  message Result {
+    int32 download_id = 1;
+    string errmsg = 2;
+  }
+  map<int32,Result> data = 3;
+}
+
+message GetDownloadProcessRequest {
+  int32 download_id = 1;
+}
+message GetDownloadProcessReply {
+  message Data {
+    string download_state = 1;
+    int32 download_process = 2;
+  }
+  Data data = 3;
+}
+
+
+message CreateCarConfigPackRequest {
+  int32 scenic_area_id = 1;
+  int32 model_id = 2;
+  int32 car_id = 3;
+  string car_version = 4;
+  string name = 5;
+  string remark = 6;
+  repeated int32 config_ids = 7;
+}
+
+message GetCarConfigPackRequest {
+  int32 config_pack_id = 1;
+}
+
+message GetCarConfigPackListRequest {
+  string name = 1;
+  int32 scenic_area_id = 2;
+  int32 model_id = 3;
+  string car_version = 4;
+  int32 offset = 5;
+  int32 limit = 6;
+}
+
+message GetCarConfigPackListReply {
+  repeated CarConfigPack data = 3;
+  uint32 total_count = 4;
+}
+
+message DeleteCarConfigPackRequest {
+  int32 config_pack_id = 1;
+}
+
+message DeleteCarConfigPackReply {
+}
+
+message SendConfigPackToCarRequest {
+  int32 config_pack_id = 1;
+  repeated int32 car_ids = 2;
+  string remark = 3;
+}
+
+message SendConfigPackToCarReply {
+  message Result {
+    int32 download_id = 1;
+    string errmsg = 2;
+  }
+  
+  map<int32,Result> data = 3;
+}

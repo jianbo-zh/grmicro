@@ -1,0 +1,64 @@
+syntax = "proto2";
+
+package common.iproto;
+option go_package = "git.grandrace.cn/iproto/ipark/v3/common;common";
+
+import "modules/common_msgs/iproto_msgs/error_code.proto";
+
+enum SendTo {
+  IOT = 0;
+  GUI = 1;
+}
+
+enum SupportType {
+  CAN_NOT = 0;
+  CAN_MANUAL = 1;
+  CAN_AUTO = 2;
+  CAN_REMOTE = 4;
+  CAN_MANUAL_AUTO = 3;
+  CAN_MANUAL_REMOTE = 5;
+  CAN_AUTO_REMOTE = 6;
+  CAN_MANUAL_AUTO_REMOTE = 7;
+}
+
+message Header {
+  // 发送方系统名称,
+  enum SysName {
+    // CarUI
+    CARUI = 0;
+    // 管理后台
+    ADMIN = 1;
+    // 用户小程序端
+    USER = 2;
+    // 运维小程序端
+    DEVOPS = 3;
+    // 后端系统
+    SERVER = 4;
+    // 车端
+    VEHICLE = 5;
+    // 用户APP端
+    USER_APP = 6;
+    // 调度中心
+    DISPATCH_CENTER = 7;
+    // Agent
+    AGENT = 8;
+  }
+
+  // 时间戳
+  optional double timestamp_sec = 1;
+
+  // 每转发到一个节点，信息增加
+  repeated SysName from_system = 2;
+
+  // 接收方系统名称
+  optional SysName to_system = 3;
+
+  // 唯一序列号，使用系统名+userid+时间戳(ns)做sha1 hash
+  optional string trace_id = 4;
+
+  // uuid ns时间戳
+  optional uint64 uuid = 5;
+
+  // 消息状态, 请求不带该信息，回复必须带
+  optional StatusPb status = 8;
+}

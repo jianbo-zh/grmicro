@@ -1,0 +1,265 @@
+syntax = "proto3";
+
+package jiuyouzx.zzz.v1;
+option go_package = "grmicro/pkg/pb/zzz/v1;zzzV1";
+
+import "zzz/v1/ota.proto";
+
+enum CollectDataName {
+  Unknow = 0;
+  Event_AlarmReport = 1;
+  Event_AlarmSupport = 2;
+  Metric_ModuleStatus = 3;
+  Metric_BatData = 4;
+  Event_ChassisState = 5;
+  Event_ChassisError = 6;
+  Event_EmergencyBrake = 7;
+  Metric_ChassisData = 8;
+  Event_CurrentVersion = 9;
+  Event_ResourceProgress = 10;
+  Metric_GpsData = 11;
+  Metric_GpsStatus = 12;
+  Event_SolType = 13;
+  Metric_GuardianData = 14;
+  Event_GuardianStatus = 15;
+  Metric_FenceData = 16;
+  Event_VoiceAnnouncements = 17;
+  Metric_FenceId = 18;
+  Metric_UltrasonicData = 19;
+  Metric_LocalizationData = 20;
+  Event_PInCarDetect = 21;
+  Metric_PerceptionObstacles = 22;
+  Event_LocatedType = 23;
+  Event_AutoPhase = 24;
+  Event_VehicleState = 25;
+  Event_PowerOn = 26;
+  Metric_SysInfo = 27;
+  Event_NearbyPOI = 28;
+  Event_UOCState = 29;
+  Event_OTAProgress = 30;
+}
+
+message CollectData {
+  // Common
+  message Common {
+    string name = 1;
+    string module_name = 2;
+    uint64 uuid = 3;
+  }
+
+  // Alarm
+  message Event_AlarmReport {
+    bytes alarm_info = 1;
+  }
+  message Event_AlarmSupport {
+    int64 support_type = 1;
+  }
+  // 模块状态 0：未知 1：正常 2：INFO告警 3：WARN告警 4：ERROR告警 5：FATAL告警 6：未启动
+  message Metric_ModuleStatus {
+    int64 camera = 1;
+    int64 canbus = 2;
+    int64 communication = 3;
+    int64 control = 4;
+    int64 fence = 5;
+    int64 gps = 6;
+    int64 guardian = 7;
+    int64 lidar = 8;
+    int64 localization = 9;
+    int64 perception = 10;
+    int64 planning = 11;
+    int64 prediction = 12;
+    int64 radar = 13;
+    int64 routing = 14;
+    int64 state_machine = 15;
+    int64 static_tf = 16;
+    int64 worker = 17;
+  }
+  // Canbus
+  message Metric_BatData {
+    // 电量
+    double soc = 1;
+    optional double voltage = 2;
+    optional double current = 3;
+    optional double temp = 4;
+  }
+  message Event_ChassisState {
+    // 0-手动模式  1-自动模式
+    int64 mode = 1;
+    // 1-D档 0:N档 2-R档 3-车辆异常
+    int64 gear = 2;
+  }
+  message Event_ChassisError {
+    int64 level = 1;
+    optional int64 err_code = 2;
+  }
+  message Event_EmergencyBrake {
+    // 0-松开状态 1-按下状态
+    int64 flag = 1;
+  }
+  message Metric_ChassisData {
+    double speed_mps = 1;
+    optional double brake_pct = 2;
+    optional double steering_pct = 3;
+    optional double throttle_pct = 4;
+  }
+  // Communication
+  message Event_CurrentVersion {
+    string gr_auto = 1;
+    string gr_ui = 2;
+    string gr_resource = 3; // gr_manifest
+    optional string gr_dl_model = 4;
+  }
+  message Event_ResourceProgress {
+    int64 type = 2;
+    int64 progress = 4;
+    optional int64 uuid = 3;
+    optional int64 kind = 1;
+  }
+  // Gps
+  message Metric_GpsData {
+    double latitude = 1;
+    double longitude = 2;
+    double altitude = 3;
+  }
+  message Metric_GpsStatus {
+    int64 sats_use_num = 1;
+    int64 diff_age = 2;
+  }
+  message Event_SolType {
+    int64 sol_state = 1;
+    int64 sol_type = 2;
+  }
+  // Guardian
+  message Metric_GuardianData {
+    double limit_speed_forward = 1;
+    double limit_speed_reverse = 2;
+  }
+  message Event_GuardianStatus {
+    int64 enable_fence = 1;
+    int64 enable_guardian = 2;
+  }
+  message Metric_FenceData {
+    // 前向限速
+    double fence_limit_speed_forward = 1;
+    // 后向限速
+    double fence_limit_speed_reverse = 2;
+    // 干预距离
+    double intervene_distance = 3;
+  }
+  message Event_VoiceAnnouncements {
+    // 0：主动安全限速过低 1：主动安全限速为零 2：地理围栏限速过低 3：地理围栏限速为零
+    int64 voice_broadcast_type = 1;
+  }
+  message Metric_FenceId {
+    string start_fence_id = 1;
+    string end_fence_id = 2;
+  }
+  message Metric_UltrasonicData {
+    double front_right_distance = 1;
+    double front_left_distance = 2;
+    double front_central_distance = 3;
+    double back_right_distance = 4;
+    double back_left_distance = 5;
+    double back_central_distance = 6;
+  }
+  // Localization
+  message Metric_LocalizationData {
+    double heading = 1;
+    double pos_x = 2;
+    double pos_y = 3;
+    double pos_z = 4;
+  }
+  // Perception
+  message Event_PInCarDetect {
+    int64 carin_res = 1;
+  }
+  message Metric_PerceptionObstacles {
+    // type: 3-pedestrian,4-bicycle,5-vehicle
+    int64 type = 1;
+    double spd_x = 2;
+    double spd_y = 3;
+    double spd_z = 4;
+    double px = 5;
+    double py = 6;
+    double pz = 7;
+    double dir_x = 8;
+    double dir_y = 9;
+    double dir_z = 10;
+  }
+  // Planning
+  message Event_LocatedType {
+    int64 located_type = 1;
+  }
+  message Event_AutoPhase {
+    // phase：start、driving、stop、arrived（枚举 1,2,3,4）
+    int64 phase = 1;
+  }
+  // StateMachine
+  message Event_VehicleState {
+    int64 vehicle_state = 1;
+  }
+  // SysMonitor
+  message Event_PowerOn {
+    int64 now_ontime = 1;
+    int64 last_uptime = 2;
+    optional int64 last_ontime = 3;
+    optional int64 last_offtime = 4;
+  }
+  message Metric_SysInfo {
+    double cpu_load = 1;
+    double cpu_temp = 2;
+    double cpu_usage = 3;
+    double data_box_total = 4;
+    double data_box_usage = 5;
+    double disk_load = 6;
+    optional double gpu_hz = 7;
+    double gpu_temp = 8;
+    double gpu_usage = 9;
+    double mem_total = 10;
+    double mem_usage = 11;
+  }
+  // Worker
+  message Event_NearbyPOI {
+    bytes poi_info = 1;
+  }
+  message Event_UOCState {}
+
+  string name = 1;
+  string module_name = 2;
+  uint64 uuid = 3;
+
+  oneof data {
+    Metric_ModuleStatus module_status = 4;
+    Metric_BatData bat_data = 5;
+    Metric_ChassisData chassis_data = 6;
+    Metric_GpsData gps_data = 7;
+    Metric_GpsStatus gps_status = 8;
+    Metric_GuardianData guardian_data = 9;
+    Metric_FenceData fence_data = 10;
+    Metric_FenceId fence_id = 11;
+    Metric_UltrasonicData ultrasonic_data = 12;
+    Metric_LocalizationData localization_data = 13;
+    Metric_PerceptionObstacles perception_obstacles = 14;
+    Metric_SysInfo sys_info = 15;
+    Event_AlarmReport alarm_report = 16;
+    Event_AlarmSupport alarm_support = 17;
+    Event_ChassisState chassis_state = 18;
+    Event_ChassisError chassis_error = 19;
+    Event_EmergencyBrake emergency_brake = 20;
+    Event_CurrentVersion current_version = 21;
+    Event_ResourceProgress resource_progress = 22;
+    Event_SolType sol_type = 23;
+    Event_GuardianStatus guardian_status = 24;
+    Event_VoiceAnnouncements voice_announcements = 25;
+    Event_PInCarDetect pin_car_detect = 26;
+    Event_LocatedType located_type = 27;
+    Event_AutoPhase auto_phase = 28;
+    Event_VehicleState vehicle_state = 29;
+    Event_PowerOn power_on = 30;
+    Event_NearbyPOI nearby_poi = 31;
+    Event_UOCState uoc_state = 32;
+
+    // ota.OTAProcess 升级进度
+    OTAProgress ota_progress = 33;
+  }
+}

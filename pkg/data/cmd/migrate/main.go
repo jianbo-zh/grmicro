@@ -1,0 +1,46 @@
+package main
+
+import (
+	"context"
+	"fmt"
+
+	"github.com/go-kratos/kratos/v2/encoding/json"
+
+	_ "go.uber.org/automaxprocs"
+
+	"grmicro/pkg/libs/bootstrap"
+)
+
+// go build -ldflags "-X main.Version=x.y.z"
+var (
+	Version = "1.0.0"
+)
+
+func init() {
+	bootstrap.RegisterServiceInfo(
+		"jydata.migrate",
+		Version,
+		map[string]string{},
+		"jydata",
+	)
+
+	// UseEnumNumbers 枚举类型返回数字
+	json.MarshalOptions.UseEnumNumbers = true
+}
+
+func main() {
+	ctx := context.Background()
+	config := bootstrap.LoadConfig()
+	logger := bootstrap.NewLoggerProvider(bootstrap.Service, config.Log)
+
+	migrater, cleanup, err := wireApp(config.Infra, logger)
+	if err != nil {
+		panic(err)
+	}
+	defer cleanup()
+
+	if err := migrater.Run(ctx); err != nil {
+		panic(err)
+	}
+	fmt.Println("migrate success")
+}

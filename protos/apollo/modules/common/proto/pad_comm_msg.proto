@@ -1,0 +1,21 @@
+syntax = "proto2";
+
+package apollo.common;
+
+import "modules/common/proto/header.proto";
+
+message PadSpeedLimit {
+  optional bool limit_en = 1;//使能
+  //速度下方 全局控速配置
+  optional double speed_limit_max = 2;  // m/s
+  optional double speed_limit_min = 3;  // m/s
+  optional double speed_limit_cur = 4;  // m/s
+}
+
+message PadSpeedLimitMsg {
+  // control mode, set mode according to low level definition
+  optional apollo.common.Header header = 1;
+
+  //速度下方 全局控速配置
+  optional PadSpeedLimit limit = 2;
+}

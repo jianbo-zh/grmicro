@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+package jiuyouzx.zzz.v1;
+option go_package = "grmicro/pkg/pb/zzz/v1;zzzV1";
+
+message Coord {
+    double lon_wgs84 = 1;
+    double lat_wgs84 = 2;
+}
+
+message CoordPoint {
+    double lon_wgs84 = 1;
+    double lat_wgs84 = 2;
+    double lon_gcj02 = 3;
+    double lat_gcj02 = 4;
+    double lon_bd = 5;
+    double lat_bd = 6;
+}
+
+message CoordSegment {
+    repeated CoordPoint points = 1;
+    double length = 2;
+}
+
+message CoordPath {
+  repeated CoordSegment segments = 1;
+  double length = 2;
+}
+
+message CoordRoute {
+    repeated CoordPath paths = 1;
+    double length = 2;
+}

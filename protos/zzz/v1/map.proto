@@ -1,0 +1,200 @@
+syntax = "proto2";
+
+package jiuyouzx.zzz.v1;
+option go_package = "grmicro/pkg/pb/zzz/v1;zzzV1";
+
+
+message HDMapPath {
+  enum ChangeLaneType {
+    FORWARD = 0;
+    LEFT = 1;
+    RIGHT = 2;
+  }
+  message LaneSegment {
+    optional string id = 1;
+    optional double start_s = 2;
+    optional double end_s = 3;
+  }
+  message Passage {
+    repeated LaneSegment segment = 1;
+    optional bool can_exit = 2;
+    optional ChangeLaneType change_lane_type = 3 [default = FORWARD];
+  }
+  message RoadSegment {
+    optional string id = 1;
+    repeated Passage passage = 2;
+  }
+  message Measurement {
+    optional double distance = 1;
+  }
+
+  repeated RoadSegment road = 1;
+  optional Measurement measurement = 2;
+
+  message LaneWaypoint {
+    required double x = 1;
+    required double y = 2;
+    required string id = 3;
+    required double s = 4;
+    optional double heading = 5;
+  }
+  // 会对传入的 起点和终点进行匹配，返回的起点和终点是最短路径上的起点和终点
+  optional LaneWaypoint start_point = 3;
+  optional LaneWaypoint end_point = 4;
+}
+
+// 路由请求
+// CMD_ROUTING_REQ/CMD_ROUTING_PATH_CHOOSE
+message RoutingPath {
+  message Path {
+    message Segement {
+      message Point {
+        optional double x = 1;
+        optional double y = 2;
+        optional double lon = 3;
+        optional double lat = 4;
+      }
+      repeated Point point = 1;
+    }
+    repeated Segement segement = 1;
+  }
+
+  // 经纬度路径
+  repeated Path path = 1;
+  // 高精地图路径
+  repeated HDMapPath hdmap_paths = 2;
+
+  optional int64 id = 3;
+}
+
+// 获取景区配置
+// CMD_UPDATE_MAP_MANIFEST/CMD_GET_MAP_MANIFEST
+message MapManifest {
+  // 地图定义（景区：POI与地图）
+  message ParkMap {
+    message GpsLoc {
+      required double wgs_lon = 1;
+      required double wgs_lat = 2;
+      required double gcj_lon = 3;
+      required double gcj_lat = 4;
+      required double bd_lon = 5;
+      required double bd_lat = 6;
+    }
+
+    message File {
+      // 文件名（filesha1+后缀，
+      // 示例：1d23706cf8b4c26b7cdf39f5b3c8ce03bb0412e4.png）
+      required string file_name = 2;
+      // 下载地址
+      required string download_url = 3;
+    }
+
+    // POI
+    message POI {
+      // 类型
+      enum Type {
+        // 未知
+        Unknown = 0;
+        // 停车点
+        ParkingSpot = 1;
+        // 景点
+        TouristSpot = 2;
+        // 厕所
+        Toilet = 3;
+        // 商铺
+        Shop = 4;
+        // 出入口
+        EntranceAndExit = 5;
+      }
+
+      // ID
+      required int32 id = 1;
+      // 名称
+      required string name = 2;
+      // 类型
+      required Type type = 3;
+      // 别名
+      optional string alias = 4;
+      // 经度（WGS84坐标系-GPS坐标国际标准）
+      required double wgs_lon = 5;
+      // 纬度（WGS84坐标系-GPS坐标国际标准）
+      required double wgs_lat = 6;
+      // 经度（GCJ02坐标系-中国坐标偏移标准）
+      required double gcj_lon = 7;
+      // 纬度（GCJ02坐标系-中国坐标偏移标准）
+      required double gcj_lat = 8;
+      // 经度（百度地图坐标系）
+      required double bd_lon = 9;
+      // 纬度（百度地图坐标系）
+      required double bd_lat = 10;
+      // 简介
+      optional string intro_text = 11;
+      // 图集
+      repeated File image_files = 12;
+      // 语音播报
+      optional File audio_file = 13;
+      // 视频讲解
+      optional File vedio_file = 14;
+      // 播报范围（单位：米）
+      optional int32 audio_radius = 15;
+      // 停车区域半径（单位：米）
+      optional int32 parking_area_radius = 16;
+      // 缩放等级
+      optional int32 level = 17;
+    }
+
+    // 高清地图
+    message HDMaps {
+      // 规划使用地图
+      required File base_map = 1;
+      // 路由地图
+      required File routing_map = 2;
+      // dv使用，降采样
+      required File sim_map = 3;
+      // 围栏地图
+      required File fence_map = 4;
+    }
+
+    // 景区彩绘地图
+    message MapLayer {
+      // 西南角坐标
+      required GpsLoc southwest = 1;
+      // 东北角坐标
+      required GpsLoc northeast = 2;
+      // 图层文件
+      required File layer_file = 3;
+    }
+
+    // 当前版本（示例：20240513175520.123456）
+    required string version = 1;
+
+    // 景区ID
+    required int32 scenic_area_id = 2;
+
+    // POI点
+    repeated POI pois = 3;
+
+    // 高清地图
+    required HDMaps hd_maps = 4;
+
+    // 景区时区
+    required int32 timezone = 5;
+
+    // 背景音乐
+    repeated File bgms = 6;
+
+    // 地图图层
+    required MapLayer map = 7;
+  }
+
+  // 到poi点的距离，米（poi到高精度地图lane上的s投影,
+  // 也就是车距离poi多少米范围内开始播报） 前向
+  required double max_forward_s = 1;
+  // 后向
+  required double max_back_s = 2;
+  // poi点到道路中心线的距离阈值，米（poi到高精度地图lane上的l投影）
+  required double max_l = 3;
+  // 景区地图
+  required ParkMap park_map = 4;
+}
+  

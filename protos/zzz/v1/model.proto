@@ -1,0 +1,266 @@
+syntax = "proto2";
+
+package jiuyouzx.zzz.v1;
+option go_package = "grmicro/pkg/pb/zzz/v1;zzzV1";
+
+
+// 坐标描述 (x, y, z)
+message Position {
+  optional float x = 1 [default = 0.0];
+  optional float y = 2 [default = 0.0];
+  optional float z = 3 [default = 0.0];
+}
+
+// 角度描述 (roll, pitch, yaw)
+message Angle {
+  optional float roll = 1 [default = 0.0];
+  optional float pitch = 2 [default = 0.0];
+  optional float yaw = 3 [default = 0.0];
+}
+
+// 计算节点描述
+message Process {
+  optional string name = 1;            // 进程名称 (e.g., "camera_node")
+  optional string binary = 2;          // 可执行文件路径
+  repeated string args = 3;            // 启动参数
+  optional bool run_in_docker = 4;     // 是否在 Docker 内运行
+  optional string docker_image = 5;    // Docker 镜像名称
+  optional bool is_service = 6;        // 是否为常驻服务
+  optional string service_name = 7;    // 服务名称 (e.g., "camera.service")
+}
+
+// 计算单元描述
+message ComputingUnit {
+  optional uint32 id = 1;
+  optional string model = 2;
+  optional string ip = 3;
+  repeated Process processes = 4; // 当前计算单元运行的节点列表
+  optional string username = 5;       // 用户名
+  optional float memory_size = 6;     // 内存大小（单位：GB）
+  optional float disk_size = 7;       // 磁盘大小（单位：GB）
+  optional string cpu_power = 8;      // CPU算力描述（如"4核8线程"）
+  optional string gpu_power = 9;      // GPU算力描述（如"NVIDIA Jetson Xavier, 32TOPS"）
+
+  //可读名称
+  optional string name = 10;                // 设备名称
+}
+
+// 激光雷达描述
+message Lidar {
+  // 设备信息
+  optional uint32 id = 1;                     // 唯一标识符
+  optional string model = 2;                  // 型号（如：禾赛AT128、速腾M1）
+  optional string hardware_version = 3;       // 硬件版本（如：HW1.2）
+  optional string firmware_version = 4;       // 固件版本（如：FW2.1.3）
+  optional string serial_number = 5;          // 设备序列号（用于唯一追踪）
+  optional string ip_address = 6;             // 通信IP
+  optional string frame_id = 7;               // 坐标系名称
+  
+  // 性能参数
+  optional float max_range = 8;               // 最大探测距离（单位：米）
+  optional float min_range = 9;               // 最小探测距离（单位：米）
+  optional float range_accuracy = 10;          // 测距精度（单位：±厘米）
+  optional float horizontal_fov = 11;         // 水平视场角（单位：度）
+  optional float vertical_fov = 12;           // 垂直视场角（单位：度）
+  optional float angular_resolution = 13;     // 角分辨率（单位：度/线）
+  optional uint32 points_per_second = 14;     // 点频（单位：点/秒）
+  optional float min_reflectivity = 15;       // 最小可探测反射率（如10%）
+  optional bool multi_echo_support = 16;      // 是否支持多回波检测
+
+  // 安装与物理参数
+  optional Position mount_position = 17;      // 安装坐标（x,y,z）
+  optional Angle mount_angle = 18;            // 安装角度（roll, pitch, yaw）
+  optional float weight = 19;                 // 重量（单位：kg）
+  optional string mounting_method = 20;       // 安装方式（如"车顶嵌入式"）
+
+  // 环境适应参数
+  optional string operating_temp = 21;         // 工作温度范围（如"-20°C~60°C"）
+  optional string ip_rating = 22;             // 防护等级（如"IP67"）
+  optional float vibration_resistance = 23;   // 抗震等级（单位：g）
+  optional float waterproof_rating = 24;      // 防水等级（单位：米）
+  optional bool sunlight_immunity = 25;       // 是否抗阳光干扰
+  optional uint32 wavelength = 26;           // 激光波长（单位：nm）
+
+  // 数据输出参数
+  optional string pointcloud_format = 27;     // 点云格式（如"xyz-intensity"）
+  optional uint32 packet_frequency = 28;      // 数据包频率（Hz）
+  optional uint32 points_per_packet = 29;     // 每包点数
+  optional bool has_timestamp = 30;           // 是否带时间戳
+  optional string coord_system = 31;          // 坐标系定义（如"车体坐标系-前右下"）
+
+  //可读名称
+  optional string name = 32;                // 设备名称
+}
+
+// 摄像头描述
+message Camera {
+  optional uint32 id = 1;
+  optional string model = 2;
+  optional Position mount_position = 3;
+  optional Angle mount_angle = 4;
+  optional float fov = 5;                // 视场角 (度)
+  optional string frame_id = 6;          // 坐标系名称
+  optional string control_protocol = 7;  // 控制协议 (e.g., "GigE", "USB", "MIPI")
+  optional string lens_type = 8;         // 镜头类型 (e.g., "wide_angle", "telephoto", "fisheye")
+  optional uint32 shutter_speed = 9;      // 快门速度 (毫秒)
+  optional float data_frequency = 10;     // 数据频率 (Hz)
+  
+  //可读名称
+  optional string name = 11;                // 设备名称
+}
+
+// 超声波描述
+message Ultrasonic {
+  optional uint32 id = 1;
+  optional string model = 2;
+  optional Position mount_position = 3;
+  optional Angle mount_angle = 4;
+  optional float max_range = 5;        // 最大探测距离（单位：米）
+  optional float min_range = 6;        // 最小探测距离（单位：米）
+  optional float fov = 7;             // 视场角（单位：度）
+  optional float data_frequency = 8;   // 数据频率（单位：Hz）
+
+  //可读名称
+  optional string name = 9;                // 设备名称
+}
+
+// GNSS描述
+message GNSS {
+  optional uint32 id = 1;
+  optional string model = 2;
+  optional Position mount_position = 3;      // 主天线安装位置
+  optional Angle mount_angle = 4;
+  optional string frame_id = 5;              // 坐标系名称
+  optional Position primary_antenna_position = 6;  // 主天线安装位置
+  optional Position secondary_antenna_position = 7; // 从天线安装位置
+
+  //可读名称
+  optional string name = 8;                // 设备名称
+}
+
+// 车灯控制描述
+message Light {
+  optional uint32 id = 1;
+  optional string type = 2;       // 类型 (e.g., "headlight", "taillight")
+  optional string control_mode = 3; // 控制模式 (e.g., "PWM", "CAN")
+  optional string default_state = 4 [default = "off"]; // 默认状态
+}
+
+// 音响设备描述
+message Speaker {
+  optional uint32 id = 1;
+  optional string model = 2;
+  optional string control_protocol = 3; // 控制协议 (e.g., "ALSA", "PulseAudio")
+  optional uint32 channel_count = 4;    // 声道数量
+
+  //可读名称
+  optional string name = 5;                // 设备名称
+}
+
+// 话筒设备描述
+message Microphone {
+  optional uint32 id = 1;
+  optional string model = 2;
+  optional string type = 3;             // 类型 (e.g., "single", "array")
+  optional uint32 array_size = 4;       // 阵列大小 (仅当 type="array" 时有效)
+  optional string control_protocol = 5; // 控制协议 (e.g., "ALSA", "PulseAudio")
+}
+
+// 车门描述
+message Door {
+  optional uint32 id = 1;
+  optional string side = 2;            // 位置 (e.g., "front_left", "rear_right")
+  optional string control_protocol = 3; // 控制协议 (e.g., "CAN", "LIN")
+  optional bool is_locked = 4;         // 是否锁定
+}
+
+// 车窗描述
+message Window {
+  optional uint32 id = 1;
+  optional string side = 2;            // 位置 (e.g., "front_left", "rear_right")
+  optional string control_protocol = 3; // 控制协议 (e.g., "CAN", "LIN")
+  optional uint32 position = 4;        // 开合百分比 (0-100)
+}
+
+// 空调描述
+message AirConditioner {
+  optional uint32 id = 1;
+  optional string control_protocol = 2; // 控制协议 (e.g., "CAN", "TCP/IP")
+  optional float temperature = 3;      // 温度设定 (摄氏度)
+  optional uint32 fan_speed = 4;       // 风速等级 (1-10)
+}
+
+// 座椅描述
+message Seat {
+  optional uint32 id = 1;
+  optional string side = 2;            // 位置 (e.g., "driver", "passenger")
+  optional string control_protocol = 3; // 控制协议 (e.g., "CAN", "LIN")
+  optional uint32 position = 4;        // 位置记忆编号
+}
+
+// 路由器描述
+message Router {
+  optional uint32 id = 1;
+  optional string control_protocol = 2; // 控制协议 (e.g., "SSH", "HTTP")
+  optional string ip_address = 3;       // IP地址
+}
+
+// 交换机描述
+message Switch {
+  optional uint32 id = 1;
+  optional string control_protocol = 2; // 控制协议 (e.g., "SNMP", "Telnet")
+  optional uint32 port_count = 3;       // 端口数量
+}
+
+// 显示屏描述
+message Display {
+  optional uint32 id = 1;
+  optional string type = 2;       // 类型 (e.g., "internal", "external")
+  optional uint32 width = 3;      // 分辨率宽
+  optional uint32 height = 4;     // 分辨率高
+  optional string interface = 5;  // 接口类型 (e.g., "HDMI", "LVDS")
+
+  //可读名称
+  optional string name = 6;                // 设备名称
+}
+
+// 车辆规格
+message VehicleSpec {
+  optional float length = 1;             // 车长 (米)
+  optional float width = 2;              // 车宽 (米)
+  optional float height = 3;            // 车高 (米)
+  optional float wheelbase = 4;          // 轴距 (米)
+  optional float track = 5;              // 轮距 (米)
+  optional float max_steering_angle = 6; // 最大转向角 (度)
+  optional float steering_ratio = 7;    // 方向盘转向比
+  optional float wheel_diameter = 8;     // 车轮直径 (米)
+  optional float min_turning_radius = 9; // 最小转弯半径 (米)
+}
+
+// 硬件平台配置
+message HardwarePlatform {
+  optional string name = 1;                  // 平台名称
+  repeated ComputingUnit computing_units = 2; // 计算单元列表
+  repeated Lidar lidars = 3;                 // 激光雷达列表
+  repeated Camera cameras = 4;               // 摄像头列表
+  repeated Ultrasonic ultrasonics = 5;       // 超声波列表
+  repeated GNSS gnss = 6;                    // GNSS列表
+  repeated Light lights = 7;                 // 车灯列表
+  repeated Speaker speakers = 8;             // 音响设备列表
+  repeated Display displays = 9;             // 显示屏列表
+  repeated Seat seats = 10;                  // 座椅列表
+  repeated Router routers = 11;               // 路由器列表
+  repeated Switch switchs = 12;               // 交换机
+  repeated Window windows = 13;               // 窗户
+  repeated Door doors = 14;                   // 门
+  repeated Microphone microphones = 15;       // 麦克风
+  repeated AirConditioner air_conditioner = 16; // 空调
+  optional VehicleSpec spec = 17;            // 车辆规格
+}
+
+// 车型描述
+message VehicleDescription {
+  optional string brand = 1;
+  optional string model = 2;
+  optional HardwarePlatform platforms = 3;   // 支持的硬件平台列表
+}

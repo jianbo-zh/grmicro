@@ -1,0 +1,68 @@
+syntax = "proto3";
+package ota;
+option go_package = "git.grandrace.cn/iproto/ipark/v3/ota;ota";
+
+message EmptyMsg {
+
+}
+
+service OTAService {
+    rpc StartOtaRequest(OTARequest) returns (OTAResponse);
+}
+
+service NotifyOTAProgress {
+    rpc NotifyOtaProgress(OTAProgress) returns (EmptyMsg);
+}
+
+message OTARequest {
+    enum RequestSource {
+        UNKNOWN = 0;
+        LOCAL_SERVER = 1;           //本地客户端
+        DEV_SERVER = 2;             //开发测试服务器
+        PRO_SERVER = 3;             //正式运营服务器
+    }
+
+    int64 uuid = 1;                 // 配置下发唯一标识（时间戳，精度到ns）
+    string bt_content = 2;          // 行为树内容
+    bytes bt_signature = 3;         // 服务器私钥签名内容
+    string ota_source = 4;          // 升级资源包manifest文件
+    bytes ota_source_signature = 5; // 服务器私钥签名内容
+    RequestSource req_source = 6;   // 请求来源        
+}
+
+message OTAResponse {
+    enum OTAStatus {
+        UNKNOWN = 0;
+        STARTED = 1;                //已启动升级
+        FAILED = 2;                 //无法调用到升级程序
+        INVALID_SIGNATURE = 3;      //签名错误
+        BUSY = 4;                   //当前已有升级项在执行
+    }
+    OTAStatus status = 1;
+}
+
+message pkgProgress {
+    enum OTAStage{
+        UNKNOWN = 0;
+        UPGRADING = 1;
+        UPGRADE_SUCCESS = 2;
+        ROLLBACK_SUCCESS = 3;
+        ROLLBACK_FAILED = 4;
+        DOWNLOAD_FAILED = 5;
+        ROLLING_BACK = 6;
+        DOWNLOADING = 7;
+        UPGRADE_FAILED = 8;
+        RESTART_CHECKING = 9;
+        CHECK_SUCCESS = 10;
+    }
+    string pkg_name = 1;
+    string stage = 2;
+    double progress = 3;
+    OTAStage ota_stage = 4;
+}
+
+message OTAProgress {
+    int64 uuid = 1;
+    repeated pkgProgress progress = 2;
+    bool completed = 3;
+}

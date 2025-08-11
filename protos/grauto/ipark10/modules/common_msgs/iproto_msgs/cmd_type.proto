@@ -1,0 +1,1157 @@
+syntax = "proto2";
+
+package common.iproto;
+option go_package = "git.grandrace.cn/iproto/ipark/v3/common;common";
+
+// 目标ID  新指标命名规范:事件 EVENT_XXXX。  状态 STATE_XXX
+// 所有EVENT map内都携带event_id
+enum CmdType {
+  // ----------- CMD_开头需要回复，使用0-20000
+  // 同步grpc请求
+  // 激活,req: map {"ActivateCode":string}
+  // res iot: map {"ActivateCarReply":bytes}
+  // res gui: map {}
+  CMD_ACTIVATE_CAR = 0;
+
+  // 修改车机状态
+  // OPERATION_LOCK     = 5;
+  // OPERATION_MANUAL   = 9;
+  // OPERATION_AUTO     = 17;
+  // OPERATION_FAULT    = 65;
+  // MAINTENANCE_LOCK   = 6;
+  // MAINTENANCE_MANUAL = 10;
+  // MAINTENANCE_AUTO   = 18;
+  // MAINTENANCE_REMOTE = 34;
+  // MAINTENANCE_FAULT  = 66;
+  // req: map {"DrivingState":int}
+  // res: map {}
+  CMD_VEHICLE_CHANGE_STATE = 1;
+  // 还车
+  // OrderID: 订单编号
+  // req: map {"OrderId":string}
+  // res: map {}
+  CMD_RETURN_CAR = 2;
+  // 路径规划（自动驾驶/车辆调度）
+  // end_x 终点x轴坐标
+  // end_y 终点Y轴坐标
+  // req: map{"RoutingReq":bytes}
+  // res: map{"RoutingPath":bytes}
+  CMD_ROUTING_REQ = 3;
+  // 更新景区地图资源版本
+  // req: map{"MapManifest":bytes}
+  // res: map{}
+  CMD_UPDATE_MAP_VERSION = 4;
+  // 更新景区地图资源版本
+  // req: map{"Version":string}
+  // res: map{"MapManifestReply":bytes}
+  CMD_GET_MAP_VERSION = 5;
+  // 更新车辆配置
+  // for iot
+  // req: map{"CarConfig":bytes}
+  // res: map{}
+  // for gui
+  // req: map{}
+  // res: map{"CarConfigReply":bytes}
+  CMD_UPDATE_CAR_CONFIG = 6;
+  // 用户紧急呼叫
+  // req: map{"Type":int} 0:取消 1:进入
+  // res: map{}
+  CMD_SEND_SOS = 7;
+  // 开启关闭某些功能
+  // req: map{"FunctionSwitch":bytes}
+  // res: map{"FunctionSwitchReply":bytes}
+  CMD_FUNCTION_SWITCH = 8;
+  // 自检
+  // req: map{}
+  // res: map{"SelfCheckingReply":bytes}
+  CMD_SELF_CHECKING = 9;
+  // req: map{"Choose":int}
+  // res: map{"RoutingPath":bytes}
+  CMD_ROUTING_PATH_CHOOSE = 10;
+  // 还车检测
+  // Distance: 表示距离还车点多远可触发还车 单位米
+  // req: map {"Distance":int}
+  // res: map {}
+  CMD_RETURN_CAR_CHECK = 11;
+  // 车辆调度
+  // req: map {"CarDispatch": bytes}
+  // res: map {}
+  CMD_CAR_DISPATCH = 12;
+  // 车辆调度
+  // req: map {"Version": string}
+  // res: map {}
+  CMD_REPORT_VERSION = 13;
+  // 更新配置（固化型）
+  // req: map{"StaticConfig":bytes}
+  // res: map{}
+  CMD_UPDATE_STATIC_CONFIG = 14;
+  // // 获取配置（固化型）
+  // // req: map{"ConfigReq":bytes}
+  // // res: map{"StaticConfig":bytes}
+  // CMD_GET_STATIC_CONFIG = 15;
+  // 更新配置（动态型）
+  // req: map{"DynamicConfig":bytes}
+  // res: map{}
+  CMD_UPDATE_DYNAMIC_CONFIG = 16;
+  // 查询车辆当前日志和bag包文件
+  // req: map{"QueryLogBagFilesReq":bytes}
+  // res: map{"QueryLogBagFilesRes":bytes}
+  CMD_QUERY_LOG_BAG_FILES = 17;
+  // 根据文件名字打包并上传到服务器
+  // req: map{"UploadLogBagFilesReq":bytes}
+  // res: map{"UploadLogBagFilesRes":bytes}
+  CMD_PACK_UPLOAD_FILES = 18;
+  // SSH远程登陆操作指令
+  // req: map{"RemoteOperationLoginReq":bytes}
+  // res: map{"RemoteOperationLoginRes":bytes}
+  CMD_REMOTE_OPERATION_LOGIN = 19;
+  // SSH远程退出操作指令
+  // req: map{"RemoteOperationLogoutReq":bytes}
+  // res: map{"RemoteOperationLogoutRes":bytes}
+  CMD_REMOTE_OPERATION_LOGOUT = 20;
+  // 主动安全蠕行功能
+  // req: map{"ActiveSafetyCrawingReq":bytes}
+  // res: map{"ActiveSafetyCrawingRes":bytes}
+  CMD_ACTIVE_SATEFY_CRAWING = 21;
+  // 更新运营路线
+  // req: map{"UpdateFlightRoutes":bytes}
+  // req: map{}
+  CMD_UPDATE_FLIGHT_ROUTES = 22;
+  // 开始运营
+  // req: map{"RouteId":int}
+  // res: map{"FlightId":int}
+  CMD_ADD_FLIGHT_TASK = 23;
+  // 结束运营
+  // req: map{"FlightId":int}
+  // res: map{}
+  CMD_END_FLIGHT_TASK = 24;
+  // 开始发车
+  // req: map{"FlightId":int}
+  // res: map{}
+  CMD_START_FLIGHT_TASK = 25;
+  // 继续发车
+  // req: map{"FlightId":int}
+  // res: map{}
+  CMD_CONTINUE_FLIGHT_TASK = 26;
+  // 临时停车
+  // req: map{}
+  // res: map{}
+  CMD_TEMP_PARKING = 27;
+  // 服务端下发更新座位占用信息
+  // req: map{"UpdateFlightSeatReq":bytes}
+  // res: map{}
+  CMD_UPDATE_FLIGHT_SEAT = 28;
+  // 更新班次行驶轨迹，连接后发送一次
+  // req: map{"FlightId":int}
+  // res: map{"UpdateFlightTrace":bytes}
+  CMD_GET_FLIGHT_TRACE = 29;
+  // 更新运营路线
+  // req: map{}
+  // req: map{"UpdateFlightRoutes":bytes}
+  CMD_GET_FLIGHT_ROUTES = 30;
+  //地理围栏脱困，用户点击请求
+  // req: map{"FenceEscapeReq":bytes}
+  // res: map{"FenceEscapeRes":bytes}
+  CMD_FENCE_ESCAPE = 31;
+  
+  // OTA升级请求
+  // req: map{"OTARequest":bytes} 
+  // res: map{"OTAResponse":bytes}
+  CMD_OTA = 32;
+
+  // 车端上报更新座位占用信息
+  // req: map{"UpdateFlightSeatTableReq":bytes}
+  // res: map{}
+  CMD_UPDATE_FLIGHT_SEAT_TABLE = 33;
+
+  //控制摄像头
+  //req:map{"CameraControlRequest":bytes}
+  //res:map{}
+  CMD_CAMERA_CONTROL_REQUEST = 34;
+
+  //  ----------- EVENT_开头请求不带Header，且不需要回复，使用20000以后
+  //  车辆主动上报参数类型？需要回执
+  //  req: map{"ResendMeasures":bytes}, all:表示全部
+  EVENT_RESEND_MEASURES = 20000;
+  // 车辆信息更新(用户/订单/车辆)
+  // req: map{"UOCData":bytes}
+  EVENT_UPDATE_UOC_DATA = 20001;
+  // 重启或关闭模块
+  // req: map{"ModuleName":int}
+  // ModuleName包含所处单元和名字，单元为Snp, Pnc
+  // 名字为:单独名字代表模块, All表示所有模块，SnpAll表示Snp所有模块,
+  // PncAll表示Pnc所有模块 System代表所有系统, SnpSystem表示Snp系统,
+  // PncSystem表示Pnc系统, 0:关闭 1:打开 2:重启
+  EVENT_RESTART = 20002;
+  // 告警忽略
+  // req: map{"IgnoreAlarm":bytes}
+  EVENT_IGNORE_ALARM = 20003;
+  // 车辆到底站点（车端上报）
+  // req: map{"FlightId":int, "StopId":int}
+  // res: map{}
+  EVENT_ARRIVAL_STOP = 20004;
+}
+
+// 激活响应(License信息)
+// CMD_ACTIVATE_CAR
+message ActivateCar {
+  // 设备ID
+  required string device_id = 1;
+  // 设备名称
+  required string name = 2;
+  // 授权模块(加密数据)
+  required string module = 3;
+  // 有效期(时间戳，单位秒)
+  required uint32 expired_time = 4;
+  // 公钥（认证时加密用）
+  required string pub_key = 5;
+}
+
+// 路由请求
+// CMD_ROUTING_REQ/CMD_ROUTING_PATH_CHOOSE
+message RoutingReq {
+  message Point {
+    optional double x = 1;
+    optional double y = 2;
+    optional double lon = 3;
+    optional double lat = 4;
+  }
+  enum Type {
+    // 自动驾驶
+    PLANNING = 1; // qeual lane_follow
+    // 测试
+    MOCK = 2;
+    // 调度
+    DISPATCH = 3;
+    SHORTEST_DIS = 4;
+    LONGEST_DIS = 5;
+    USER_CHOOSE = 6;
+
+    // parking
+    VALET_PARKING = 20;
+    // free space
+    FREE_SPACE = 21;
+  }
+
+  required Point end_point = 1;
+  repeated Point way_point = 2;
+
+  // 地图版本号
+  optional string map_version = 3;
+  // 路由起点
+  optional Point start_point = 4;
+  // 路由类型
+  optional Type type = 5;
+  // 车辆设备编号
+  optional string device_id = 6;
+  // 车辆朝向
+  optional double heading = 7;
+
+  optional string parking_spot_id = 8;
+}
+
+message QueryLogBagFilesReq {
+  // 添加模块名字注释
+  repeated string module_names = 1;  // 没有就所有 看下 采集项
+  optional Timestamp start_time = 2;
+  optional Timestamp end_time = 3;
+}
+
+message QueryLogBagFilesRes {
+  message File {
+    optional string file_name = 1;
+    optional int64 file_size_bytes = 2;
+    optional Timestamp create_time = 3;
+  }
+  message ModuleFiles {
+    optional string module_name = 1;
+    repeated File files = 2;
+  }
+  repeated ModuleFiles module_files = 1;
+}
+
+message UploadLogBagFilesReq {
+  optional uint64 task_id = 1;
+  repeated string file_names = 2;
+
+  message Auth {
+    optional string host = 1;
+    optional int32 port = 2;
+    optional string username = 3;
+    optional string password = 4;
+  }
+  optional Auth auth = 4;
+}
+
+message UploadLogBagFilesRes {
+  optional string dl_name = 1;
+}
+
+message HDMapPath {
+  enum ChangeLaneType {
+    FORWARD = 0;
+    LEFT = 1;
+    RIGHT = 2;
+  }
+  message LaneSegment {
+    optional string id = 1;
+    optional double start_s = 2;
+    optional double end_s = 3;
+  }
+  message Passage {
+    repeated LaneSegment segment = 1;
+    optional bool can_exit = 2;
+    optional ChangeLaneType change_lane_type = 3 [default = FORWARD];
+  }
+  message RoadSegment {
+    optional string id = 1;
+    repeated Passage passage = 2;
+  }
+  message Measurement {
+    optional double distance = 1;
+  }
+
+  repeated RoadSegment road = 1;
+  optional Measurement measurement = 2;
+
+  message LaneWaypoint {
+    required double x = 1;
+    required double y = 2;
+    required string id = 3;
+    required double s = 4;
+    optional double heading = 5;
+  }
+  // 会对传入的 起点和终点进行匹配，返回的起点和终点是最短路径上的起点和终点
+  optional LaneWaypoint start_point = 3;
+  optional LaneWaypoint end_point = 4;
+}
+
+// 路由请求
+// CMD_ROUTING_REQ/CMD_ROUTING_PATH_CHOOSE
+message RoutingPath {
+  message Path {
+    message Segement {
+      message Point {
+        optional double x = 1;
+        optional double y = 2;
+        optional double lon = 3;
+        optional double lat = 4;
+      }
+      repeated Point point = 1;
+    }
+    repeated Segement segement = 1;
+  }
+
+  // 经纬度路径
+  repeated Path path = 1;
+  // 高精地图路径
+  repeated HDMapPath hdmap_paths = 2;
+
+  optional int64 id = 3;
+}
+
+// 获取景区配置
+// CMD_UPDATE_MAP_MANIFEST/CMD_GET_MAP_MANIFEST
+message MapManifest {
+  // 地图定义（景区：POI与地图）
+  message ParkMap {
+    message GpsLoc {
+      required double wgs_lon = 1;
+      required double wgs_lat = 2;
+      required double gcj_lon = 3;
+      required double gcj_lat = 4;
+      required double bd_lon = 5;
+      required double bd_lat = 6;
+    }
+
+    message File {
+      // 文件名（filesha1+后缀，
+      // 示例：1d23706cf8b4c26b7cdf39f5b3c8ce03bb0412e4.png）
+      required string file_name = 2;
+      // 下载地址
+      required string download_url = 3;
+    }
+
+    // POI
+    message POI {
+      // 类型
+      enum Type {
+        // 未知
+        Unknown = 0;
+        // 停车点
+        ParkingSpot = 1;
+        // 景点
+        TouristSpot = 2;
+        // 厕所
+        Toilet = 3;
+        // 商铺
+        Shop = 4;
+        // 出入口
+        EntranceAndExit = 5;
+      }
+
+      // ID
+      required int32 id = 1;
+      // 名称
+      required string name = 2;
+      // 类型
+      required Type type = 3;
+      // 别名
+      optional string alias = 4;
+      // 经度（WGS84坐标系-GPS坐标国际标准）
+      required double wgs_lon = 5;
+      // 纬度（WGS84坐标系-GPS坐标国际标准）
+      required double wgs_lat = 6;
+      // 经度（GCJ02坐标系-中国坐标偏移标准）
+      required double gcj_lon = 7;
+      // 纬度（GCJ02坐标系-中国坐标偏移标准）
+      required double gcj_lat = 8;
+      // 经度（百度地图坐标系）
+      required double bd_lon = 9;
+      // 纬度（百度地图坐标系）
+      required double bd_lat = 10;
+      // 简介
+      optional string intro_text = 11;
+      // 图集
+      repeated File image_files = 12;
+      // 语音播报
+      optional File audio_file = 13;
+      // 视频讲解
+      optional File vedio_file = 14;
+      // 播报范围（单位：米）
+      optional int32 audio_radius = 15;
+      // 停车区域半径（单位：米）
+      optional int32 parking_area_radius = 16;
+      // 缩放等级
+      optional int32 level = 17;
+    }
+
+    // 高清地图
+    message HDMaps {
+      // 规划使用地图
+      required File base_map = 1;
+      // 路由地图
+      required File routing_map = 2;
+      // dv使用，降采样
+      required File sim_map = 3;
+      // 围栏地图
+      required File fence_map = 4;
+    }
+
+    // 景区彩绘地图
+    message MapLayer {
+      // 西南角坐标
+      required GpsLoc southwest = 1;
+      // 东北角坐标
+      required GpsLoc northeast = 2;
+      // 图层文件
+      required File layer_file = 3;
+    }
+
+    // 当前版本（示例：20240513175520.123456）
+    required string version = 1;
+
+    // 景区ID
+    required int32 scenic_area_id = 2;
+
+    // POI点
+    repeated POI pois = 3;
+
+    // 高清地图
+    required HDMaps hd_maps = 4;
+
+    // 景区时区
+    required int32 timezone = 5;
+
+    // 背景音乐
+    repeated File bgms = 6;
+
+    // 地图图层
+    required MapLayer map = 7;
+  }
+
+  // 到poi点的距离，米（poi到高精度地图lane上的s投影,
+  // 也就是车距离poi多少米范围内开始播报） 前向
+  required double max_forward_s = 1;
+  // 后向
+  required double max_back_s = 2;
+  // poi点到道路中心线的距离阈值，米（poi到高精度地图lane上的l投影）
+  required double max_l = 3;
+  // 景区地图
+  required ParkMap park_map = 4;
+}
+
+// 车辆配置
+// CMD_UPDATE_CAR_CONFIG
+message CarConfig {
+  message Admin {
+    // ID
+    optional uint32 id = 1;
+    // 昵称
+    optional string nickname = 2;
+    // 手机号
+    optional string phone = 3;
+  }
+
+  // 用车二维码（用户扫车）
+  optional string qrcode_user = 1;
+  // 运维二维码（运维扫车）
+  optional string qrcode_admin = 2;
+  // 加密参数
+  optional string encrypted_seed = 3;
+  // 管理员列表
+  repeated Admin admins = 4;
+}
+
+// 车辆订单用户信息
+// EVENT_UPDATE_UOC_DATA
+message UOCData {
+  message User {
+    // 用户ID
+    optional string user_id = 1;
+    // 用户昵称
+    optional string username = 2;
+    // 用户头像(Url)
+    optional string user_avatar = 3;
+  }
+  message Order {
+    enum OrderState {
+      // 待付押金
+      PENDING_DEPOSIT = 0;
+      // 待使用
+      PENDING_USE_CAR = 1;
+      // 进行中
+      USING_CAR = 2;
+      // 待支付
+      PENDING_PAYMENT = 3;
+      // 待退费
+      PENDING_REFUND = 4;
+      // 已完成
+      COMPLETED = 5;
+      // 已取消
+      CANCELED = 6;
+    }
+
+    enum EmergencyState {
+      // 无紧急
+      NO_SOS = 0;
+      // 紧急呼救
+      HAD_SOS = 1;
+      // 已取消紧急呼救
+      SOS_CANCELED = 2;
+    }
+    // 订单编号
+    required string order_id = 1;
+    // 订单状态
+    required OrderState order_state = 2;
+    // 紧急呼救
+    required EmergencyState emergency_state = 3;
+    // 订单用时(单位：秒)
+    required double order_time_second = 4;
+    // 使用里程(单位：米)
+    required double order_mileage_meter = 5;
+    // 订单金额(单位：元)
+    required double order_amount = 6;
+    // 订单时间(时间戳，秒)
+    required int64 create_time = 7;
+  }
+  message Car {
+    // 全生命周期状态
+    enum State {
+      // 未激活
+      UNREGISTERED = 1;
+      // 未运营
+      NO_OPERATION = 2;
+      // 运营中
+      IN_OPERATION = 3;
+    }
+
+    enum OperationState {
+      // 空闲中
+      IDLE = 1;
+      // 待使用
+      PENDING_USE = 2;
+      // 使用中
+      USING_CAR = 3;
+      // 调度中
+      DISPATCHING = 6;
+    }
+    required int32 id = 1;
+    // 车辆名称
+    required string name = 2;
+    // 设备ID
+    required string device_id = 3;
+    // 车辆状态
+    required State state = 4;
+    // 运营子状态
+    required OperationState use_state = 5;
+    // 激活时间(0-未激活)
+    required int64 activate_time = 6;
+    // 车辆是否在线
+    optional bool is_online = 7;
+    // 经度wgs84
+    optional double lon_wgs84 = 8;
+    // 纬度wgs84
+    optional double lat_wgs84 = 9;
+    // 座位数量
+    optional int32 seat_num = 10;
+    // 电池续航时长
+    optional double battery_remaining_seconds = 11;
+    // 电池续航里程
+    optional double battery_remaining_mileages = 12;
+    // 调度模式（0-无调度 1-[用户]自由调度 2-[运维]揽客调度 3-[运维]部署调度）
+    optional int32 dispatch_mode = 13;
+  }
+  message Flight {
+    // 班次状态
+    enum State {
+      // 待发车
+      PENDING = 1;
+      // 规划路线
+      ROUTING = 2;
+      // 行驶中
+      ONWAY = 3;
+      // 到达停靠站
+      ATSTOP = 4;
+      // 已完成（到达目的地）
+      FINISH = 5;
+      // 已取消
+      CANCEL = 6;
+    }
+    // 班次ID
+    required int32 id = 1;
+    // 线路ID
+    required int32 route_id = 2;
+    // 班次状态
+    required State state = 3;
+    // 当前站或下一站ID
+    required int32 curr_stop_id = 4;
+    // 当前站点序号
+    required int32 curr_stop_index = 5;
+  }
+
+  optional User user_info = 1;
+  optional Order order_info = 2;
+  optional Car car_info = 3;
+  // 接驳任务相关信息
+  optional Flight flight_info = 4;
+}
+// 功能开关
+// CMD_FUNCTION_SWITCH
+message FunctionSwitch {
+  // 0:设置 1:返回 2:查询
+  enum Type {
+    TYPE_SET = 0;
+    TYPE_RES = 1;
+    TYPE_QUERY = 2;
+  }
+  enum FunctionType {
+    // "value":int64_value, 1:开 0:关
+    GUARDIAN_SWITCH = 0;
+    // "value":int64_value, 1:开 0:关
+    FENCE_SWITCH = 1;
+    // "value":double_value
+    GUARDIAN_CRAWING = 2;
+    //"value":int64_value, 1:开 0:关
+    GUARDIAN_ULTRASONIC_SWITCH = 3;
+  }
+
+  message FunctionTypeWrapper {
+    optional FunctionType function = 1;
+    optional Type cmd = 2;
+    message Value {
+      oneof value_type {
+        int64 int64_value = 1;
+        double double_value = 2;
+        string string_value = 3;
+        bytes bytes_value = 4;
+      }
+    }
+    map<string, Value> data = 3;
+  }
+  repeated FunctionTypeWrapper msg = 1;
+}
+
+//主动安全危险显示
+message GuardianHazardDisplay {
+  //危险等级
+  //安全，低风险，高风险
+  enum HazardLevel {
+    SAFE = 0;
+    LOW_RISK = 1;
+    HIGH_RISK = 2;
+  }
+  enum Direction {
+    FRONT = 0;
+    FRONT_RIGHT = 1;
+    SIDE_RIGHT = 2;
+    BACK_RIGHT = 3;
+    BACK = 4;
+    BACK_LEFT = 5;
+    SIDE_LEFT = 6;
+    FRONT_LEFT = 7;
+  }
+  message DisplayType {
+    optional HazardLevel level = 1;
+    optional Direction direction = 2;
+    optional double distance = 3;
+  }
+  repeated DisplayType msg = 1;
+}
+
+// 系统自检
+// CMD_SELF_CHECKING
+// common.iproto.SelfChecking
+
+// 告警忽略
+// EVENT_IGNORE_ALARM
+// common.iproto.IgnoreAlarm
+
+// 重要数据重传
+// EVENT_RESEND_MEASURES
+// common.iproto.ResendMeasures
+
+// CMD_CAR_DISPATCH
+message CarDispatch {
+  enum Type {
+    // 开始调度
+    START = 1;
+    // 重启调度
+    RESTART = 2;
+  }
+
+  required Type type = 1;
+  optional HDMapPath path = 4;
+  optional RoutingReq.Type vehicle_action = 10 [default = DISPATCH];
+}
+
+enum ProgressKind {
+  PROGRESS_KIND_DEFAULT = 0;
+  PROGRESS_KIND_LOG = 1;
+}
+
+// 进度类型
+enum ProgressType {
+  PROGRESS_START = 0;
+  PROGRESS_UPDATING = 1;
+  PROGRESS_FAILED = 2;
+  PROGRESS_SUCCESS = 3;
+  PROGRESS_SAME_VERSION = 4;
+}
+
+// config issue
+message Timestamp {
+  optional int64 seconds = 1;
+  optional int32 nanos = 2;
+}
+
+// 资源清单
+message ResourceManifest {
+  repeated File resources = 1;
+}
+
+// CMD_GET_STATIC_CONFIG
+// 配置请求
+message ConfigReq {
+  message Config {
+    required string name = 1;
+    required string version = 2;
+  }
+  // 配置列表
+  repeated Config configs = 1;
+}
+
+// CMD_UPDATE_STATIC_CONFIG
+// 固化型配置（文件配置）
+message StaticConfig {
+  message Config {
+    // 获取类型
+    enum Type {
+      DOWNLOAD_URL = 0;
+      DATA_BASE64 = 1;
+    }
+
+    // 配置版本号
+    optional string version = 1;
+    // 配置名称(文件路径)
+    // 约定路径结构： /modules/resource/guardian/conf/normal_guardian.conf
+    required string name = 2;
+    // 获取类型
+    required Type type = 3;
+    // 下载地址URL
+    optional string download_url = 4;
+    // 文件内容base64
+    optional string data_base64 = 5;
+    // 文件校验码sha1
+    required string file_sha1 = 6;
+    // 依赖资源清单
+    // 约定路径结构： /modules/resource/guardian/data/xxyyzz.png
+    optional ResourceManifest resource_manifest = 7;
+  }
+
+  // 配置说明
+  optional string remark = 1;
+  // 配置项目
+  repeated Config configs = 2;
+  // 配置下发唯一标识（时间戳，精度到ns）
+  required uint64 uuid = 4;
+}
+
+// CMD_UPDATE_DYNAMIC_CONFIG
+// 动态型配置（全局配置）
+// 统一一个proto，多端同步走指标
+message DynamicConfig {
+  // message Planning {
+  // }
+
+  // message CarUi {
+  // }
+
+  // optional Planning planning = 1;
+  // optional CarUi carui = 2;
+}
+
+// 景区配置
+message ParkConfig {
+  // 景区ID
+  required int32 scenic_area_id = 1;
+  // 景区UTM时区
+  required int32 timezone = 2;
+  // 到poi点的距离，米（poi到高精度地图lane上的s投影,也就是车距离poi多少米范围内开始播报）
+  // 前向
+  required double max_forward_s = 3;
+  // 后向
+  required double max_back_s = 4;
+  // poi点到道路中心线的距离阈值，米（poi到高精度地图lane上的l投影）
+  required double max_l = 6;
+}
+
+// 高精地图配置
+message HdMapConfig {
+  // 规划使用地图
+  required File base_map = 1;
+  // 路由地图
+  required File routing_map = 2;
+  // dv使用，降采样
+  required File sim_map = 3;
+  // 围栏地图
+  required File fence_map = 4;
+}
+
+// POI配置
+message PoiConfig {
+  message POI {
+    // 类型
+    enum Type {
+      // 未知
+      Unknown = 0;
+      // 停车点
+      ParkingSpot = 1;
+      // 景点
+      TouristSpot = 2;
+      // 厕所
+      Toilet = 3;
+      // 商铺
+      Shop = 4;
+      // 出入口
+      EntranceAndExit = 5;
+    }
+
+    // ID
+    required int32 id = 1;
+    // 名称
+    required string name = 2;
+    // 类型
+    required Type type = 3;
+    // 别名
+    optional string alias = 4;
+    // 经纬度
+    required GpsLoc gps_loc = 5;
+    // 简介
+    optional string intro_text = 11;
+    // 图集
+    repeated File image_files = 12;
+    // 语音播报
+    optional File audio_file = 13;
+    // 视频讲解
+    optional File vedio_file = 14;
+    // 播报范围（单位：米）
+    optional int32 audio_radius = 15;
+    // 停车区域半径（单位：米）
+    optional int32 parking_area_radius = 16;
+    // 缩放等级
+    optional int32 level = 17;
+  }
+
+  repeated POI pois = 2;
+}
+
+// CarUI配置
+message CarUiConfig {
+  message MapLayer {
+    required GpsLoc southwest = 1;
+    required GpsLoc northeast = 2;
+    required File layer_file = 3;
+  }
+
+  message SoundEffect {
+    // 预约成功音效
+    optional File booking_success = 1;
+    // 临时锁车音效
+    optional File temporary_lock = 2;
+    // 解锁车辆音效
+    optional File unlock_vehicle = 3;
+    // 车辆归还音效
+    optional File return_vehicle = 4;
+    // 主动安全提醒
+    optional File proactive_safety_reminder = 5;
+    // 主动安全触发
+    optional File proactive_safety_trigger = 6;
+    // 地理围栏提醒
+    optional File geofence_reminder = 7;
+    // 地理围栏触发
+    optional File geofence_trigger = 8;
+    // 电量不足提醒
+    optional File low_battery_reminder = 9;
+  }
+
+  message Admin {
+    optional uint32 id = 1;
+    optional string nickname = 2;
+    optional string phone = 3;
+  }
+
+  // 彩绘地图
+  required MapLayer map = 1;
+  // 播放音效
+  required SoundEffect sound_effect = 2;
+  // 新手视频
+  repeated File newbie_videos = 4;
+  // 背景音乐
+  repeated File bgms = 5;
+  // 用车二维码
+  optional string qrcode_user = 6;
+  // 运维二维码
+  optional string qrcode_admin = 7;
+  // 运维人员
+  repeated Admin admins = 9;
+}
+
+// 广告配置
+message AdConfig {
+  message Ad {
+    message File {
+      required string file_name = 2;
+      required string download_url = 3;
+    }
+
+    enum Type {
+      IMAGE = 0;
+      VIDEO = 1;
+    }
+
+    enum Space {
+      CAR_UI = 0;
+      AD_SCREEN = 1;
+    }
+
+    // 广告名称
+    required string name = 1;
+    // 广告类型
+    required Type type = 2;
+    // 广告位置
+    required Space space = 3;
+    // 广告文件
+    repeated File files = 4;
+    // 广告开始时间
+    required Timestamp start_time = 8;
+    // 广告结束时间
+    required Timestamp end_time = 9;
+    // 播放日期
+    repeated int32 play_dates = 10;
+    // 播放星期
+    repeated int32 paly_weeks = 11;
+    // 播放时间
+    repeated int32 play_hours = 12;
+  }
+
+  repeated Ad ads = 1;
+}
+
+// 文件
+message File {
+  required string file_path = 1;
+  required string file_sha1 = 2;
+  required string download_url = 3;
+}
+
+// 经纬度坐标
+message GpsLoc {
+  required double wgs_lon = 1;
+  required double wgs_lat = 2;
+  required double gcj_lon = 3;
+  required double gcj_lat = 4;
+  required double bd_lon = 5;
+  required double bd_lat = 6;
+}
+
+// ssh 远程操作指令
+message RemoteOperationLoginReq {
+  optional string vpn_tool = 1;
+  optional string user = 2;
+  optional string password = 3;
+}
+message RemoteOperationLoginRes {}
+message RemoteOperationLogoutReq {
+  optional string vpn_tool = 1;
+}
+message RemoteOperationLogoutRes {}
+
+// 主动安全蠕行功能
+message ActiveSafetyCrawingReq {
+  optional double min_limit_speed_value = 1;
+}
+message ActiveSafetyCrawingRes {}
+
+message Stop {
+  // 站点ID
+  required int32 id = 1;
+  // 站点名称
+  required string name = 2;
+  // 经度wgs84
+  required double lon_wgs84 = 7;
+  // 纬度wgs84
+  required double lat_wgs84 = 8;
+}
+
+message Route {
+  // 线路ID
+  required int32 id = 1;
+  // 线路名称
+  required string name = 2;
+  // 停车点列表
+  repeated Stop stops = 3;
+  // 路线轨迹
+  repeated Path paths = 4;
+}
+
+// 更新运营线路
+message UpdateFlightRoutes {
+  repeated Route routes = 2;
+}
+
+// 更新班次座位信息
+message UpdateFlightSeatReq {
+  // 停车点ID
+  required int32 stop_id = 1;
+  // 已售卖座位数
+  required uint32 saled_seat_num = 2;
+  // 当前站点或下一站上车人数
+  required uint32 get_on_num = 3;
+  // 当前站点或下一站下车人数
+  required uint32 get_off_num = 4;
+  // 座位占用信息，例如: [true, false, true] 表示1号座位占用，2号座位未占用，3号座位占用
+  repeated bool seat_table = 5;
+  // 总座位数
+  required uint32 total_seat_num = 6;
+  // 每排座位数
+  required uint32 row_seat_num = 7;
+}
+
+// 更新班次座位表
+message UpdateFlightSeatTableReq {
+  // 班次ID
+  required int32 flight_id = 1;
+  // 座位占用信息，例如: [true, false, true] 表示1号座位占用，2号座位未占用，3号座位占用
+  repeated bool seat_table = 2;
+}
+
+message Path {
+  message Segement {
+    message Point {
+      optional double x = 1;
+      optional double y = 2;
+      optional double lon = 3;
+      optional double lat = 4;
+    }
+    repeated Point point = 1;
+  }
+  repeated Segement segement = 1;
+}
+
+// 更新班次行驶轨迹请求
+message UpdateFlightTrace {
+  // 行驶轨迹
+  repeated Path traces = 2;
+}
+
+//围栏脱困请求
+message FenceEscapeReq {
+  optional bool close_fence_req = 1;
+}
+//围栏脱困回复
+message FenceEscapeRes {}
+//围栏脱困指标
+message FenceEscapeMetrics {
+  optional bool check_fence_escape = 1;
+  repeated string fence_id = 2;
+  repeated Path trajectory_points = 3;
+}
+
+// 摄像头控制操作类型
+enum  CameraControlOperation {
+    OPERATION_UNKNOWN       = 0;  // 未知
+    OPERATION_CAPTURE_PHOTO = 1;  // 拍照
+    OPERATION_START_STREAM  = 2;  // 开始推流
+    OPERATION_STOP_STREAM   = 3;  // 停止推流
+
+}
+// 摄像头分辨率（宽高比）
+enum Resolution {
+    RES_UNKNOWN = 0;// 未知分辨率
+    RES_360P    = 1;// 360p
+    RES_480P    = 2;// 480p
+    RES_720P    = 3;// 720p
+    RES_1080P   = 4;// 1080p
+}
+// 推流编码格式枚举
+enum VideoCodec {
+    CODEC_UNKNOWN = 0;  // 未知编码
+    CODEC_JPEG    = 1;  // JPEG（单帧）
+    CODEC_H264    = 2;  // H.264
+    CODEC_H265    = 3;  // H.265
+    CODEC_MJPEG   = 4;  // MJPEG（多帧JPEG）
+}
+// 推流请求参数
+message PushStreamRequest {
+
+    required string push_url     = 1;  // 推流目标地址（如RTMP://192.168.1.100/live）
+    optional VideoCodec codec    = 2;  // 视频编码格式（默认H264）
+    optional Resolution resolution = 3;  // 推流分辨率（需设备支持）
+    optional int32 fps           = 4;  // 推流帧率（需设备支持，默认30）
+}
+// 摄像头控制请求
+// 用于 CMD_CAMERA_CONTROL_REQUEST 
+message CameraControlRequest {
+    required uint32 device_id                 = 1;  // 目标设备ID
+    required CameraControlOperation operation = 2;  // 操作类型
+    oneof parameter {         // 操作参数（根据operation选择）
+       PushStreamRequest  stream_arg          = 3;  // 推流时设置请求参数
+       uint32 stream_id                       = 4; //关闭流时提供流ID 现阶段未实现多流,传递device_id即可
+       Resolution resolution                  = 5; //拍照时提供分辨率
+
+    }
+}
+
+enum CmdStatus {
+  CMDSTATUS_SUCCESS = 0;  // 成功
+  CMDSTATUS_DEVICE_ID_NOT_EXIST = 1;  // device id not exist
+  CMDSTATUS_DEVICE_ID_NOT_SUPPORT = 2;  // device id not supported
+  CMDSTATUS_VIDEO_CODEC_NOT_SUPPORT = 3;  // video codec not supported
+  CMDSTATUS_OPERATION_NOT_SUPPORT = 4;  // operation not supported
+  CMDSTATUS_OPEN_URL_FAIL = 5;  // open url fail
+}
+
+message CameraControlStatus {
+  optional CmdStatus cmd_status = 1;   // cmd 命令状态
+}

@@ -1,0 +1,47 @@
+syntax = "proto3";
+
+package jiuyouzx.carproxy.v1;
+option go_package = "grmicro/pkg/pb/micro/carproxy/v1;carproxyV1";
+
+import "zzz/v1/car.proto";
+
+// CarProxy 车辆业务执行层/协议转换层
+service CarProxy {
+    rpc UserSOSLockCar(jiuyouzx.zzz.v1.UserSOSLockCarRequest) returns (jiuyouzx.zzz.v1.UserSOSLockCarReply);
+    rpc UserLockCar(jiuyouzx.zzz.v1.UserLockCarRequest) returns (jiuyouzx.zzz.v1.UserLockCarReply);
+    rpc UserUnlockCar(jiuyouzx.zzz.v1.UserUnlockCarRequest) returns (jiuyouzx.zzz.v1.UserUnlockCarReply);
+    rpc UserReturnCar(jiuyouzx.zzz.v1.UserReturnCarRequest) returns (jiuyouzx.zzz.v1.UserReturnCarReply);
+    rpc UserAutoDriving(jiuyouzx.zzz.v1.UserAutoDrivingRequest) returns (jiuyouzx.zzz.v1.UserAutoDrivingReply);
+    rpc UserManualDriving(jiuyouzx.zzz.v1.UserManualDrivingRequest) returns (jiuyouzx.zzz.v1.UserManualDrivingReply);
+
+    rpc DevopsEnterMaintainMode(jiuyouzx.zzz.v1.DevopsEnterMaintainModeRequest) returns (jiuyouzx.zzz.v1.DevopsEnterMaintainModeReply);
+    rpc DevopsExitMaintainMode(jiuyouzx.zzz.v1.DevopsExitMaintainModeRequest) returns (jiuyouzx.zzz.v1.DevopsExitMaintainModeReply);
+    rpc DevopsUnlockCar(jiuyouzx.zzz.v1.DevopsUnlockCarRequest) returns (jiuyouzx.zzz.v1.DevopsUnlockCarReply);
+    rpc DevopsLockCar(jiuyouzx.zzz.v1.DevopsLockCarRequest) returns (jiuyouzx.zzz.v1.DevopsLockCarReply);
+    rpc DevopsReturnCar(jiuyouzx.zzz.v1.DevopsReturnCarRequest) returns (jiuyouzx.zzz.v1.DevopsReturnCarReply);
+    rpc DevopsAutoDriving(jiuyouzx.zzz.v1.DevopsAutoDrivingRequest) returns (jiuyouzx.zzz.v1.DevopsAutoDrivingReply);
+    rpc DevopsManualDriving(jiuyouzx.zzz.v1.DevopsManualDrivingRequest) returns (jiuyouzx.zzz.v1.DevopsManualDrivingReply);
+    rpc DevopsStartCameraStream(jiuyouzx.zzz.v1.DevopsStartCameraStreamRequest) returns (jiuyouzx.zzz.v1.DevopsStartCameraStreamReply);
+    rpc DevopsStopCameraStream(jiuyouzx.zzz.v1.DevopsStopCameraStreamRequest) returns (jiuyouzx.zzz.v1.DevopsStopCameraStreamReply);
+
+    rpc AdminReturnCar(jiuyouzx.zzz.v1.AdminReturnCarRequest) returns (jiuyouzx.zzz.v1.AdminReturnCarReply);
+    rpc AdminUpdateMapVersion(jiuyouzx.zzz.v1.AdminUpdateMapVersionRequest) returns (jiuyouzx.zzz.v1.AdminUpdateMapVersionReply);
+    rpc AdminUpdateStaticConfigs(jiuyouzx.zzz.v1.AdminUpdateStaticConfigsRequest) returns (jiuyouzx.zzz.v1.AdminUpdateStaticConfigsReply);
+    rpc AdminQueryLogBagFiles(jiuyouzx.zzz.v1.AdminQueryLogBagFilesRequest) returns (jiuyouzx.zzz.v1.AdminQueryLogBagFilesReply);
+    rpc AdminPackUploadFiles(jiuyouzx.zzz.v1.AdminUploadLogBagFilesRequest) returns (jiuyouzx.zzz.v1.AdminUploadLogBagFilesReply);
+    rpc AdminRemoteOperationLogin(jiuyouzx.zzz.v1.AdminRemoteOperationLoginRequest) returns (jiuyouzx.zzz.v1.AdminRemoteOperationLoginReply);
+    rpc AdminRemoteOperationLogout(jiuyouzx.zzz.v1.AdminRemoteOperationLogoutRequest) returns (jiuyouzx.zzz.v1.AdminRemoteOperationLogoutReply);
+    rpc AdminDeployOtaVersion(jiuyouzx.zzz.v1.AdminDeployOtaVersionRequest) returns (jiuyouzx.zzz.v1.AdminDeployOtaVersionReply);
+    rpc AdminUpdateFlightRoutes(jiuyouzx.zzz.v1.AdminUpdateFlightRoutesRequest) returns (jiuyouzx.zzz.v1.AdminUpdateFlightRoutesReply);
+
+    rpc TaskSystemReturnCar(jiuyouzx.zzz.v1.TaskSystemReturnCarRequest) returns (jiuyouzx.zzz.v1.TaskSystemReturnCarReply);
+    rpc TaskSystemUpdateFlightSeat(jiuyouzx.zzz.v1.TaskSystemUpdateFlightSeatRequest) returns (jiuyouzx.zzz.v1.TaskSystemUpdateFlightSeatReply);
+
+    rpc DispatchPlanPath(jiuyouzx.zzz.v1.DispatchPlanPathRequest) returns (jiuyouzx.zzz.v1.DispatchPlanPathReply);
+    rpc DispatchStart(jiuyouzx.zzz.v1.DispatchStartRequest) returns (jiuyouzx.zzz.v1.DispatchStartReply);
+    rpc DispatchRestart(jiuyouzx.zzz.v1.DispatchRestartRequest) returns (jiuyouzx.zzz.v1.DispatchRestartReply);
+    rpc DispatchLockCar(jiuyouzx.zzz.v1.DispatchLockCarRequest) returns (jiuyouzx.zzz.v1.DispatchLockCarReply);
+
+    // 检查车辆是否在线
+    rpc CommonCheckOnline(jiuyouzx.zzz.v1.CommonCheckOnlineRequest) returns (jiuyouzx.zzz.v1.CommonCheckOnlineReply);
+}

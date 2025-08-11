@@ -1,0 +1,197 @@
+syntax = "proto3";
+
+package jiuyouconf.service.v1;
+option go_package = "grmicro/pkg/pb/config/v1;configV1";
+
+import "google/protobuf/duration.proto";
+
+
+message Bootstrap {
+    Server server = 1;
+    Infra infra = 2;
+    App app = 3;
+    Log log = 4;
+}
+
+message Server {
+    message Http {
+        string network = 1;
+        string addr = 2;
+        google.protobuf.Duration timeout = 3;
+    }
+    message Grpc {
+        string network = 1;
+        string addr = 2;
+        google.protobuf.Duration timeout = 3;
+    }
+
+    Tls grpc_tls = 1;
+    Http web_admin = 10;
+    Http wxmp_user = 50;
+    Http wxmp_ops = 51;
+    Http app_user = 100;
+    Http hapi_wxnotify = 200;
+    Http hapi_upload = 201;
+    Grpc gw_carproxy7 = 300;
+    Grpc gw_carproxy10 = 301;
+    Grpc gw_carproxy10quic = 302;
+    Grpc ms_order = 500;
+    Grpc ms_filestorage = 501;
+    Grpc ms_message = 502;
+    Grpc ms_parkmap = 503;
+    Grpc ms_car_measure = 504;
+    Grpc ms_car_auth = 505;
+    Grpc ms_car_config = 506;
+    Grpc ms_car_dispatch = 507;
+    Grpc ms_car_flight = 508;
+    Grpc ms_car_control = 509;
+    Grpc ms_car_ota = 510;
+}
+
+message Infra {
+     message Database {
+        string driver = 1;
+        string source = 2;
+    }
+    message Redis {
+        string network = 1;
+        string addr = 2;
+        string password = 3;
+        int32 db = 4;
+        google.protobuf.Duration dial_timeout = 5;
+        google.protobuf.Duration read_timeout = 6;
+        google.protobuf.Duration write_timeout = 7;
+    }
+    message Influxdb {
+        string url = 1;
+        string org = 2;
+        string token = 3;
+        string bucket = 4;
+    }
+    message Etcd {
+        string username = 1;
+        string password = 2;
+        repeated string endpoints = 3;
+        Tls tls = 4;
+        google.protobuf.Duration dial_timeout = 5;
+    }
+    message Otelcol {
+        string endpoint = 1;
+    }
+    message Oss {
+        string region = 1;
+        string access_key_id = 2;
+        string access_key_secret = 3;
+    }
+    message Cert {
+        Tls ota = 1;
+    }
+    message StreamServer {
+        string host = 1;
+        string username = 2;
+        string password = 3;
+    }
+
+    Database database = 1;
+    Redis redis = 2;
+    Influxdb influxdb = 3;
+    Etcd etcd = 5;
+    Otelcol otelcol = 6;
+    Oss oss = 7;
+    Cert cert = 8;
+    StreamServer stream_server = 9;
+}
+
+message App {
+    message FileStorage {
+        message LfsStorage {
+            string static_resource_url = 1;
+            string storage_path = 2;
+        }
+        message OssStorage {
+            string bucket = 1;
+        }
+        // 本地文件存储
+        LfsStorage pub_lfs = 1;
+        // 公共OSS存储
+        OssStorage pub_oss = 2;
+        // OTA升级OSS存储
+        OssStorage ota_oss = 3;
+    }
+
+    message Auth {
+        string api_key = 1;
+        string service_key = 2;
+    }
+    message Jpush {
+        string app_key = 1;
+        string master_secret = 2;
+    }
+    message Ftp {
+        string host = 1;
+        int32 port = 2;
+        string username = 3;
+        string password = 4;
+    }
+    message Wxmp {
+        string app_id = 7;
+        string app_secret = 8;
+    }
+    message Wxpay {
+        string mch_id = 1;
+        string mch_certificate_serial_number = 2;
+        string mch_apiv3_key = 3;
+        string mch_private_key_path = 4;
+        string mch_public_key_id = 5;
+        string mch_public_key_path = 6;
+        string app_id = 7;
+        string app_secret = 8;
+        string notify_url = 9;
+    }
+    message Yokee {
+        string domain_url = 1;
+        string app_id = 2;
+        string app_key = 3;
+    }
+
+    // dev, test, prod
+    string env = 1;
+    string api_domain = 2;
+    FileStorage file_storage = 4;
+    Auth auth = 5;
+    Jpush jpush = 6;
+    Wxmp user_wxmp = 7;
+    Wxmp ops_wxmp = 8;
+    Wxpay wxpay = 9;
+    Ftp upload_log_ftp = 10;
+    Yokee yokee = 11;
+    string download_log_url = 12;
+    int32 order_test_amount = 13;
+    int32 order_free_amount_sec = 14;
+    string mockcar7_device_id = 15;
+    string mockcar10_device_id = 16;
+    string mockcar10quic_device_id = 17;
+}
+
+message Tls {
+  string ca_crt = 1;
+  string svr_key = 2;
+  string svr_crt = 3;
+}
+
+message Log {
+    enum Level {
+        DEBUG = 0;
+        INFO = 1;
+        WARN = 2;
+        ERROR = 3;
+        FATAL = 4;
+    }
+    Level level = 1;
+    string save_dir = 2;
+    int32 max_size_mb = 3;
+    int32 max_age_day = 4;
+    int32 max_backups = 5;
+    bool local_time = 6;
+    bool compress = 7;
+}

@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+package jiuyouzx.zzz.v1;
+option go_package = "grmicro/pkg/pb/zzz/v1;zzzV1";
+
+import "zzz/v1/coord.proto";
+
+message Poi0 {
+  int32 id = 1;
+  string name = 2;
+  jiuyouzx.zzz.v1.CoordPoint coord = 3;
+}

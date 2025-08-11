@@ -1,0 +1,70 @@
+syntax = "proto3";
+
+
+package jiuyouzx.parkmap.v1;
+option go_package = "grmicro/pkg/pb/micro/parkmap/v1;parkmapV1";
+
+import "google/protobuf/timestamp.proto";
+import "zzz/v1/map.proto";
+
+// 景区地图服务
+service ParkMap {
+    rpc CreateMapVersion (CreateMapVersionRequest) returns (MapVersion);
+    rpc GetMapVersions (GetMapVersionsRequest) returns (GetMapVersionsReply);
+    rpc GetMapVersion (GetMapVersionRequest) returns (MapVersion);
+    rpc GetVersionMap (GetVersionMapRequest) returns (GetVersionMapReply);
+    rpc GetVersionPois (GetVersionPoisRequest) returns (GetVersionPoisReply);
+}
+
+message MapVersion {
+    int32 id = 1;
+    int32 scenic_area_id = 2;
+    int32 file_id = 3;
+    string file_path = 4;
+    string version = 5;
+    string name = 6;
+    string remark = 7;
+    google.protobuf.Timestamp create_time = 8;
+    google.protobuf.Timestamp update_time = 9;
+}
+
+message CreateMapVersionRequest {
+    int32 scenic_area_id = 1;
+    string name = 2;
+    string remark = 3;
+}
+
+message GetMapVersionsRequest {
+    repeated int32 scenic_area_ids = 1;
+    string name = 2;
+    int32 offset = 3;
+    int32 limit = 4;
+}
+message GetMapVersionsReply {
+    repeated MapVersion map_versions = 1;
+    int32 total_count = 2;
+}
+
+message GetMapVersionRequest {
+    int32 scenic_area_id = 1;
+    string version = 2;
+}
+
+message GetVersionMapRequest {
+    int32 scenic_area_id = 1;
+    string version = 2;
+}
+
+message GetVersionMapReply {
+    jiuyouzx.zzz.v1.MapManifest map_manifest = 1;
+}
+
+message GetVersionPoisRequest {
+    int32 scenic_area_id = 1;
+    string version = 2;
+    repeated int32 types = 3;
+    repeated int32 levels = 4;
+}
+message GetVersionPoisReply {
+    repeated jiuyouzx.zzz.v1.MapManifest.ParkMap.POI pois = 1;
+}

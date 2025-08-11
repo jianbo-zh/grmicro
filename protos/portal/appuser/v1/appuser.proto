@@ -1,0 +1,793 @@
+syntax = "proto3";
+
+package jiuyouzx.appuser.v1;
+option go_package = "grmicro/pkg/pb/portal/appuser/v1;appuserV1";
+
+import "google/api/annotations.proto";
+// import "google/protobuf/empty.proto";
+import "openapi/v3/annotations.proto";
+
+// 用户APP端
+service App {
+
+  // 账号登录
+  rpc Login(LoginRequest) returns (LoginReply) {
+    option (openapi.v3.operation) = {
+      summary : "账号登录"
+    };
+    option (google.api.http) = {
+      post : "/app/login",
+      body : "*"
+    };
+  }
+
+  // 个人信息
+  rpc UserInfo(UserInfoRequest) returns (UserInfoReply) {
+    option (openapi.v3.operation) = {
+      summary : "个人中心 - 个人信息"
+    };
+    option (google.api.http) = {
+      get : "/app/user/info"
+    };
+  }
+
+  // 用户订单
+  rpc UserOrder(UserOrderRequest) returns (UserOrderReply) {
+    option (openapi.v3.operation) = {
+      summary : "用户订单"
+    };
+    option (google.api.http) = {
+      get : "/app/user/order",
+    };
+  };
+
+  // 更新头像
+  rpc UploadAvatar(UploadAvatarRequest) returns (UploadAvatarReply) {
+    option (openapi.v3.operation) = {
+      summary : "个人中心 - 更新头像"
+    };
+    option (google.api.http) = {
+      put : "/app/user/avatar"
+      body : "*"
+    };
+  }
+
+  // 更新信息（昵称/手机号）
+  rpc UpdateUser(UpdateUserRequest) returns (UpdateUserReply) {
+    option (openapi.v3.operation) = {
+      summary : "个人中心 - 更新信息（昵称和手机号）"
+    };
+    option (google.api.http) = {
+      put : "/app/user/info"
+      body : "*"
+    };
+  }
+
+  // 更新密码
+  rpc UpdatePassword(UpdatePasswordRequest) returns (UpdatePasswordReply) {
+    option (openapi.v3.operation) = {
+      summary : "个人中心 - 更新密码"
+    };
+    option (google.api.http) = {
+      put : "/app/user/password"
+      body : "*"
+    };
+  }
+
+  // 景区地图接口（poi列表）
+  rpc GetScenicAreaMap(GetScenicAreaMapRequest)
+      returns (GetScenicAreaMapReply) {
+    option (openapi.v3.operation) = {
+      summary : "景区地图"
+    };
+    option (google.api.http) = {
+      get : "/app/scenic-area-map"
+    };
+  }
+
+  // POI列表
+  rpc GetScenicAreaPois(GetScenicAreaPoisRequest)
+      returns (GetScenicAreaPoisReply) {
+    option (openapi.v3.operation) = {
+      summary : "POI列表"
+    };
+    option (google.api.http) = {
+      get : "/app/scenic-area-pois"
+    };
+  }
+
+  // 创建订单
+  rpc CreateOrder(CreateOrderRequest) returns (CreateOrderReply) {
+    option (openapi.v3.operation) = {
+      summary : "创建订单"
+    };
+    option (google.api.http) = {
+      post : "/app/order/create",
+      body : "*",
+    };
+  };
+
+  // 结束订单
+  rpc EndOrder(EndOrderRequest) returns (EndOrderReply) {
+    option (openapi.v3.operation) = {
+      summary : "结束订单"
+    };
+    option (google.api.http) = {
+      post : "/app/order/finish"
+      body : "*"
+    };
+  }
+
+  // 车辆运营列表
+  rpc GetCars(GetCarsRequest) returns (GetCarsReply) {
+    option (openapi.v3.operation) = {
+      summary : "车辆列表"
+    };
+    option (google.api.http) = {
+      get : "/app/cars",
+    };
+  };
+
+  // 车辆信息
+  rpc GetCar(GetCarRequest) returns (GetCarReply) {
+    option (openapi.v3.operation) = {
+      summary : "车辆信息"
+    };
+    option (google.api.http) = {
+      get : "/app/car/info"
+    };
+  }
+
+  // 临时锁车
+  rpc LockCar(LockCarRequest) returns (LockCarReply) {
+    option (openapi.v3.operation) = {
+      summary : "临时锁车"
+    };
+    option (google.api.http) = {
+      post : "/app/car/lock",
+      body : "*",
+    };
+  };
+
+  // 开锁用车
+  rpc UnlockCar(UnlockCarRequest) returns (UnlockCarReply) {
+    option (openapi.v3.operation) = {
+      summary : "开锁用车"
+    };
+    option (google.api.http) = {
+      post : "/app/car/unlock",
+      body : "*",
+    };
+  };
+
+  // 车辆可调度性（调度）
+  rpc DispatchSchedulability(DispatchSchedulabilityRequest)
+      returns (DispatchSchedulabilityReply) {
+    option (openapi.v3.operation) = {
+      summary : "车辆可调度性"
+    };
+    option (google.api.http) = {
+      post : "/app/dispatch/schedulability",
+      body : "*",
+    };
+  }
+
+  // 调度POI路径规划（调度）
+  rpc DispatchPlanningPath(DispatchPlanningPathRequest)
+      returns (DispatchPlanningPathReply) {
+    option (openapi.v3.operation) = {
+      summary : "POI点路径规划"
+    };
+    option (google.api.http) = {
+      post : "/app/dispatch/path-planning",
+      body : "*",
+    };
+  }
+
+  // 开始调度
+  rpc StartDispatch(StartDispatchRequest) returns (StartDispatchReply) {
+    option (openapi.v3.operation) = {
+      summary : "开始调度"
+    };
+    option (google.api.http) = {
+      post : "/app/car/dispatch/start",
+      body : "*",
+    };
+  };
+
+  // 获取调度
+  rpc GetDispatch(GetDispatchRequest) returns (GetDispatchReply) {
+    option (openapi.v3.operation) = {
+      summary : "获取调度"
+    };
+    option (google.api.http) = {
+      get : "/app/car/dispatch/info",
+    };
+  };
+
+  // 暂停调度
+  rpc PauseDispatch(PauseDispatchRequest) returns (PauseDispatchReply) {
+    option (openapi.v3.operation) = {
+      summary : "暂停调度"
+    };
+    option (google.api.http) = {
+      post : "/app/car/dispatch/pause",
+      body : "*",
+    };
+  };
+
+  // 重启调度
+  rpc RestartDispatch(RestartDispatchRequest) returns (RestartDispatchReply) {
+    option (openapi.v3.operation) = {
+      summary : "重启调度"
+    };
+    option (google.api.http) = {
+      post : "/app/car/dispatch/restart",
+      body : "*",
+    };
+  };
+
+  // 取消调度
+  rpc CancelDispatch(CancelDispatchRequest) returns (CancelDispatchReply) {
+    option (openapi.v3.operation) = {
+      summary : "取消调度"
+    };
+    option (google.api.http) = {
+      post : "/app/car/dispatch/cancel",
+      body : "*",
+    };
+  };
+
+  // 关闭调度
+  rpc CloseDispatch(CloseDispatchRequest) returns (CloseDispatchReply) {
+    option (openapi.v3.operation) = {
+      summary : "关闭调度"
+    };
+    option (google.api.http) = {
+      post : "/app/car/dispatch/close",
+      body : "*",
+    };
+  };
+
+  // 最新版本
+  rpc GetLatestVersion(GetLatestVersionRequest) returns (GetLatestVersionReply) {
+    option (openapi.v3.operation) = {
+      summary : "获取最新版本"
+    };
+    option (google.api.http) = {
+      post : "/app/version/latest",
+      body : "*",
+    };
+  };
+}
+
+message GetLatestVersionRequest {
+  // 平台（android/ios）
+  string platform = 1;
+  // 应用名称（golf_app）
+  string app_name = 2;
+}
+message GetLatestVersionReply {
+  message Data {
+    // 平台（android/ios）
+    string platform = 1;
+    // 应用名称（golf_app）
+    string app_name = 2;
+    // 版本号
+    string version = 4;
+    // 升级说明
+    string content = 5;
+    // 是否强制升级
+    bool is_force_upgrade = 7;
+    // 下载地址
+    string download_url = 8;
+    // 发布时间
+    string publish_time = 9;
+  }
+  uint32 code = 1;
+  string reason = 2;
+  string message = 3;
+  Data data = 4;
+}
+
+message User {
+  uint32 id = 1;
+  string username = 2;
+  string nickname = 3;
+  string avatar_url = 4;
+  string phone = 5;
+}
+
+message LoginRequest {
+  string username = 1;
+  string password = 2;
+}
+message LoginReply {
+  message Data {
+    string token = 1;
+    User user = 2;
+  }
+  uint32 code = 1;
+  string reason = 2;
+  string message = 3;
+  Data data = 4;
+}
+
+message UserInfoRequest {}
+message UserInfoReply {
+  uint32 code = 1;
+  string reason = 2;
+  string message = 3;
+  User data = 4;
+}
+message UploadAvatarRequest { bytes image = 1; }
+message UploadAvatarReply {
+  uint32 code = 1;
+  string reason = 2;
+  string message = 3;
+  string headimg_url = 4;
+}
+
+message UpdateUserRequest {
+  string nickname = 1;
+  string phone = 3;
+}
+message UpdateUserReply {
+  uint32 code = 1;
+  string reason = 2;
+  string message = 3;
+}
+
+message UpdatePasswordRequest {
+  string old_password = 1;
+  string password = 2;
+  string password_confirm = 3;
+}
+message UpdatePasswordReply {
+  uint32 code = 1;
+  string reason = 2;
+  string message = 3;
+}
+
+message ScenicArea {
+  uint32 id = 1;
+  string code = 2;
+  string name = 3;
+  string address = 4;
+  // 经度（WGS84坐标系）
+  double wgs_lon = 5;
+  // 纬度（WGS84坐标系）
+  double wgs_lat = 6;
+  // 经度（GCJ02坐标系）
+  double gcj_lon = 7;
+  // 纬度（GCJ02坐标系）
+  double gcj_lat = 8;
+  // 经度（百度地图坐标系）
+  double bd_lon = 9;
+  // 纬度（百度地图坐标系）
+  double bd_lat = 10;
+}
+
+message File {
+  // 文件名（filesha1+后缀，
+  // 示例：1d23706cf8b4c26b7cdf39f5b3c8ce03bb0412e4.png）
+  string file_name = 2;
+  // 下载地址
+  string download_url = 3;
+}
+
+// Poi
+message Poi {
+
+  // 类型
+  enum Type {
+    // 未知
+    Unknown = 0;
+    // 停车点
+    ParkingSpot = 1;
+    // 景点
+    TouristSpot = 2;
+    // 厕所
+    Toilet = 3;
+    // 商铺
+    Shop = 4;
+    // 出入口
+    EntranceAndExit = 5;
+  }
+
+  // ID
+  int32 id = 1;
+  // 名称
+  string name = 2;
+  // 别名
+  string alias = 3;
+  // 类型（1-停车点、2-景点、3-厕所、4-商铺、5-出入口）
+  Type type = 4;
+  // 经度（WGS84坐标系-GPS坐标国际标准）
+  double wgs_lon = 5;
+  // 纬度（WGS84坐标系-GPS坐标国际标准）
+  double wgs_lat = 6;
+  // 经度（GCJ02坐标系-中国坐标偏移标准）
+  double gcj_lon = 7;
+  // 纬度（GCJ02坐标系-中国坐标偏移标准）
+  double gcj_lat = 8;
+  // 经度（百度地图坐标系）
+  double bd_lon = 9;
+  // 纬度（百度地图坐标系）
+  double bd_lat = 10;
+  // 简介
+  string intro_text = 11;
+  // 图集
+  repeated File image_files = 12;
+  // 语音播报
+  File audio_file = 13;
+  // 视频讲解
+  File vedio_file = 14;
+  // 播报范围（单位：米）
+  int32 audio_radius = 15;
+  // 停车区域半径（单位：米）
+  int32 parking_area_radius = 16;
+  // 缩放层级
+  int32 level = 17;
+}
+
+message GpsLoc {
+    // 经度（WGS84坐标系）
+    double wgs_lon = 5;
+    // 纬度（WGS84坐标系）
+    double wgs_lat = 6;
+    // 经度（GCJ02坐标系）
+    double gcj_lon = 7;
+    // 纬度（GCJ02坐标系）
+    double gcj_lat = 8;
+    // 经度（百度地图坐标系）
+    double bd_lon = 9;
+    // 纬度（百度地图坐标系）
+    double bd_lat = 10;
+}
+
+// 景区彩绘地图
+message MapLayer {
+  // 西南角坐标
+  GpsLoc southwest = 1;
+  // 东北角坐标
+  GpsLoc northeast = 2;
+  // 图层文件
+  File layer_file = 3;
+}
+
+// 地图定义（景区：POI与地图）
+message ParkMap {
+  // 当前版本（示例：20240513175520.123456）
+  string version = 1;
+
+  // 景区ID
+  int32 scenic_area_id = 2;
+
+  // POI点
+  repeated Poi pois = 3;
+
+  // // 高清地图
+  // HDMaps hd_maps = 4;
+
+  // 景区时区
+  int32 timezone = 5;
+
+  // 地图图层
+  MapLayer map = 7;
+}
+
+message GetScenicAreaMapRequest {}
+message GetScenicAreaMapReply {
+  uint32 code = 1;
+  string reason = 2;
+  string message = 3;
+  ParkMap data = 4;
+}
+
+message GetScenicAreaPoisRequest {
+  // POI类型（1-停车场、2-景点、3-厕所、4-商铺、5-出入口）
+  repeated int32 type = 1;
+  // 缩放等级
+  repeated int32 level = 2;
+}
+message GetScenicAreaPoisReply {
+  uint32 code = 1;
+  string reason = 2;
+  string message = 3;
+  repeated Poi data = 4;
+}
+
+message Coord {
+  // 经度（WGS84坐标系-GPS坐标国际标准）
+  double wgs_lon = 6;
+  // 纬度（WGS84坐标系-GPS坐标国际标准）
+  double wgs_lat = 7;
+  // 经度（GCJ02坐标系-中国坐标偏移标准）
+  double gcj_lon = 8;
+  // 纬度（GCJ02坐标系-中国坐标偏移标准）
+  double gcj_lat = 9;
+  // 经度（百度地图坐标系）
+  double bd_lon = 10;
+  // 纬度（百度地图坐标系）
+  double bd_lat = 11;
+}
+
+message Car {
+  message Dispatch {
+    // 调度ID
+    uint32 id = 1;
+    // 目的地
+    PointWgs84 end_point = 3;
+    // 调度状态（1-初始化 2-调度中 3-已暂停 5-停滞不前 6-已完成 7-已取消
+    // 8-系统终止 9-异常状态）
+    int32 state = 4;
+    // 异常错误码（1-无异常 2-离线 3-道路外 4-有载人或物 5-驾驶状态异常 6-车辆紧急制动中）
+    int32 abnormal_state = 5;
+    // 剩余时间（秒）
+    float remaining_second = 7;
+    // 剩余里程（米）
+    float remaining_mileage = 8;
+  }
+  uint32 id = 1;
+  string name = 2;
+  // 设备编号
+  string device_id = 3;
+  // 全状态（1-未激活、3-运营中）
+  int32 state = 4;
+  // 使用状态(1-空闲中、2-预约中、3-租用中、6-调度中)
+  int32 use_state = 5;
+  // 驾驶状态（-1-未知、0-启动中、5-运营锁车、9-运营手动、17-运营自动、65-运营故障、6-维护锁车、10-维护手动、18-维护自动、34-维护远程、66-维护故障）
+  int32 driving_state = 6;
+  // 定位坐标
+  Coord coord = 7;
+  // 车辆朝向
+  double car_heading = 8;
+  // 车辆速度
+  double car_speed = 9;
+  // 剩余电量
+  int32 remaining_power = 10;
+  // 剩余时间（秒）
+  float remaining_second = 11;
+  // 剩余里程（米）
+  float remaining_mileage = 12;
+  // 调度信息
+  Dispatch dispatch_info = 13;
+}
+
+message GetCarsRequest {}
+message GetCarsReply {
+  uint32 code = 1;
+  string reason = 2;
+  string message = 3;
+  repeated Car cars = 4;
+}
+
+message GetCarRequest { string device_id = 1; }
+message GetCarReply {
+  uint32 code = 1;
+  string reason = 2;
+  string message = 3;
+  Car data = 4;
+}
+
+message Order {
+  uint32 id = 1;
+  // 订单单号
+  string order_no = 2;
+  // 设备编号
+  string device_id = 3;
+  // 用车时长（秒）
+  float order_time_second = 4;
+  // 行驶里程（米）
+  float order_mileage_meter = 5;
+  // 订单状态(0-待付押金、1-待使用、2-进行中、4-待退费、5-已完成、6-已取消)
+  int32 order_state = 9;
+  // 下单时间
+  string create_time = 14;
+}
+
+message CreateOrderRequest { string device_id = 1; }
+message CreateOrderReply {
+  uint32 code = 1;
+  string reason = 2;
+  string message = 3;
+  Order data = 4;
+}
+
+message EndOrderRequest { uint32 order_id = 1; }
+message EndOrderReply {
+  uint32 code = 1;
+  string reason = 2;
+  string message = 3;
+}
+
+message UserOrderRequest {}
+message UserOrderReply {
+  uint32 code = 1;
+  string reason = 2;
+  string message = 3;
+  Order data = 4;
+}
+
+message UnlockCarRequest {
+  uint32 order_id = 1;
+  string device_id = 2;
+}
+message UnlockCarReply {
+  uint32 code = 1;
+  string reason = 2;
+  string message = 3;
+}
+
+message LockCarRequest {
+  uint32 order_id = 1;
+  string device_id = 2;
+}
+message LockCarReply {
+  uint32 code = 1;
+  string reason = 2;
+  string message = 3;
+}
+
+message AutoDrivingRequest {
+  uint32 order_id = 1;
+  string device_id = 2;
+}
+message AutoDrivingReply {
+  uint32 code = 1;
+  string reason = 2;
+  string message = 3;
+}
+
+message ManualDrivingRequest {
+  uint32 order_id = 1;
+  string device_id = 2;
+}
+message ManualDrivingReply {
+  uint32 code = 1;
+  string reason = 2;
+  string message = 3;
+}
+
+message DispatchSchedulabilityRequest {
+  uint32 order_id = 1;
+  string device_id = 2;
+}
+message DispatchSchedulabilityReply {
+  message Data {
+    bool Enable = 1;
+    bool CarOnline = 2;
+    bool CarEstopOk = 3;
+    bool CarState = 4;
+    bool CarPower = 5;
+    bool CarCoord = 6;
+    bool CarAutoSupport = 7;
+    bool CarInRoad = 8;
+  }
+  uint32 code = 1;
+  string reason = 2;
+  string message = 3;
+  Data data = 4;
+}
+
+message PointWgs84 {
+  uint32 id = 1;
+  double lon = 2;
+  double lat = 3;
+}
+
+message DispatchPlanningPathRequest {
+  uint32 order_id = 1;
+  string device_id = 2;
+  PointWgs84 end_point = 3;
+}
+
+message RoutingPath {
+  message Segement {
+    message Point {
+      double wgs_lon = 1;
+      double wgs_lat = 2;
+      double gcj_lon = 3;
+      double gcj_lat = 4;
+      double bd_lon = 5;
+      double bd_lat = 6;
+    }
+    repeated Point point = 1;
+  }
+  repeated Segement segement = 1;
+}
+
+message DispatchPlanningPathReply {
+  message Path {
+    RoutingPath route = 1;
+    float estimated_second = 2;
+    float estimated_mileage = 3;
+  }
+  uint32 code = 1;
+  string reason = 2;
+  string message = 3;
+  repeated Path data = 4;
+}
+
+message DispatchTask {
+  // 调度ID
+  uint32 id = 1;
+  // 车辆ID
+  uint32 car_id = 2;
+  // 终点目的地
+  PointWgs84 end_point = 3;
+  // 调度状态（1-初始化 2-调度中 3-已暂停 5-停滞不前 6-已完成 7-已取消
+  // 8-系统终止 9-异常状态）
+  int32 state = 4;
+  // 异常子状态（1-无异常 2-离线 3-道路外 4-有载人或物 5-驾驶状态异常 6-车辆紧急制动中）
+  int32 abnormal_state = 5;
+  // 执行路径
+  RoutingPath path = 6;
+  // 异常备注
+  string remark = 7;
+}
+
+message StartDispatchRequest {
+  uint32 order_id = 1;
+  string device_id = 2;
+  PointWgs84 end_point = 3;
+  int32 path_index = 4;
+}
+message StartDispatchReply {
+  uint32 code = 1;
+  string reason = 2;
+  string message = 3;
+  DispatchTask data = 4;
+}
+
+message GetDispatchRequest {
+  uint32 order_id = 1;
+  string device_id = 2;
+}
+message GetDispatchReply {
+  uint32 code = 1;
+  string reason = 2;
+  string message = 3;
+  DispatchTask data = 4;
+}
+
+message PauseDispatchRequest {
+  uint32 order_id = 1;
+  string device_id = 2;
+}
+message PauseDispatchReply {
+  uint32 code = 1;
+  string reason = 2;
+  string message = 3;
+}
+
+message RestartDispatchRequest {
+  uint32 order_id = 1;
+  string device_id = 2;
+}
+message RestartDispatchReply {
+  uint32 code = 1;
+  string reason = 2;
+  string message = 3;
+}
+
+message CancelDispatchRequest {
+  uint32 order_id = 1;
+  string device_id = 2;
+}
+message CancelDispatchReply {
+  uint32 code = 1;
+  string reason = 2;
+  string message = 3;
+}
+
+message CloseDispatchRequest {
+  uint32 order_id = 1;
+  string device_id = 2;
+}
+message CloseDispatchReply {
+  uint32 code = 1;
+  string reason = 2;
+  string message = 3;
+}

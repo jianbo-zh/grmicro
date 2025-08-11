@@ -1,0 +1,94 @@
+syntax = "proto2";
+
+package common.iproto;
+option go_package = "git.grandrace.cn/iproto/ipark/v3/parkdata;parkdata";
+
+import "modules/common_msgs/iproto_msgs/module_id.proto";
+
+enum AlarmType {
+  ALARM_OCCUR = 0;
+  ALARM_RECOVER = 1;
+  ALARM_EVENT = 2;
+}
+
+enum AlarmIgnore {
+  NOT_IGNORE = 0;
+  IGNORE_ONCE = 1;
+  IGNORE_REPEATED = 2;
+}
+
+enum AlarmEffect {
+  EFFECT_NOTHING = 0;
+  EFFECT_MANUAL = 1;
+  EFFECT_AUTO = 2;
+  EFFECT_REMOTE = 4;
+  EFFECT_MANUAL_AUTO = 3;
+  EFFECT_MANUAL_REMOTE = 5;
+  EFFECT_AUTO_REMOTE = 6;
+  EFFECT_MANUAL_AUTO_REMOTE = 7;
+}
+
+message AlarmInfo {
+  message Detail {
+    optional string module_name = 1;  // 数据来源模块
+    // 这是告警数据更新时间，精度到ns
+    optional uint64 uuid = 2;
+    optional AlarmType type = 3;
+    // duration in milliseconds for type event
+    optional uint32 duration_ms = 4;
+    // interval in milliseconds for type event
+    optional uint32 interval_ms = 5;
+    optional ModuleStatus level = 6;
+    optional AlarmIgnore can_ignore = 7;
+    optional AlarmEffect effect_state = 8;
+    optional string des = 9;
+  }
+  optional ModuleId id = 1;
+  // 关联告警，为下游告警，即关联告警的产生会直接导致本告警的产生
+  repeated ModuleId associated_ids = 2;
+  optional Detail detail = 3;
+}
+
+// 算法端使用
+message AlarmDataConf {
+  repeated AlarmInfo alarms = 1;
+}
+
+// 返回
+message AlarmRes {
+  optional ModuleId id = 1;
+  optional uint64 uuid = 2;
+}
+// end 算法端使用
+
+// 算法端使用
+// 模块告警使能
+message AlarmEnable {
+  repeated ModuleId enable_id = 1;
+}
+// end 算法端使用
+
+message IgnoreAlarm {
+  optional ModuleId id_begin = 1 [default = INVALID];
+  optional ModuleId id_end = 2 [default = INVALID];
+  optional AlarmIgnore ignore = 3 [default = IGNORE_ONCE];
+  repeated ModuleId except_ids = 4;
+}
+
+// 算法端使用
+message SelfChecking {
+  optional AlarmEffect effect_state = 1;
+  repeated AlarmInfo effect_alarms = 2;
+};
+
+// 模块状态通知
+message MonitoredStatus {
+  message ModuleInfo {
+    optional ModuleId start_id = 1;
+    optional ModuleId end_id = 2;
+    optional ModuleStatus status = 3;
+  }
+  optional ModuleStatus summary_status = 1;
+  map<string, ModuleInfo> monitored_status = 2;
+};
+// end 算法端使用

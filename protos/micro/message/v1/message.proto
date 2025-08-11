@@ -1,0 +1,31 @@
+syntax = "proto3";
+
+
+package jiuyouzx.message.v1;
+option go_package = "grmicro/pkg/pb/micro/message/v1;messageV1";
+
+import "google/api/annotations.proto";
+// import "google/protobuf/empty.proto";
+import "openapi/v3/annotations.proto";
+
+// 消息推送服务
+service Message {
+
+  rpc AppPush(AppPushRequest) returns (AppPushReply) {
+    option (openapi.v3.operation) = {
+      summary : "推送消息"
+    };
+    option (google.api.http) = {
+      post : "/message/apppush",
+      body : "*"
+    };
+  }
+}
+
+message AppPushRequest {
+  string user = 1;
+  string title = 3;
+  string content = 4;
+}
+message AppPushReply {
+}

@@ -1,0 +1,5285 @@
+syntax = "proto3";
+
+package jiuyouzx.webadmin.v1;
+option go_package = "grmicro/pkg/pb/portal/webadmin/v1;webadminV1";
+
+import "google/api/annotations.proto";
+import "google/protobuf/empty.proto";
+import "openapi/v3/annotations.proto";
+import "google/api/field_behavior.proto";
+import "validate/validate.proto";
+import "zzz/v1/ota.proto";
+
+// 管理后台
+service Admin {
+  // 创建账号
+  rpc CreateAccount(CreateAccountRequest) returns (CreateAccountReply) {
+    option (openapi.v3.operation) = {
+      summary : "账号管理 - 创建"
+    };
+    option (google.api.http) = {
+      post : "/supermanage/account/create"
+      body : "*"
+    };
+  }
+
+  // 账号信息
+  rpc GetAccount(GetAccountRequest) returns (GetAccountReply) {
+    option (openapi.v3.operation) = {
+      summary : "账号管理 - 详情"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/account/info"
+    };
+  }
+
+  // 获取登陆账号
+  rpc GetAdmin(google.protobuf.Empty) returns (GetAccountReply) {
+    option (openapi.v3.operation) = {
+      summary : "个人中心 - 账号信息"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/admin/info"
+    };
+  }
+
+  // 获取登陆账号
+  rpc UpdatePassword(UpdatePasswordRequest) returns (UpdatePasswordReply) {
+    option (openapi.v3.operation) = {
+      summary : "个人中心 - 修改密码"
+    };
+    option (google.api.http) = {
+      put : "/supermanage/admin/password/update"
+      body : "*"
+    };
+  }
+
+  // 账号列表
+  rpc ListAccount(ListAccountRequest) returns (ListAccountReply) {
+    option (openapi.v3.operation) = {
+      summary : "账号管理 - 列表"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/account/list",
+    };
+  }
+
+  // 账号更新
+  rpc UpdateAccount(UpdateAccountRequest) returns (UpdateAccountReply) {
+    option (openapi.v3.operation) = {
+      summary : "账号管理 - 更新"
+    };
+    option (google.api.http) = {
+      post : "/supermanage/account/update"
+      body : "*"
+    };
+  }
+
+  // 修改密码
+  rpc UpdateAccountPassword(UpdateAccountPasswordRequest) returns (UpdateAccountPasswordReply) {
+    option (openapi.v3.operation) = {
+      summary : "账号管理 - 修改密码"
+    };
+    option (google.api.http) = {
+      post : "/supermanage/account/password"
+      body : "*"
+    };
+  }
+  
+  // 删除账号
+  rpc DeleteAccount(DeleteAccountRequest) returns (DeleteAccountReply) {
+    option (openapi.v3.operation) = {
+      summary : "账号管理 - 删除"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/account/delete"
+    };
+  }
+
+  // ---------------------- 角色 ----------------------------
+  // 角色列表
+  rpc ListRole(ListRoleRequest) returns (ListRoleReply) {
+    option (openapi.v3.operation) = {
+      summary : "角色管理 - 列表"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/role/list",
+    };
+  }
+
+  // 获取角色
+  rpc GetRole(GetRoleRequest) returns (GetRoleReply) {
+    option (openapi.v3.operation) = {
+      summary : "角色管理 - 详情"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/role/info"
+    };
+  }
+
+  // 创建角色
+  rpc CreateRole(CreateRoleRequest) returns (CreateRoleReply) {
+    option (openapi.v3.operation) = {
+      summary : "角色管理 - 创建"
+    };
+    option (google.api.http) = {
+      post : "/supermanage/role/create"
+      body : "*"
+    };
+  }
+
+  // 更新角色
+  rpc UpdateRole(UpdateRoleRequest) returns (UpdateRoleReply) {
+    option (openapi.v3.operation) = {
+      summary : "角色管理 - 更新"
+    };
+    option (google.api.http) = {
+      post : "/supermanage/role/update"
+      body : "*"
+    };
+  }
+
+  // 删除角色
+  rpc DeleteRole(DeleteRoleRequest) returns (DeleteRoleReply) {
+    option (openapi.v3.operation) = {
+      summary : "角色管理 - 删除"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/role/delete"
+    };
+  }
+
+  // 更新角色权限
+  rpc UpdateRoleAccess(UpdateRoleAccessRequest) returns (UpdateRoleAccessReply) {
+    option (openapi.v3.operation) = {
+      summary : "角色管理 - 更新权限"
+    };
+    option (google.api.http) = {
+      post : "/supermanage/roleaccess/update"
+      body : "*"
+    };
+  }
+
+  // 系统权限
+  rpc SystemAccess(google.protobuf.Empty) returns (SystemAccessReply) {
+    option (openapi.v3.operation) = {
+      summary : "角色管理 - 系统权限"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/access/list",
+    };
+  }
+
+  // 景区列表
+  rpc ListScenicArea(ListScenicAreaRequest) returns (ListScenicAreaReply) {
+    option (openapi.v3.operation) = {
+      summary : "景区管理 - 列表"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/scenicareas/list"
+    };
+  }
+  // 获取景区
+  rpc GetScenicArea(GetScenicAreaRequest) returns (GetScenicAreaReply) {
+    option (openapi.v3.operation) = {
+      summary : "景区管理 - 详情"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/scenicareas/info"
+    };
+  }
+  //--添加/scenicareas:景区管理
+  rpc CreateScenicArea(CreateScenicAreaRequest) returns (CreateScenicAreaReply) {
+    option (openapi.v3.operation) = {
+      summary : "景区管理 - 新增 - yokee"
+    };
+    option (google.api.http) = {
+      post : "/supermanage/scenicareas/create"
+      body : "*"
+    };
+  }
+  // 修改景区
+  rpc UpdateScenicArea(UpdateScenicAreaRequest) returns (UpdateScenicAreaReply) {
+    option (openapi.v3.operation) = {
+      summary : "景区管理 - 更新 - yokee"
+    };
+    option (google.api.http) = {
+      post : "/supermanage/scenicareas/update"
+      body : "*"
+    };
+  }
+  // 删除景区
+  rpc DeleteScenicArea(DeleteScenicAreaRequest) returns (DeleteScenicAreaReply) {
+    option (openapi.v3.operation) = {
+      summary : "景区管理 - 删除 - yokee"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/scenicareas/delete"
+    };
+  }
+
+  // 车辆列表
+  rpc ListCars(ListCarsRequest) returns (ListCarsReply) {
+    option (openapi.v3.operation) = {
+      summary : "车辆管理 - 列表 - yokee"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/cars/list"
+    };
+  }
+  // 车辆详情
+  rpc GetCar(CarsRequest) returns (CarsReply) {
+    option (openapi.v3.operation) = {
+      summary : "车辆管理 - 详情 - yokee"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/cars/info"
+    };
+  }
+  // 添加车辆
+  rpc CreateCars(Cars) returns (CarsReply) {
+    option (openapi.v3.operation) = {
+      summary : "车辆管理 - 新增 - yokee"
+    };
+    option (google.api.http) = {
+      post : "/supermanage/cars/create"
+      body : "*"
+    };
+  }
+  // 修改车辆
+  rpc UpdateCars(Cars) returns (Reply) {
+    option (openapi.v3.operation) = {
+      summary : "车辆管理 - 更新 - yokee"
+    };
+    option (google.api.http) = {
+      post : "/supermanage/cars/update"
+      body : "*"
+    };
+  }
+
+  // 删除车辆
+  rpc DeleteCars(CarsRequest) returns (Reply) {
+    option (openapi.v3.operation) = {
+      summary : "车辆管理 - 删除 - yokee"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/cars/delete"
+    };
+  }
+
+  rpc ListCarsModels(ListCarsModelsRequest) returns (ListCarsModelsReply) {
+    option (openapi.v3.operation) = {
+      summary : "车辆型号 - 列表"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/carsmodels/list"
+    };
+  }
+  //--详情/carsmodels:车辆管理
+  rpc GetCarsModelsInfo(GetCarsModelsInfoRequest) returns (CarsModelsReply) {
+    option (openapi.v3.operation) = {
+      summary : "车辆型号 - 详情"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/carsmodels/info"
+    };
+  }
+  //--添加/carsmodels:车辆管理
+  rpc CreateCarsModels(CreateCarsModelsRequest) returns (CarsModelsReply) {
+    option (openapi.v3.operation) = {
+      summary : "车辆型号 - 新增"
+    };
+    option (google.api.http) = {
+      post : "/supermanage/carsmodels/create"
+      body : "*"
+    };
+  }
+  //--编辑/carsmodels:车辆管理
+  rpc UpdateCarsModels(UpdateCarsModelsRequest) returns (Reply) {
+    option (openapi.v3.operation) = {
+      summary : "车辆型号 - 更新"
+    };
+    option (google.api.http) = {
+      post : "/supermanage/carsmodels/update"
+      body : "*"
+    };
+  }
+  //--删除/carsmodels:车辆管理
+  rpc DeleteCarsModels(DeleteCarsModelsRequest) returns (Reply) {
+    option (openapi.v3.operation) = {
+      summary : "车辆型号 - 删除"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/carsmodels/delete"
+    };
+  }
+
+  //-硬件信息分组/carsmodelsgroup:车辆管理
+  rpc GetCarsModelsGroupsList(GetCarsModelsGroupsListRequest)
+      returns (CarsModelsGroupsListReply) {
+    option (openapi.v3.operation) = {
+      summary : "车辆型号 - 硬件分组 - 列表"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/carsmodelsgroups/list"
+    };
+  }
+  //--详情/carsmodelsgroup:车辆管理
+  rpc GetCarsModelsGroupsInfo(GetCarsModelsGroupsInfoRequest)
+      returns (CarsModelsGroupsReply) {
+    option (openapi.v3.operation) = {
+      summary : "车辆型号 - 硬件分组 - 详情"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/carsmodelsgroups/info"
+    };
+  }
+  //--添加/carsmodelsgroup:车辆管理
+  rpc CreateCarsModelsGroups(CreateCarsModelsGroupsRequest)
+      returns (CarsModelsGroupsReply) {
+    option (openapi.v3.operation) = {
+      summary : "车辆型号 - 硬件分组 - 新增"
+    };
+    option (google.api.http) = {
+      post : "/supermanage/carsmodelsgroups/create"
+      body : "*"
+    };
+  }
+  //--编辑/carsmodelsgroup:车辆管理
+  rpc UpdateCarsModelsGroups(UpdateCarsModelsGroupsRequest) returns (Reply) {
+    option (openapi.v3.operation) = {
+      summary : "车辆型号 - 硬件分组 - 更新"
+    };
+    option (google.api.http) = {
+      post : "/supermanage/carsmodelsgroups/update"
+      body : "*"
+    };
+  }
+  //--删除/carsmodelsgroup:车辆管理
+  rpc DeleteCarsModelsGroups(DeleteCarsModelsGroupsRequest) returns (Reply) {
+    option (openapi.v3.operation) = {
+      summary : "车辆型号 - 硬件分组 - 删除"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/carsmodelsgroups/delete"
+    };
+  }
+
+  // 硬件参数列表
+  rpc GetCarsModelsParamsList(GetCarsModelsParamsListRequest)
+      returns (GetCarsModelsParamsListReply) {
+    option (openapi.v3.operation) = {
+      summary : "车辆型号 - 硬件分组 - 硬件参数 - 列表"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/carsmodelsgroupsparams/list"
+    };
+  }
+  // 硬件参数信息
+  rpc GetCarsModelsParamsInfo(GetCarsModelsParamsInfoRequest)
+      returns (GetCarsModelsParamsInfoReply) {
+    option (openapi.v3.operation) = {
+      summary : "车辆型号 - 硬件分组 - 硬件参数 - 详情"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/carsmodelsgroupsparams/info"
+    };
+  }
+  // 新增硬件参数
+  rpc CreateCarsModelsParams(CreateCarsModelsParamsRequest)
+      returns (CreateCarsModelsParamsReply) {
+    option (openapi.v3.operation) = {
+      summary : "车辆型号 - 硬件分组 - 硬件参数 - 新增"
+    };
+    option (google.api.http) = {
+      post : "/supermanage/carsmodelsgroupsparams/create"
+      body : "*"
+    };
+  }
+  // 更新硬件参数
+  rpc UpdateCarsModelsParams(UpdateCarsModelsParamsRequest)
+      returns (UpdateCarsModelsParamsReply) {
+    option (openapi.v3.operation) = {
+      summary : "车辆型号 - 硬件分组 - 硬件参数 - 更新"
+    };
+    option (google.api.http) = {
+      post : "/supermanage/carsmodelsgroupsparams/update"
+      body : "*"
+    };
+  }
+  // 删除硬件参数
+  rpc DeleteCarsModelsParams(DeleteCarsModelsParamsRequest)
+      returns (DeleteCarsModelsParamsReply) {
+    option (openapi.v3.operation) = {
+      summary : "车辆型号 - 硬件分组 - 硬件参数 - 删除"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/carsmodelsgroupsparams/delete"
+    };
+  }
+
+  // 后台登陆
+  rpc Login(LoginRequest) returns (LoginReply) {
+    option (openapi.v3.operation) = {
+      summary : "登录"
+    };
+    option (google.api.http) = {
+      post : "/supermanage/login"
+      body : "*"
+    };
+  }
+
+  // 退出登录
+  rpc Logout(google.protobuf.Empty) returns (LogoutReply) {
+    option (openapi.v3.operation) = {
+      summary : "退出登录"
+    };
+    option (google.api.http) = {
+      post : "/supermanage/logout"
+      body : "*"
+    };
+  }
+
+  // 获取左侧菜单
+  rpc GetMenuList(google.protobuf.Empty) returns (MenuListReply) {
+    option (openapi.v3.operation) = {
+      summary : "导航菜单"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/menu/list"
+    };
+  }
+
+  // 运维管理员列表
+  rpc ListOperationUser(ListOperationUserRequest) returns (ListOperationUserReply) {
+    option (openapi.v3.operation) = {
+      summary : "运维管理 - 管理员 - 列表"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/devops/account/list",
+    };
+  }
+
+  // 运维管理员信息
+  rpc GetOperationUser(GetOperationUserRequest) returns (GetOperationUserReply) {
+    option (openapi.v3.operation) = {
+      summary : "运维管理 - 管理员 - 详情"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/devops/account/info"
+    };
+  }
+  
+  // 添加运维管理员
+  rpc CreateOperationUser(CreateOperationUserRequest) returns (CreateOperationUserReply) {
+    option (openapi.v3.operation) = {
+      summary : "运维管理 - 管理员 - 创建"
+    };
+    option (google.api.http) = {
+      post : "/supermanage/devops/account/create"
+      body : "*"
+    };
+  }
+
+  // 修改运维管理员
+  rpc UpdateOperationUser(UpdateOperationUserRequest) returns (UpdateOperationUserReply) {
+    option (openapi.v3.operation) = {
+      summary : "运维管理 - 管理员 - 更新"
+    };
+    option (google.api.http) = {
+      post : "/supermanage/devops/account/update"
+      body : "*"
+    };
+  }
+
+  // 修改运维管理员密码
+  rpc UpdateOperationUserPassword(UpdateOperationUserPasswordRequest) returns (UpdateOperationUserPasswordReply) {
+    option (openapi.v3.operation) = {
+      summary : "运维管理 - 管理员 - 更新密码"
+    };
+    option (google.api.http) = {
+      post : "/supermanage/devops/account/password/update"
+      body : "*"
+    };
+  }
+
+  // 删除运维管理员
+  rpc DeleteOperationUser(DeleteOperationUserRequest) returns (DeleteOperationUserReply) {
+    option (openapi.v3.operation) = {
+      summary : "运维管理 - 管理员 - 删除"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/devops/account/delete"
+    };
+  }
+
+  // 系统配置列表
+  rpc GetSystemConfigs(GetSystemConfigsRequest)
+      returns (GetSystemConfigsReply) {
+    option (openapi.v3.operation) = {
+      summary : "系统配置 - 列表"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/systemconfig/list"
+    };
+  }
+
+  // 更新系统配置
+  rpc UpdateSystemConfigs(UpdateSystemConfigsRequest)
+      returns (UpdateSystemConfigsReply) {
+    option (openapi.v3.operation) = {
+      summary : "系统配置 - 更新"
+    };
+    option (google.api.http) = {
+      put : "/supermanage/systemconfig/update"
+      body : "*"
+    };
+  }
+
+  // 系统日志
+  rpc GetSystemLogs(GetSystemLogsRequest) returns (GetSystemLogsReply) {
+    option (openapi.v3.operation) = {
+      summary : "系统日志 - 列表"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/systemlog/list"
+    };
+  }
+
+  // 上传资源文件接口
+  rpc UploadFile(UploadFileRequest) returns (UploadFileReply) {
+    option (google.api.http) = {
+      post : "/supermanage/file/upload"
+      body : "*"
+    };
+  }
+
+  // 新增 POI点
+  rpc CreatePoi(CreatePoiRequest) returns (CreatePoiReply) {
+    option (openapi.v3.operation) = {
+      summary : "POI管理 - 创建 - yokee"
+    };
+    option (google.api.http) = {
+      post : "/supermanage/poi/create"
+      body : "*"
+    };
+  }
+
+  // 编辑 POI点
+  rpc UpdatePoi(UpdatePoiRequest) returns (UpdatePoiReply) {
+    option (openapi.v3.operation) = {
+      summary : "POI管理 - 更新 - yokee"
+    };
+    option (google.api.http) = {
+      post : "/supermanage/poi/update"
+      body : "*"
+    };
+  }
+
+  // 删除 POI点
+  rpc DeletePoi(DeletePoiRequest) returns (DeletePoiReply) {
+    option (openapi.v3.operation) = {
+      summary : "POI管理 - 删除 - yokee"
+    };
+    option (google.api.http) = {
+      post : "/supermanage/poi/delete"
+      body : "*"
+    };
+  }
+
+  // POI点列表
+  rpc ListPoi(ListPoiRequest) returns (ListPoiReply) {
+    option (openapi.v3.operation) = {
+      summary : "POI管理 - 列表 - yokee"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/poi/list"
+    };
+  }
+
+  // 新增：分润方
+  rpc CreateProfitReceiver(CreateProfitReceiverRequest)
+      returns (CreateProfitReceiverReply) {
+    option (openapi.v3.operation) = {
+      summary : "分润方 - 新增"
+    };
+    option (google.api.http) = {
+      post : "/supermanage/profitreceiver/create"
+      body : "*"
+    };
+  }
+
+  // 编辑：分润方
+  rpc UpdateProfitReceiver(UpdateProfitReceiverRequest)
+      returns (UpdateProfitReceiverReply) {
+    option (openapi.v3.operation) = {
+      summary : "分润方 - 编辑"
+    };
+    option (google.api.http) = {
+      post : "/supermanage/profitreceiver/update"
+      body : "*"
+    };
+  }
+
+  // 删除：分润方
+  rpc DeleteProfitReceiver(DeleteProfitReceiverRequest)
+      returns (DeleteProfitReceiverReply) {
+    option (openapi.v3.operation) = {
+      summary : "分润方 - 删除"
+    };
+    option (google.api.http) = {
+      post : "/supermanage/profitreceiver/delete"
+      body : "*"
+    };
+  }
+
+  // 列表：分润方
+  rpc GetProfitReceiverList(GetProfitReceiverListRequest)
+      returns (GetProfitReceiverListReply) {
+    option (openapi.v3.operation) = {
+      summary : "分润方 - 列表"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/profitreceiver/list"
+    };
+  }
+
+  rpc GetPayTxBillList(GetPayTxBillListRequest)
+      returns (GetPayTxBillListReply) {
+    option (openapi.v3.operation) = {
+      summary : "支付流水 - 列表"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/paytxbill/list"
+    };
+  }
+
+  rpc GetProfitTxBillList(GetProfitTxBillListRequest)
+      returns (GetProfitTxBillListReply) {
+    option (openapi.v3.operation) = {
+      summary : "分润账单 - 列表"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/profittxbill/list"
+    };
+  }
+
+  // 添加车辆计费策略
+  rpc CreateBillingStrategy(CreateBillingStrategyRequest)
+      returns (CreateBillingStrategyReply) {
+    option (openapi.v3.operation) = {
+      summary : "车辆计费 - 新增"
+    };
+    option (google.api.http) = {
+      post : "/supermanage/carbillingstrategy/create"
+      body : "*"
+    };
+  }
+
+  // 更新车辆计费策略
+  rpc UpdateBillingStrategy(UpdateBillingStrategyRequest)
+      returns (UpdateBillingStrategyReply) {
+    option (openapi.v3.operation) = {
+      summary : "车辆计费 - 更新"
+    };
+    option (google.api.http) = {
+      post : "/supermanage/carbillingstrategy/update"
+      body : "*"
+    };
+  }
+
+  // 删除车辆计费策略
+  rpc DeleteBillingStrategy(DeleteBillingStrategyRequest)
+      returns (DeleteBillingStrategyReply) {
+    option (openapi.v3.operation) = {
+      summary : "车辆计费 - 删除"
+    };
+    option (google.api.http) = {
+      post : "/supermanage/carbillingstrategy/delete"
+      body : "*"
+    };
+  }
+
+  // 获取车辆计费列表
+  rpc GetBillingStrategyList(GetBillingStrategyListRequest)
+      returns (GetBillingStrategyListReply) {
+    option (openapi.v3.operation) = {
+      summary : "车辆计费 - 列表"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/carbillingstrategy/list"
+    };
+  }
+
+  rpc CreateScenicAreaMap(CreateScenicAreaMapRequest)
+      returns (CreateScenicAreaMapReply) {
+    option (openapi.v3.operation) = {
+      summary : "园区地图 - 新增"
+    };
+    option (google.api.http) = {
+      post : "/supermanage/scenic-area-map/create"
+      body : "*"
+    };
+  }
+
+  rpc UpdateScenicAreaMap(UpdateScenicAreaMapRequest)
+      returns (UpdateScenicAreaMapReply) {
+    option (openapi.v3.operation) = {
+      summary : "园区地图 - 更新"
+    };
+    option (google.api.http) = {
+      put : "/supermanage/scenic-area-map/update"
+      body : "*"
+    };
+  }
+
+  rpc DeleteScenicAreaMap(DeleteScenicAreaMapRequest)
+      returns (DeleteScenicAreaMapReply) {
+    option (openapi.v3.operation) = {
+      summary : "园区地图 - 删除"
+    };
+    option (google.api.http) = {
+      delete : "/supermanage/scenic-area-map/delete"
+    };
+  }
+
+  rpc ListScenicAreaMap(ListScenicAreaMapRequest)
+      returns (ListScenicAreaMapReply) {
+    option (openapi.v3.operation) = {
+      summary : "园区地图 - 列表"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/scenic-area-map/list"
+    };
+  }
+
+  rpc ListUser(ListUserRequest) returns (ListUserReply) {
+    option (openapi.v3.operation) = {
+      summary : "景区管理 - 微信用户列表"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/user/list"
+    };
+  }
+
+  rpc ListOrder(ListOrderRequest) returns (ListOrderReply) {
+    option (openapi.v3.operation) = {
+      summary : "订单管理 - 列表"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/order/list"
+    };
+  }
+
+  rpc FinishOrder(FinishOrderRequest) returns (FinishOrderReply) {
+    option (openapi.v3.operation) = {
+      summary : "订单管理 - 结束订单"
+    };
+    option (google.api.http) = {
+      post : "/supermanage/order/finish"
+      body : "*"
+    };
+  }
+
+  rpc CancelOrder(CancelOrderRequest) returns (CancelOrderReply) {
+    option (openapi.v3.operation) = {
+      summary : "订单管理 - 取消订单"
+    };
+    option (google.api.http) = {
+      post : "/supermanage/order/cancel"
+      body : "*"
+    };
+  }
+
+  rpc CancelOrderEmergency(CancelOrderEmergencyRequest)
+      returns (CancelOrderEmergencyReply) {
+    option (openapi.v3.operation) = {
+      summary : "订单管理 - 取消紧急呼救"
+    };
+    option (google.api.http) = {
+      post : "/supermanage/order/emergency/cancel"
+      body : "*"
+    };
+  }
+
+  // 车辆操作日志列表
+  rpc ListCarOperateLog(ListCarOperateLogRequest)
+      returns (ListCarOperateLogReply) {
+    option (openapi.v3.operation) = {
+      summary : "车辆操作日志 - 列表"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/caroperatelog/list"
+    };
+  }
+
+  // 车辆监控列表
+  rpc ListCarMonitor(ListCarMonitorRequest) returns (ListCarMonitorReply) {
+    option (openapi.v3.operation) = {
+      summary : "车辆监控 - 列表"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/carmonitor/list"
+    };
+  }
+
+  // 创建景区地图版本
+  rpc CreateMapVersion(CreateMapVersionRequest) returns (CreateMapVersionReply) {
+    option (openapi.v3.operation) = {
+      summary : "地图管理 - 地图版本 - 创建"
+    };
+    option (google.api.http) = {
+      post : "/supermanage/mapversion/create"
+      body : "*"
+    };
+  }
+
+  // 景区地图版本列表
+  rpc ListMapVersions(ListMapVersionsRequest) returns (ListMapVersionsReply) {
+    option (openapi.v3.operation) = {
+      summary : "地图管理 - 地图版本 - 列表"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/mapversion/list"
+    };
+  }
+
+  // 创建景区地图版本
+  rpc SendMapVersion(SendMapVersionRequest) returns (SendMapVersionReply) {
+    option (openapi.v3.operation) = {
+      summary : "地图管理 - 地图版本 - 发送车辆"
+    };
+    option (google.api.http) = {
+      post : "/supermanage/mapversion/send"
+      body : "*"
+    };
+  }
+  
+  // 意见反馈列表
+  rpc ListFeedback(ListFeedbackRequest) returns (ListFeedbackReply) {
+    option (openapi.v3.operation) = {
+      summary : "意见反馈列表"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/feedback/list"
+    };
+  }
+
+  // 景区车辆型号列表
+  rpc ScenicAreaCarsModels(ScenicAreaCarsModelsRequest) returns (ScenicAreaCarsModelsReply) {
+    option (openapi.v3.operation) = {
+      summary : "景区车辆型号 - 列表"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/scenicarea/carsmodels/list"
+    };
+  }
+
+  // 新增文件配置
+  rpc GetCarVersions(GetCarVersionsRequest) returns (GetCarVersionsReply) {
+    option (openapi.v3.operation) = {
+      summary : "v2.2 - 车辆版本列表"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/car-config/car-versions"
+    };
+  }
+
+  // 文件配置类别
+  rpc GetFileConfigCategories(GetFileConfigCategoriesRequest) returns (GetFileConfigCategoriesReply) {
+    option (openapi.v3.operation) = {
+      summary : "v2.2 - 获取文件配置类别"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/car-config/file-config-categories"
+    };
+  }
+
+  // 文件配置类别
+  rpc GetServiceConfigCategories(GetServiceConfigCategoriesRequest) returns (GetServiceConfigCategoriesReply) {
+    option (openapi.v3.operation) = {
+      summary : "v2.2 - 获取服务配置类别"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/car-config/server-config-categories"
+    };
+  }
+
+  // 新增文件配置
+  rpc AddFileConfig(AddFileConfigRequest) returns (AddFileConfigReply) {
+    option (openapi.v3.operation) = {
+      summary : "v2.2 - 新增文件配置"
+    };
+    option (google.api.http) = {
+      post : "/supermanage/car-config/file-config"
+      body : "*"
+    };
+  }
+
+  // 新增文件配置
+  rpc AddServerConfig(AddServerConfigRequest) returns (AddServerConfigReply) {
+    option (openapi.v3.operation) = {
+      summary : "v2.2 - 新增服务配置"
+    };
+    option (google.api.http) = {
+      post : "/supermanage/car-config/server-config"
+      body : "*"
+    };
+  }
+
+  // 获取车辆配置列表
+  rpc GetConfigList(GetConfigListRequest) returns (GetConfigListReply) {
+    option (openapi.v3.operation) = {
+      summary : "v2.2 - 车辆配置列表"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/car-config/config/list"
+    };
+  }
+
+  // 删除配置
+  rpc DeleteConfig(DeleteConfigRequest) returns (DeleteConfigReply) {
+    option (openapi.v3.operation) = {
+      summary : "v2.2 - 删除配置"
+    };
+    option (google.api.http) = {
+      delete : "/supermanage/car-config/config/delete"
+    };
+  }
+
+  // 发送配置到车辆
+  rpc SendConfigToCar(SendConfigToCarRequest) returns (SendConfigToCarReply) {
+    option (openapi.v3.operation) = {
+      summary : "v2.2 - 发送配置到车辆"
+    };
+    option (google.api.http) = {
+      post : "/supermanage/car-config/config/send-to-car"
+      body : "*"
+    };
+  }
+
+  // 新增配置包
+  rpc AddConfigPack(AddConfigPackRequest) returns (AddConfigPackReply) {
+    option (openapi.v3.operation) = {
+      summary : "v2.2 - 新增配置包"
+    };
+    option (google.api.http) = {
+      post : "/supermanage/car-config/config-pack"
+      body : "*"
+    };
+  }
+
+  // 获取车辆配置列表
+  rpc GetConfigPackList(GetConfigPackListRequest) returns (GetConfigPackListReply) {
+    option (openapi.v3.operation) = {
+      summary : "v2.2 - 车辆配置包列表"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/car-config/config-pack/list"
+    };
+  }
+
+  // 删除配置包
+  rpc DeleteConfigPack(DeleteConfigPackRequest) returns (DeleteConfigPackReply) {
+    option (openapi.v3.operation) = {
+      summary : "v2.2 - 删除配置包"
+    };
+    option (google.api.http) = {
+      delete : "/supermanage/car-config/config-pack/delete"
+    };
+  }
+
+  // 发送配置到车辆
+  rpc SendConfigPackToCar(SendConfigPackToCarRequest) returns (SendConfigPackToCarReply) {
+    option (openapi.v3.operation) = {
+      summary : "v2.2 - 发送配置包到车辆"
+    };
+    option (google.api.http) = {
+      post : "/supermanage/car-config/config-pack/send-to-car"
+      body : "*"
+    };
+  }
+
+  rpc AddAppUser(AddAppUserRequest) returns (AddAppUserReply) {
+    option (openapi.v3.operation) = {
+      summary : "v2.2 - 添加App用户"
+    };
+    option (google.api.http) = {
+      post : "/supermanage/app-user"
+      body : "*"
+    };
+  }
+
+  rpc GetAppUserList(GetAppUserListRequest) returns (GetAppUserListReply) {
+    option (openapi.v3.operation) = {
+      summary : "v2.2 - App用户列表"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/app-user/list"
+    };
+  }
+
+  rpc UpdateAppUserPassword(UpdateUserPasswordRequest) returns (UpdateUserPasswordReply) {
+    option (openapi.v3.operation) = {
+      summary : "v2.2 - 更新App用户密码"
+    };
+    option (google.api.http) = {
+      put : "/supermanage/app-user/password"
+      body : "*"
+    };
+  }
+
+  rpc GetAppVersionList (GetAppVersionListRequest) returns (GetAppVersionListReply) {
+    option (openapi.v3.operation) = {
+      summary : "v2.3 - App版本列表"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/app-version/list"
+    };
+  }
+
+  rpc AddAppVersion (AddAppVersionRequest) returns (AddAppVersionReply) {
+    option (openapi.v3.operation) = {
+      summary : "v2.3 - 添加App版本"
+    };
+    option (google.api.http) = {
+      post : "/supermanage/app-version/add"
+      body : "*"
+    };
+  }
+
+  rpc PublishAppVersion (PublishAppVersionRequest) returns (PublishAppVersionReply) {
+    option (openapi.v3.operation) = {
+      summary : "v2.3 - 正式发布App版本"
+    };
+    option (google.api.http) = {
+      put : "/supermanage/app-version/publish"
+      body : "*"
+    };
+  }
+
+  rpc TerminateAppVersion (TerminateAppVersionRequest) returns (TerminateAppVersionReply) {
+    option (openapi.v3.operation) = {
+      summary : "v2.3 - 终止发布App版本"
+    };
+    option (google.api.http) = {
+      put : "/supermanage/app-version/terminate"
+      body : "*"
+    };
+  }
+
+  rpc ScenicAreaDataOverview24 (ScenicAreaDataOverview24Request) returns (ScenicAreaDataOverview24Reply) {
+    option (openapi.v3.operation) = {
+      summary : "v2.4 -(1)景区数据总览"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/dashboard24/scenicarea-data-overview"
+    };
+  }
+
+  rpc ScenicAreaDataStatistics24 (ScenicAreaDataStatistics24Request) returns (ScenicAreaDataStatistics24Reply) {
+    option (openapi.v3.operation) = {
+      summary : "v2.4 -(2)景区数据统计"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/dashboard24/scenicarea-data-statistics"
+    };
+  }
+
+  rpc ScenicAreaSalesTrends24 (ScenicAreaSalesTrends24Request) returns (ScenicAreaSalesTrends24Reply) {
+    option (openapi.v3.operation) = {
+      summary : "v2.4 -(3)景区销售额趋势"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/dashboard24/scenicarea-sales_trends"
+    };
+  }
+
+  rpc ScenicAreaSalesTops24 (ScenicAreaSalesTops24Request) returns (ScenicAreaSalesTops24Reply) {
+    option (openapi.v3.operation) = {
+      summary : "v2.4 -(4)景区销售额排行"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/dashboard24/scenicarea_sales_tops"
+    };
+  }
+
+  rpc ScenicAreaStatisticsList24 (ScenicAreaStatisticsList24Request) returns (ScenicAreaStatisticsList24Reply) {
+    option (openapi.v3.operation) = {
+      summary : "v2.4 -(5)景区统计列表"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/dashboard24/scenicarea-statistics-list"
+    };
+  }
+
+  rpc ScenicAreaAvgOrderAmount24 (ScenicAreaAvgOrderAmount24Request) returns (ScenicAreaAvgOrderAmount24Reply) {
+    option (openapi.v3.operation) = {
+      summary : "v2.4 -(6)景区笔单价趋势"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/dashboard24/scenicarea-avg-order-amount"
+    };
+  }
+
+  rpc ScenicAreaOrderFinishStatistics24 (ScenicAreaOrderFinishStatistics24Request) returns (ScenicAreaOrderFinishStatistics24Reply) {
+    option (openapi.v3.operation) = {
+      summary : "v2.4 -(7)景区订单完成情况统计"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/dashboard24/scenicarea-order-finish-statistics"
+    };
+  }
+
+  rpc ScenicAreaDayOrderStatisticsList24 (ScenicAreaDayOrderStatisticsList24Request) returns (ScenicAreaDayOrderStatisticsList24Reply) {
+    option (openapi.v3.operation) = {
+      summary : "v2.4 -(8)景区日订单统计列表"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/dashboard24/scenicarea-day-order-statistics-list"
+    };
+  }
+
+  rpc ScenicAreaPeakOrderCountStatistics24 (ScenicAreaPeakOrderCountStatistics24Request) returns (ScenicAreaPeakOrderCountStatistics24Reply) {
+    option (openapi.v3.operation) = {
+      summary : "v2.4 -(9)景区峰值订单数量统计"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/dashboard24/scenicarea-peak-order-count-statistics"
+    };
+  }
+  
+  rpc ScenicAreaPeakOrderAmountStatistics24 (ScenicAreaPeakOrderAmountStatistics24Request) returns (ScenicAreaPeakOrderAmountStatistics24Reply) {
+    option (openapi.v3.operation) = {
+      summary : "v2.4 -(10)景区峰值订单金额统计"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/dashboard24/scenicarea-peak-order-amount-statistics"
+    };
+  }
+
+  rpc CarOrderAmountStatistics24 (CarOrderAmountStatistics24Request) returns (CarOrderAmountStatistics24Reply) {
+    option (openapi.v3.operation) = {
+      summary : "v2.4 -(11)景区车辆订单金额统计"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/dashboard24/car-order-amount-statistics"
+    };
+  }
+  
+  rpc CarSalesTops24 (CarSalesTops24Request) returns (CarSalesTops24Reply) {
+    option (openapi.v3.operation) = {
+      summary : "v2.4 -(12)景区车辆销售额排行"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/dashboard24/car_sales_tops"
+    };
+  }
+
+  rpc CarStatisticsList24 (CarStatisticsList24Request) returns (CarStatisticsList24Reply) {
+    option (openapi.v3.operation) = {
+      summary : "v2.4 -(13)景区单车数据统计列表"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/dashboard24/car-statistics-list"
+    };
+  }
+
+  rpc CarInfo24 (CarInfo24Request) returns (CarInfo24Reply) {
+    option (openapi.v3.operation) = {
+      summary : "v2.4 -(14)车辆信息"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/dashboard24/car-info"
+    };
+  }
+
+  rpc CarDataStatistics24 (CarDataStatistics24Request) returns (CarDataStatistics24Reply) {
+    option (openapi.v3.operation) = {
+      summary : "v2.4 -(15)车辆数据统计"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/dashboard24/car-data-statistics"
+    };
+  }
+
+  rpc CarSalesTrends24 (CarSalesTrends24Request) returns (CarSalesTrends24Reply) {
+    option (openapi.v3.operation) = {
+      summary : "v2.4 -(16)车辆销售额趋势"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/dashboard24/car-sales-trends"
+    };
+  }
+
+  rpc CarAvgOrderAmount24 (CarAvgOrderAmount24Request) returns (CarAvgOrderAmount24Reply) {
+    option (openapi.v3.operation) = {
+      summary : "v2.4 -(17)车辆笔单价趋势"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/dashboard24/avg-order-amount"
+    };
+  }
+
+  rpc CarOrderFinishStatistics24 (CarOrderFinishStatistics24Request) returns (CarOrderFinishStatistics24Reply) {
+    option (openapi.v3.operation) = {
+      summary : "v2.4 -(18)车辆订单完成情况统计"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/dashboard24/car-order-finish-statistics"
+    };
+  }
+
+  rpc CarDayOrderStatisticsList24 (CarDayOrderStatisticsList24Request) returns (CarDayOrderStatisticsList24Reply) {
+    option (openapi.v3.operation) = {
+      summary : "v2.4 -(19)车辆日订单统计列表"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/dashboard24/car-day-order-statistics-list"
+    };
+  }
+
+  rpc CarOrderList24 (CarOrderList24Request) returns (CarOrderList24Reply) {
+    option (openapi.v3.operation) = {
+      summary : "v2.4 -(20)车辆订单列表"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/dashboard24/car-order-list"
+    };
+  }
+
+  rpc CarPeakOrderCountStatistics24 (CarPeakOrderCountStatistics24Request) returns (CarPeakOrderCountStatistics24Reply) {
+    option (openapi.v3.operation) = {
+      summary : "v2.4 -(21)车辆峰值订单数量统计"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/dashboard24/car-peak-order-count-statistics"
+    };
+  }
+  
+  rpc CarPeakOrderAmountStatistics24 (CarPeakOrderAmountStatistics24Request) returns (CarPeakOrderAmountStatistics24Reply) {
+    option (openapi.v3.operation) = {
+      summary : "v2.4 -(22)车辆峰值订单金额统计"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/dashboard24/car-peak-order-amount-statistics"
+    };
+  }
+
+  rpc CarAlarmList24 (CarAlarmList24Request) returns (CarAlarmList24Reply) {
+    option (openapi.v3.operation) = {
+      summary : "v2.4 -(23)车辆告警列表"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/dashboard24/car-alarm-list"
+    };
+  }
+
+  rpc CarAlarmLevelRank24 (CarAlarmLevelRank24Request) returns (CarAlarmLevelRank24Reply) {
+    option (openapi.v3.operation) = {
+      summary : "v2.5 -(24)车辆告警级别排序"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/dashboard24/car-alarm-level"
+    };
+  }
+
+  rpc CarAlarmModuleRank24 (CarAlarmModuleRank24Request) returns (CarAlarmModuleRank24Reply) {
+    option (openapi.v3.operation) = {
+      summary : "v2.5 -(25)车辆告警模块排序"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/dashboard24/car-alarm-module"
+    };
+  }
+
+  rpc CarAlarmIDRank24 (CarAlarmIDRank24Request) returns (CarAlarmIDRank24Reply) {
+    option (openapi.v3.operation) = {
+      summary : "v2.5 -(26)车辆告警ID排序"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/dashboard24/car-alarm-id"
+    };
+  }
+
+  rpc SetUserCls25(SetUserCls25Request) returns (SetUserCls25Reply) {
+    option (openapi.v3.operation) = {
+      summary : "v2.5 - 设置用户分类"
+    };
+    option (google.api.http) = {
+      post : "/supermanage/user/classification"
+      body: "*"
+    };
+  }
+
+  rpc GetCarModules(GetCarModulesRequest) returns (GetCarModulesReply) {
+    option (openapi.v3.operation) = {
+      summary : "v2.6 - 车辆模块列表"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/car-log/modules"
+    };
+  }
+
+  rpc GetCarLogs(GetCarLogsRequest) returns (GetCarLogsReply) {
+    option (openapi.v3.operation) = {
+      summary : "v2.6 - 车辆日志列表"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/car-log/logs"
+    };
+  }
+
+  rpc AddCarLogUploadQueue(AddCarLogUploadQueueRequest) returns (AddCarLogUploadQueueReply) {
+    option (openapi.v3.operation) = {
+      summary : "v2.6 - 添加日志到队列"
+    };
+    option (google.api.http) = {
+      post : "/supermanage/car-log/upload"
+      body: "*"
+    };
+  }
+
+  rpc GetCarLogUploadQueue(GetCarLogUploadQueueRequest) returns (GetCarLogUploadQueueReply) {
+    option (openapi.v3.operation) = {
+      summary : "v2.6 - 日志队列列表"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/car-log/queue-list"
+    };
+  }
+
+  rpc GetOrderRefundList(GetOrderRefundListRequest) returns (GetOrderRefundListReply) {
+    option (openapi.v3.operation) = {
+      summary : "v2.5 - 运管退款列表"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/order/refund-list"
+    };
+  }
+
+  rpc SshAccountList(SshAccountListRequest) returns (SshAccountListReply) {
+    option (openapi.v3.operation) = {
+      summary : "v2.6 - SSH账号列表"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/ssh-account/list"
+    };
+  }
+
+  rpc AddSshAccount(AddSshAccountRequest) returns (AddSshAccountReply) {
+    option (openapi.v3.operation) = {
+      summary : "v2.6 - 新增SSH账号"
+    };
+    option (google.api.http) = {
+      post : "/supermanage/ssh-account/add"
+      body : "*"
+    };
+  }
+  
+  rpc UpdateSshAccount(UpdateSshAccountRequest) returns (UpdateSshAccountReply) {
+    option (openapi.v3.operation) = {
+      summary : "v2.6 - 更新SSH账号"
+    };
+    option (google.api.http) = {
+      post : "/supermanage/ssh-account/update"
+      body : "*"
+    };
+  }
+
+  rpc DeleteSshAccount(DeleteSshAccountRequest) returns (DeleteSshAccountReply) {
+    option (openapi.v3.operation) = {
+      summary : "v2.6 - 删除SSH账号"
+    };
+    option (google.api.http) = {
+      delete : "/supermanage/ssh-account/delete"
+    };
+  }
+
+  rpc LoginSshAccount(LoginSshAccountRequest) returns (LoginSshAccountReply) {
+    option (openapi.v3.operation) = {
+      summary : "v2.6 - 下发车辆登录"
+    };
+    option (google.api.http) = {
+      post : "/supermanage/ssh-account/login"
+      body : "*"
+    };
+  }
+
+  rpc LogoutSshAccount(LogoutSshAccountRequest) returns (LogoutSshAccountReply) {
+    option (openapi.v3.operation) = {
+      summary : "v2.6 - 下发车辆退出"
+    };
+    option (google.api.http) = {
+      post : "/supermanage/ssh-account/logout"
+      body : "*"
+    };
+  }
+
+  // 创建线路
+  rpc GetRouteList(GetRouteListRequest) returns (GetRouteListReply) {
+    option (openapi.v3.operation) = {
+      summary : "景区管理 - 线路列表 - yokee"
+    };
+    option (google.api.http) = {
+      post : "/supermanage/route/list"
+      body : "*"
+    };
+  }
+
+  // 创建线路
+  rpc CreateRoute(CreateRouteRequest) returns (CreateRouteReply) {
+    option (openapi.v3.operation) = {
+      summary : "景区管理 - 创建线路 - yokee"
+    };
+    option (google.api.http) = {
+      post : "/supermanage/route/create"
+      body : "*"
+    };
+  }
+
+  // 创建线路
+  rpc UpdateRoute(UpdateRouteRequest) returns (UpdateRouteReply) {
+    option (openapi.v3.operation) = {
+      summary : "景区管理 - 修改线路 - yokee"
+    };
+    option (google.api.http) = {
+      post : "/supermanage/route/update"
+      body : "*"
+    };
+  }
+
+  // 创建线路
+  rpc DeleteRoute(DeleteRouteRequest) returns (DeleteRouteReply) {
+    option (openapi.v3.operation) = {
+      summary : "景区管理 - 删除线路 - yokee"
+    };
+    option (google.api.http) = {
+      post : "/supermanage/route/delete"
+      body : "*"
+    };
+  }
+
+  // 优惠卷列表
+  rpc GetCouponList(GetCouponListRequest) returns (GetCouponListReply) {
+    option (openapi.v3.operation) = {
+      summary : "财务管理 - 优惠卷列表 - yokee"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/coupons/list"
+    };
+  }
+  
+  // 发放优惠卷
+  rpc IssueCoupon(IssueCouponRequest) returns (IssueCouponReply) {
+    option (openapi.v3.operation) = {
+      summary : "财务管理 - 发放优惠卷 - yokee"
+    };
+    option (google.api.http) = {
+      post : "/supermanage/coupons/issue"
+      body : "*"
+    };
+  }
+
+  // 订单申诉列表
+  rpc GetOrderAppealList(GetOrderAppealListRequest) returns (GetOrderAppealListReply) {
+    option (openapi.v3.operation) = {
+      summary : "财务管理 - 申诉列表 - yokee"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/order/appeal/list"
+    };
+  }
+
+  // 订单申诉审核
+  rpc ReviewOrderAppeal(ReviewOrderAppealRequest) returns (ReviewOrderAppealReply) {
+    option (openapi.v3.operation) = {
+      summary : "财务管理 - 申诉审核 - yokee"
+    };
+    option (google.api.http) = {
+      post : "/supermanage/order/appeal/review"
+      body : "*"
+    };
+  }
+
+  // 车辆班次列表
+  rpc GetCarFlightList(GetCarFlightListRequest) returns (GetCarFlightListReply) {
+    option (openapi.v3.operation) = {
+      summary : "车辆管理 - 接驳班次 - yokee"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/car/flight/list"
+    };
+  }
+
+  // 创建OTA升级模式
+  rpc AddOtaBtree(AddOtaBtreeRequest) returns (AddOtaBtreeReply) {
+     option (openapi.v3.operation) = {
+      summary : "v2.7 - 创建OTA升级模式"
+    };
+    option (google.api.http) = {
+      post : "/supermanage/ota/btree/create"
+      body : "*"
+    };
+  }
+
+  // 删除OTA升级模式
+  rpc DeleteOtaBtree(DeleteOtaBtreeRequest) returns (DeleteOtaBtreeReply) {
+     option (openapi.v3.operation) = {
+      summary : "v2.7 - 删除OTA升级模式"
+    };
+    option (google.api.http) = {
+      delete : "/supermanage/ota/btree/delete"
+    };
+  }
+  
+  // OTA升级模式列表
+  rpc ListOtaBtree(ListOtaBtreeRequest) returns (ListOtaBtreeReply) {
+     option (openapi.v3.operation) = {
+      summary : "v2.7 - OTA升级模式列表"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/ota/btree/list"
+    };
+  }
+
+  // 创建OTA软件配置版本
+  rpc AddOtaSoftVersion(AddOtaSoftVersionRequest) returns (AddOtaSoftVersionReply) {
+     option (openapi.v3.operation) = {
+      summary : "v2.7 - 创建OTA软件版本"
+    };
+    option (google.api.http) = {
+      post : "/supermanage/ota/software-version/create"
+      body : "*"
+    };
+  }
+
+  // 创建OTA数据版本
+  rpc AddOtaDataVersion(AddOtaDataVersionRequest) returns (AddOtaDataVersionReply) {
+     option (openapi.v3.operation) = {
+      summary : "v2.7 - 创建OTA数据版本"
+    };
+    option (google.api.http) = {
+      post : "/supermanage/ota/data-version/create"
+      body : "*"
+    };
+  }
+
+  // OTA版本列表
+  rpc ListOtaVersion(ListOtaVersionRequest) returns (ListOtaVersionReply) {
+     option (openapi.v3.operation) = {
+      summary : "v2.7 - OTA版本列表"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/ota/version/list"
+    };
+  }
+
+  // 删除OTA版本
+  rpc DeleteOtaVersion(DeleteOtaVersionRequest) returns (DeleteOtaVersionReply) {
+     option (openapi.v3.operation) = {
+      summary : "v2.7 - 删除OTA版本"
+    };
+    option (google.api.http) = {
+      delete : "/supermanage/ota/version/delete"
+    };
+  }
+
+  // OTA版本部署列表
+  rpc ListOtaDeploy(ListOtaDeployRequest) returns (ListOtaDeployReply) {
+     option (openapi.v3.operation) = {
+      summary : "v2.7 - OTA版本部署列表"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/ota/version/deploy/list"
+    };
+  }
+
+  // 获取车辆OTA版本部署
+  rpc GetCarOtaDeploy(GetCarOtaDeployRequest) returns (GetCarOtaDeployReply) {
+     option (openapi.v3.operation) = {
+      summary : "v2.7 - 获取车辆OTA版本部署"
+    };
+    option (google.api.http) = {
+      get : "/supermanage/ota/version/deploy/info"
+    };
+  }
+
+  // 部署OTA版本到车辆
+  rpc DeployOtaVersion(DeployOtaVersionRequest) returns (DeployOtaVersionReply) {
+     option (openapi.v3.operation) = {
+      summary : "v2.7 - 部署OTA版本到车辆"
+    };
+    option (google.api.http) = {
+      post : "/supermanage/ota/version/deploy/start"
+      body : "*"
+    };
+  }
+}
+
+message OtaBtree {
+  int32 id = 1;
+  string name = 2;
+  File file = 3;
+  string remark = 4;
+  string create_time = 5;
+  string update_time = 6;
+}
+
+message AddOtaBtreeRequest {
+  string name = 1;
+  File file = 2;
+  string remark = 3;
+}
+message AddOtaBtreeReply {
+  uint32 code = 1;
+  string message = 2;
+}
+
+message DeleteOtaBtreeRequest {
+  int32 id = 1;
+}
+message DeleteOtaBtreeReply {
+  uint32 code = 1;
+  string message = 2;
+}
+
+message ListOtaBtreeRequest {
+  string name = 1;
+  int32 page_no = 5;
+  int32 page_size = 6;
+}
+message ListOtaBtreeReply {
+  uint32 code = 1;
+  string message = 2;
+  repeated OtaBtree data = 3;
+  int32 page_no = 4;
+  int32 page_size = 5;
+  int32 total_page = 6;
+  int32 total_count = 7;
+}
+
+message OtaVersion {
+  int32 id = 1;
+  string name = 2;
+  string version = 3;
+  int32 scenic_area_id = 4;
+  string scenic_area_name = 5;
+  int32 car_model_id = 6;
+  string car_model_name = 7;
+  // 升级状态（1-待升级 2-升级中 3-部分失败 4-升级成功 5-升级失败）
+  int32 state = 8;
+  string create_time = 9;
+  string update_time = 10;
+}
+
+message AddOtaSoftVersionRequest {
+  // 版本名称
+  string name = 1;
+  // 版本号
+  string version = 2;
+  // OTA升级模式ID
+  int32 ota_btree_id = 3;
+  // 车辆型号ID
+  int32 car_model_id = 4;
+  // OTA资源文件（.pb.txt）
+  File ota_source_file = 5;
+}
+message AddOtaSoftVersionReply {
+  uint32 code = 1;
+  string message = 2;
+}
+
+message AddOtaDataVersionRequest {
+  // 版本名称
+  string name = 1;
+  // 版本号
+  string version = 2;
+  // OTA升级模式ID
+  int32 ota_btree_id = 3;
+  // 景区ID
+  int32 scenic_area_id = 4;
+}
+message AddOtaDataVersionReply {
+  uint32 code = 1;
+  string message = 2;
+}
+
+message ListOtaVersionRequest {
+  int32 scenic_area_id = 1;
+  int32 model_id = 2;
+  string name = 3;
+  string version = 4;
+  int32 page_no = 5;
+  int32 page_size = 6;
+}
+message ListOtaVersionReply {
+  uint32 code = 1;
+  string message = 2;
+  repeated OtaVersion data = 3;
+  int32 page_no = 4;
+  int32 page_size = 5;
+  int32 total_page = 6;
+  int32 total_count = 7;
+}
+
+message DeleteOtaVersionRequest {
+  int32 id = 1;
+}
+message DeleteOtaVersionReply {
+  uint32 code = 1;
+  string message = 2;
+}
+
+message OtaDeploy {
+  int32 id = 1;
+  int32 uuid = 2;
+  int32 car_id = 3;
+  string car_name = 4;
+  string device_id = 5;
+  int32 ota_version_id = 6;
+  string ota_version_name = 7;
+  string ota_version_number = 8;
+  // 升级状态（1-待升级 2-升级中 3-升级成功 4-升级失败）
+  int32 state = 9;
+  string errmsg = 10;
+  jiuyouzx.zzz.v1.OTAProgress progress = 11;
+  string create_time = 12;
+  string update_time = 13;
+}
+
+message ListOtaDeployRequest {
+  int32 ota_version_id = 1;
+  int32 page_no = 5;
+  int32 page_size = 6;
+
+}
+message ListOtaDeployReply {
+  uint32 code = 1;
+  string message = 2;
+  repeated OtaDeploy data = 3;
+  int32 page_no = 4;
+  int32 page_size = 5;
+  int32 total_page = 6;
+  int32 total_count = 7;
+}
+
+message GetCarOtaDeployRequest {
+  int32 car_id = 1;
+  int32 ota_version_id = 2;
+}
+message GetCarOtaDeployReply {
+  uint32 code = 1;
+  string message = 2;
+  OtaDeploy data = 3;
+}
+
+message DeployOtaVersionRequest {
+  int32 ota_version_id = 1;
+  repeated int32 car_ids = 2;
+}
+message DeployOtaVersionReply {
+  uint32 code = 1;
+  string message = 2;
+}
+
+message SshAccount {
+  int32 id = 1;
+  // 账号类型（pgyvisitor-蒲公英）
+  string type = 2;
+  string username = 3;
+  string password = 4;
+  int32 scenic_area_id = 5;
+  string scenic_area_name = 6;
+  int32 car_id = 7;
+  string car_name = 8;
+  // 使用状态（1-未使用 1-使用中）
+  int32 state = 9;
+  string use_time = 10;
+  string create_time = 11;
+  string update_time = 12;
+}
+
+message SshAccountListRequest {
+  // 账号名称
+  string username = 1;
+  // 账号类型（pgyvisitor-蒲公英）
+  string type = 2;
+  // 使用状态（0-全部 1-未使用 2-已使用）
+  int32 state = 3;
+  int32 page_no = 4;
+  int32 page_size = 5;
+}
+message SshAccountListReply {
+  uint32 code = 1;
+  string message = 2;
+  repeated SshAccount data = 3;
+  int32 page_no = 4;
+  int32 page_size = 5;
+  int32 total_page = 6;
+  int32 total_count = 7;
+}
+
+message AddSshAccountRequest {
+  string type = 2;
+  string username = 3;
+  string password = 4;
+}
+message AddSshAccountReply {
+  uint32 code = 1;
+  string message = 2;
+}
+
+message UpdateSshAccountRequest {
+  int32 id = 1;
+  string type = 2;
+  string username = 3;
+  string password = 4;
+}
+message UpdateSshAccountReply {
+  uint32 code = 1;
+  string message = 2;
+}
+
+message DeleteSshAccountRequest {
+  int32 id = 1;
+}
+message DeleteSshAccountReply {
+  uint32 code = 1;
+  string message = 2;
+}
+
+message LoginSshAccountRequest {
+  int32 id = 1;
+  int32 car_id = 2;
+}
+message LoginSshAccountReply {
+  uint32 code = 1;
+  string message = 2;
+}
+
+message LogoutSshAccountRequest {
+  int32 id = 1;
+}
+message LogoutSshAccountReply {
+  uint32 code = 1;
+  string message = 2;
+}
+
+message Coord {
+  // 经度（WGS84坐标系-GPS坐标国际标准）
+  double wgs_lon = 1;
+  // 纬度（WGS84坐标系-GPS坐标国际标准）
+  double wgs_lat = 2;
+  // 经度（GCJ02坐标系-中国坐标偏移标准）
+  double gcj_lon = 3;
+  // 纬度（GCJ02坐标系-中国坐标偏移标准）
+  double gcj_lat = 4;
+  // 经度（百度地图坐标系）
+  double bd_lon = 5;
+  // 纬度（百度地图坐标系）
+  double bd_lat = 6;
+}
+
+message Stop {
+  // 停车点ID
+  int32 id = 1;
+  // 停车点名称
+  string name = 2;
+  // 停车点坐标
+  Coord coord = 3;
+}
+
+message OrderAppeal {
+  int32 id = 1;
+  // 用户ID
+  uint32 user_id = 2;
+  // 订单ID
+  uint32 order_id = 3;
+  // 订单编号
+  string order_no = 4;
+  // 申诉类型(1-多付款 2-其他)
+  int32 type = 5;
+  // 下车点ID
+  Stop end_stop = 6;
+  // 下车点图片
+  File end_stop_image = 7;
+  // 申诉备注
+  string user_comment = 8;
+  // 申诉状态(1-申述中、2-申诉成功、3-申诉失败)
+  int32 state = 9;
+  // 退款金额(单位：元)
+  float refund_amount = 10;
+  // 审核备注
+  string review_comment = 11;
+  // 退款时间
+  string refund_time = 12;
+  // 审核时间
+  string review_time = 13;
+  // 申诉时间
+  string create_time = 14;
+}
+
+message GetOrderAppealListRequest {
+  int32 scenic_area_id = 1;
+  // 状态（0-全部 1-待审核、2-申诉成功、3-申诉失败、4-已取消）
+  int32 state = 2;
+  int32 page_no = 5;
+  int32 page_size = 6;
+}
+message GetOrderAppealListReply {
+  uint32 code = 1;
+  string message = 2;
+  repeated OrderAppeal data = 3;
+  int32 page_no = 4;
+  int32 page_size = 5;
+  int32 total_page = 6;
+  int32 total_count = 7;
+}
+
+message ReviewOrderAppealRequest {
+  int32 scenic_area_id = 1;
+  int32 appeal_id = 2;
+  // 申诉状态(true-申诉成功、false-申诉失败)
+  bool review_result = 3;
+  // 审核内容
+  string review_comment = 4;
+}
+message ReviewOrderAppealReply {
+  uint32 code = 1;
+  string message = 2;
+}
+
+message CarFlight {
+  message Stock {
+    int32 stop_id = 1;
+    string stop_name = 2;
+    int32 sales  = 3;
+    int32 ups    = 4;
+    int32 downs  = 5;
+  }
+  int32 id = 1;
+  // 班次编号
+  string flight_no = 2;
+  // 车辆ID
+  int32 car_id = 3;
+  // 车辆名称
+  string car_name = 4;
+  // 路线ID
+  int32 route_id = 5;
+  // 路线名称
+  string route_name = 6;
+  // 发车时间
+  string departure_time = 7;
+  // 可售卖座位数
+  int32 seats_num = 8;
+  // 班次状态(1-进行中 2-已结束 3-已取消)
+  int32 state = 9;
+  // 站点列表
+  repeated Stop stops = 10;
+  // 过站列表
+  repeated Stop passs = 11;
+  // 站点库存
+  repeated Stock stocks = 12;
+}
+
+message GetCarFlightListRequest {
+  int32 scenic_area_id = 1;
+  int32 car_id = 2;
+  int32 route_id = 3;
+  int32 page_no = 4;
+  int32 page_size = 5;
+}
+message GetCarFlightListReply {
+  uint32 code = 1;
+  string message = 2;
+  repeated CarFlight data = 3;
+  int32 page_no = 4;
+  int32 page_size = 5;
+  int32 total_page = 6;
+  int32 total_count = 7;
+}
+
+enum RouteType {
+    // 车辆接驳路线
+    RouteType_Shuttle = 0;
+  }
+
+message Route {
+  int32 id = 1;
+  int32 scenic_area_id = 2;
+  string scenic_area_name = 3;
+  // 路线类型（0-车辆接驳路线）
+  RouteType type = 4;
+  string name = 5;
+  repeated POI pois = 6;
+  string remark = 7;
+  string create_time = 8;
+  string update_time = 9;
+}
+
+message GetRouteListRequest {
+  int32 scenic_area_id = 1;
+  int32 page_no = 2;
+  int32 page_size = 3;
+}
+message GetRouteListReply {
+  uint32 code = 1;
+  string message = 2;
+  repeated Route data = 3;
+  int32 page_no = 4;
+  int32 page_size = 5;
+  int32 total_page = 6;
+  int32 total_count = 7;
+}
+
+message CreateRouteRequest {
+  int32 scenic_area_id = 1;
+  RouteType type = 2;
+  string name = 3;
+  repeated int32 poi_ids = 4;
+  string remark = 5;
+}
+message CreateRouteReply {
+  uint32 code = 1;
+  string message = 2;
+  Route data = 3;
+}
+
+message UpdateRouteRequest {
+  int32 id = 1;
+  string name = 2;
+  string remark = 3;
+}
+message UpdateRouteReply {
+  uint32 code = 1;
+  string message = 2;
+  Route data = 3;
+}
+
+message DeleteRouteRequest {
+  int32 id = 1;
+}
+message DeleteRouteReply {
+  uint32 code = 1;
+  string message = 2;
+}
+
+message Coupon {
+  int32 id = 1;
+  string name = 2;
+  string coupon_no = 3;
+  int32 scenic_area_id = 4;
+  string scenic_area_name = 5;
+  int32 user_id = 6;
+  float limit_amount = 7;
+  float coupon_amount = 8;
+  int32 state = 9;
+  string valid_start_time = 10;
+  string valid_end_time = 11;
+  string create_time = 12;
+  string update_time = 13;
+}
+
+message GetCouponListRequest {
+  int32 scenic_area_id = 1;
+  int32 user_id = 2;
+  int32 page_no = 3;
+  int32 page_size = 4;
+}
+message GetCouponListReply {
+  uint32 code = 1;
+  string message = 2;
+  repeated Coupon data = 3;
+  int32 page_no = 4;
+  int32 page_size = 5;
+  int32 total_page = 6;
+  int32 total_count = 7;
+}
+
+message IssueCouponRequest {
+  // 优惠卷名称
+  string name = 1;
+  int32 scenic_area_id = 2;
+  int32 user_id = 3;
+  // 最低可用金额（单位：元）
+  float limit_amount = 4;
+  // 优惠金额（单位：元）
+  float coupon_amount = 5;
+  // 有效期开始时间(2025-12-01 00:00:00)
+  string valid_start_time = 6;
+  // 有效期结束时间(2025-12-12 23:59:59)
+  string valid_end_time = 7;
+}
+message IssueCouponReply {
+  uint32 code = 1;
+  string message = 2;
+}
+
+message OrderRefund {
+  int32 id = 1;
+  // 退款类型（0-结算退款 1-运管退款）
+  int32 type = 2;
+  // 景区ID
+  int32 scenic_area_id = 3;
+  // 景区名称
+  string scenic_area_name = 4;
+  // 发起人ID
+  int32 initiator_id = 5;
+  // 发起人名字
+  string initiator_name = 6;
+  // 订单ID
+  int32 order_id = 7;
+  // 订单编号
+  string order_no = 8;
+  // 退款单号
+  string refund_no = 9;
+  // 微信退款单号
+  string wx_refund_id = 10;
+  // 退款金额（单位：元）
+  float refund_amount = 11;
+  // 退款状态(1-待退款、2-已退款)
+  int32 state = 12;
+  // 退款备注
+  string remark = 13;
+  // 失败原因
+  string errmsg = 14;
+  // 退款时间
+  string finish_time = 15;
+  // 创建时间
+  string create_time = 16;
+}
+
+message GetOrderRefundListRequest {
+  // 景区ID
+  int32 scenic_area_id = 1;
+  // 退款类型（-1-全部、0-结算退款、1-运管退款）
+  int32 type = 2;
+  // 退款状态(0-全部、1-待退款、2-已退款)
+  int32 state = 3;
+  // 订单编号
+  string order_no = 4;
+  // 第几页
+  int32 page_no = 5;
+  // 分页数量
+  int32 page_size = 6;
+}
+message GetOrderRefundListReply {
+  uint32 code = 1;
+  string message = 2;
+  repeated OrderRefund data = 3;
+  int32 page_no = 4;
+  int32 page_size = 5;
+  int32 total_page = 6;
+  int32 total_count = 7;
+}
+
+message GetCarModulesRequest {
+  // 车辆ID
+  int32 car_id = 1;
+}
+message GetCarModulesReply {
+  uint32 code = 1;
+  string message = 2;
+  // 模块名称列表
+  repeated string data = 3;
+}
+
+message CarLog {
+  // 车辆ID
+  int32 car_id = 1;
+  // 车辆名称
+  string car_name = 2;
+  // 模块名称
+  string module_name = 3;
+  // 文件名称
+  string file_name = 4;
+  // 文件大小
+  string file_size = 5;
+  // 创建时间
+  string create_time = 6;
+}
+
+message GetCarLogsRequest {
+  // 车辆ID
+  int32 car_id = 1;
+  // 模块名称
+  string module_name = 3;
+  // 开始时间（单位：秒）
+  int64 start_time = 4;
+  // 结束时间（单位：秒）
+  int64 end_time = 5;
+}
+message GetCarLogsReply {
+  uint32 code = 1;
+  string message = 2;
+  repeated CarLog data = 3;
+}
+
+message AddCarLogUploadQueueRequest {
+  // 车辆ID
+  int32 car_id = 1;
+  // 文件名称
+  repeated string file_name = 2;
+}
+message AddCarLogUploadQueueReply {
+  uint32 code = 1;
+  string message = 2;
+}
+
+message LogQueueTask {
+  int32 id = 1;
+  int64 uuid = 2;
+  int32 car_id = 3;
+  string upload_state = 4;
+  int32 upload_process = 5;
+  string download_url = 6;
+  string create_time = 7;
+  string update_time = 8;
+}
+
+message GetCarLogUploadQueueRequest {
+   // 车辆ID
+   int32 car_id = 1;
+   int32 page_no = 2;
+   int32 page_size = 3;
+}
+message GetCarLogUploadQueueReply {
+  uint32 code = 1;
+  string message = 2;
+  // 上传队列任务列表
+  repeated LogQueueTask data = 3;
+  int32 page_no = 4;
+  int32 page_size = 5;
+  int32 total_page = 6;
+  int32 total_count = 7;
+}
+
+message CarAlarmLevelRank24Request {
+    // 车辆ID
+    int32 car_id = 1;
+    // 时间范围
+    DateRange range_type = 2;
+}
+message CarAlarmLevelRank24Reply {
+  message Data {
+    // 名称
+    string name = 1;
+    // 数量
+    int32 count = 2;
+  }
+  uint32 code = 1;
+  string message = 2;
+  repeated Data data = 3;
+}
+
+message CarAlarmModuleRank24Request {
+    // 车辆ID
+    int32 car_id = 1;
+    // 时间范围
+    DateRange range_type = 2;
+}
+message CarAlarmModuleRank24Reply {
+  message Data {
+    // 名称
+    string name = 1;
+    // 数量
+    int32 count = 2;
+  }
+  uint32 code = 1;
+  string message = 2;
+  repeated Data data = 3;
+}
+
+message CarAlarmIDRank24Request {
+    // 车辆ID
+    int32 car_id = 1;
+    // 时间范围
+    DateRange range_type = 2;
+}
+message CarAlarmIDRank24Reply {
+  message Data {
+    // ID
+    int32 id = 1;
+    // 名称
+    string name = 2;
+    // 数量
+    int32 count = 3;
+  }
+  uint32 code = 1;
+  string message = 2;
+  repeated Data data = 3;
+}
+
+message SetUserCls25Request {
+  int32 scenic_area_id = 1;
+  // 用户ID
+  int32 user_id = 2;
+  // 用户分类（1-普通用户 2-测试用户）
+  int32 user_cls = 3;
+}
+message SetUserCls25Reply {
+  uint32 code = 1;
+  string message = 2;
+}
+
+message SyncStats24Request {
+  string SyncPasswd = 1;
+  uint32 scenic_area_id = 2;
+}
+
+message SyncStats24Reply {
+  uint32 code = 1;
+  string message = 2;
+}
+
+message ScenicAreaDataOverview24Request {
+  uint32 scenic_area_id = 1;
+} 
+
+message ScenicAreaDataOverview24Reply{
+  message Data {
+    // 景区数量
+    uint32 scenic_area_count = 1;
+    // 累积金额（元）
+    float order_amount = 2;
+    // 累积订单数（个）
+    uint32 order_count = 3;
+    // 进行中订单数（个）
+    uint32 order_count_doing = 4;
+    // 累积用户（个）
+    uint32 user_count = 5;
+    // 投放车辆数（台）
+    uint32 car_count = 6;
+    // 累积运营时长（小时）
+    float car_operation_duration = 7;
+    // 平均无故障运营时长（小时）
+    float car_avg_no_fault_operation_duration = 8;
+    // 累积里程（公里）
+    float car_mileage = 9;
+    // 车辆使用率（%）
+    float car_usage_rate = 10;
+  }
+
+  uint32 code = 1;
+  string message = 2;
+  Data data = 3;
+}
+
+message DateRange {
+  enum Type {
+    None = 0;
+    // 本年
+    Year = 1;
+    // 本月
+    Month = 2;
+    // 本周
+    Week = 3;
+    // 本日
+    Day = 4;
+    // 自定义
+    Custom = 5;
+  }
+
+  enum Period {
+    All = 0;
+    Weekdays = 1;
+    Weekends = 2;
+    Holidays = 3;
+  }
+
+  // 时间统计类型（0-全部 1-按年 2-按月 3-按周 4-按日 5-自定义）
+  Type type = 1;
+  // 自定义开始日期
+  string custom_start_date = 2;
+  // 自定义结束日期
+  string custom_end_date = 3;
+  // 时间段筛选（0-全部 1-工作日 2-周末 3-节假日）
+  Period period = 4;
+}
+
+message ScenicAreaDataStatistics24Request {
+  // 景区ID
+  uint32 scenic_area_id = 1;
+  // 时间范围
+  DateRange range_type = 2;
+} 
+
+message ScenicAreaDataStatistics24Reply{
+  message Data {
+    // 完成订单数量（个）
+    uint32 order_count_finish = 1;
+    // 取消订单数量（个）
+    uint32 order_count_cancel = 2;
+    // 订单时长（小时）
+    float order_duration = 3;
+    // 订单金额统计（元）
+    float order_amount = 4;
+    // 运管退款
+    float refund_amount_admin = 5;
+    // 实际营收金额
+    float revenue_amount = 6;
+    // 日均销售额（元）
+    float order_amount_day_avg = 7;
+    // 日均单车销售额（元）
+    float order_amount_day_avg_car = 8;
+    // 行驶里程（公里）
+    float car_mileage = 9;
+    // 日均运营车辆数量（台）
+    float car_count_day_avg_operation = 10;
+    // 日均单车无故障运营时长（小时）
+    float car_operation_duration_day_avg_no_fault = 11;
+    // 车辆故障次数（次）
+    uint32 car_fault_times = 12;
+    // 车辆运营故障次数（次）
+    uint32 car_fault_times_operation = 13;
+    // 车辆使用率（%）
+    float car_usage_rate = 14;
+    // 自动驾驶时长
+    float autodriving_duration = 15;
+    // 自动驾驶使用率（%）
+    float autodriving_usage_rate = 16;
+  }
+  uint32 code = 1;
+  string message = 2;
+  Data data = 3;
+}
+
+message ScenicAreaSalesTrends24Request {
+  // 景区ID
+  uint32 scenic_area_id = 1;
+  // 时间范围
+  DateRange range_type = 2;
+} 
+
+message ScenicAreaSalesTrends24Reply{
+  message Data {
+    // x轴名称
+    repeated string category = 1;
+    // y轴对应值
+    repeated float value = 2;
+  }
+
+  uint32 code = 1;
+  string message = 2;
+  Data data = 3;
+}
+
+message ScenicAreaSalesTops24Request {
+  // 景区ID
+  uint32 scenic_area_id = 1;
+  // 时间范围
+  DateRange range_type = 2;
+} 
+
+message ScenicAreaSalesTops24Reply{
+  message Data {
+    // 景区名称
+    string scenic_area_name = 1;
+    // 销售额
+    float sales_amount = 2;
+  }
+  uint32 code = 1;
+  string message = 2;
+  repeated Data data = 3;
+}
+
+message ScenicAreaStatisticsList24Request {
+  // 景区ID
+  uint32 scenic_area_id = 1;
+  // 时间范围
+  DateRange range_type = 2;
+  int32 page_no = 3;
+  int32 page_size = 4;
+} 
+
+message ScenicAreaStatisticsList24Reply{
+  message Data {
+    string scenic_area_code = 1;
+    // 景区名称
+    string scenic_area_name = 2;
+    // 车辆投放数量（台）
+    uint32 car_count = 3;
+    // 日均运营车辆数量（台）
+    float car_count_day_avg_operation = 4;
+    // 订单金额（元）
+    float order_amount = 5;
+    // 完成订单数量（个）
+    uint32 order_count_finish = 6;
+    // 取消订单数量（个）
+    uint32 order_count_cancel = 7;
+    // 行驶里程（公里）
+    float car_mileage = 8;
+    // 订单时长（小时）
+    float order_duration = 9;
+  }
+  uint32 code = 1;
+  string message = 2;
+  repeated Data data = 3;
+  int32 page_no = 4;
+  int32 page_size = 5;
+  int32 total_page = 6;
+  int32 total_count = 7;
+}
+
+message ScenicAreaAvgOrderAmount24Request {
+  // 景区ID
+  uint32 scenic_area_id = 1;
+  // 时间范围
+  DateRange range_type = 2;
+} 
+
+message ScenicAreaAvgOrderAmount24Reply{
+  message Data {
+    // x轴名称
+    repeated string category = 1;
+    // y轴对应值
+    repeated float value = 2;
+  }
+  uint32 code = 1;
+  string message = 2;
+  Data data = 3;
+}
+
+message ScenicAreaOrderFinishStatistics24Request {
+  // 景区ID
+  uint32 scenic_area_id = 1;
+  // 时间范围
+  DateRange range_type = 2;
+} 
+
+message ScenicAreaOrderFinishStatistics24Reply{
+  message Data {
+    // x轴名称
+    repeated string category = 1;
+    // y轴对应值-完成订单数
+    repeated int32 value_finish = 2;
+    // y轴对应值-取消订单数
+    repeated int32 value_cancel = 3;
+  }
+  uint32 code = 1;
+  string message = 2;
+  Data data = 3;
+}
+
+message ScenicAreaDayOrderStatisticsList24Request {
+  // 景区ID
+  uint32 scenic_area_id = 1;
+  // 时间范围
+  DateRange range_type = 2;
+  int32 page_no = 3;
+  int32 page_size = 4;
+} 
+
+message ScenicAreaDayOrderStatisticsList24Reply{
+  message Data {
+    // 日期
+    string datetime = 1;
+    // 订单金额（元）
+    float order_amount = 2;
+    // 已完成订单数（个）
+    uint32 order_count_finish = 3;
+    // 已取消订单数（个）
+    uint32 order_count_cancel = 4;
+    // 笔单价（元）
+    float order_amount_avg = 5;
+  }
+
+  uint32 code = 1;
+  string message = 2;
+  repeated Data data = 3;
+  int32 page_no = 4;
+  int32 page_size = 5;
+  int32 total_page = 6;
+  int32 total_count = 7;
+}
+message ScenicAreaPeakOrderCountStatistics24Request {
+  // 景区ID
+  uint32 scenic_area_id = 1;
+  // 时间范围
+  DateRange range_type = 2;
+} 
+
+message ScenicAreaPeakOrderCountStatistics24Reply{
+  message Data {
+    // x轴名称 - 时间
+    repeated string category = 1;
+    // y轴对应值 - 订单数量
+    repeated uint32 value = 2;
+  }
+  uint32 code = 1;
+  string message = 2;
+  Data data = 3;
+}
+
+message ScenicAreaPeakOrderAmountStatistics24Request {
+  // 景区ID
+  uint32 scenic_area_id = 1;
+  // 时间范围
+  DateRange range_type = 2;
+} 
+
+message ScenicAreaPeakOrderAmountStatistics24Reply{
+  message Data {
+    // x轴名称 - 时间
+    repeated string category = 1;
+    // y轴对应值 - 订单金额
+    repeated float value = 2;
+  }
+  uint32 code = 1;
+  string message = 2;
+  Data data = 3;
+}
+message CarOrderAmountStatistics24Request {
+  // 景区ID
+  uint32 scenic_area_id = 1;
+  // 时间范围
+  DateRange range_type = 2;
+} 
+
+message CarOrderAmountStatistics24Reply{
+  message Data {
+    // x轴名称 - 车名称
+    repeated string category = 1;
+    // y轴对应值 - 订单金额
+    repeated float value = 2;
+  }
+  uint32 code = 1;
+  string message = 2;
+  Data data = 3;
+}
+
+message CarSalesTops24Request {
+  // 车辆ID
+  uint32 scenic_area_id = 1;
+  // 时间范围
+  DateRange range_type = 2;
+} 
+
+message CarSalesTops24Reply{
+  message Data {
+    // 车辆名称
+    string car_name = 1;
+    // 销售额
+    float sales_amount = 2;
+  }
+  uint32 code = 1;
+  string message = 2;
+  repeated Data data = 3;
+}
+
+message CarStatisticsList24Request {
+  // 景区ID
+  uint32 scenic_area_id = 1;
+  // 时间范围
+  DateRange range_type = 2;
+  int32 page_no = 3;
+  int32 page_size = 4;
+} 
+
+message CarStatisticsList24Reply{
+  message Data {
+    int32 car_id = 1;
+    // 车辆编号
+    string device_id = 2;
+    // 车辆名称
+    string car_name = 3;
+    // 所属景区
+    string scenic_area_name = 4;
+    // 订单金额（元）
+    float order_amount = 5;
+    // 日均收益（元）
+    float order_amount_day_avg = 6;
+    // 订单数量（个）
+    uint32 order_count = 7;
+    // 笔单价（元）
+    float order_amount_avg = 8;
+    // 运营天数（天）
+    uint32 operation_days = 9;
+    // 运营日平均运营时长（小时）
+    float operation_duration_day_avg = 10;
+    // 行驶里程（公里）
+    float car_mileage = 11;
+    // 订单时长（小时）
+    float car_fault_times = 12;
+  }
+  uint32 code = 1;
+  string message = 2;
+  repeated Data data = 3;
+  int32 page_no = 4;
+  int32 page_size = 5;
+  int32 total_page = 6;
+  int32 total_count = 7;
+}
+
+message CarInfo24Request {
+  // 车辆ID
+  int32 car_id = 1;
+} 
+
+message CarInfo24Reply{
+  message Data {
+    // 车辆编号
+    string device_id = 1;
+    // 车辆名称
+    string car_name = 2;
+    // 车辆型号
+    string model_name = 3;
+    // 所属景区
+    string scenic_area_name = 4;
+    // 限载人数
+    uint32 limit_people = 5;
+    // 运营状态（1-空闲中、2-预约中、3-租用中、6-调度中）
+    uint32 operation_status = 6;
+    // 绑定状态（激活状态 0-未绑定 1-已绑定）
+    uint32 bind_status = 7;
+  }
+  uint32 code = 1;
+  string message = 2;
+  Data data = 3;
+}
+
+message CarDataStatistics24Request {
+  // 车辆ID
+  int32 car_id = 1;
+  // 时间范围
+  DateRange range_type = 2;
+} 
+
+message CarDataStatistics24Reply{
+  message Data {
+    // 订单金额统计（元）
+    float order_amount = 1;
+    // 完成订单数量（个）
+    uint32 order_count_finish = 2;
+    // 取消订单数量（个）
+    uint32 order_count_cancel = 3;
+    // 订单时长（小时）
+    float order_duration = 4;
+    // 日均销售额（元）
+    float order_amount_day_avg = 5;
+    // 订单平均评分
+    float order_score_avg = 6;
+    // 行驶里程（公里）
+    float car_mileage = 7;
+    // 单车无故障运营时长（小时）
+    float car_operation_duration_no_fault = 8;
+    // 车辆故障次数（次）
+    uint32 car_fault_times = 9;
+    // 车辆运营故障次数（次）
+    uint32 car_fault_times_operation = 10;
+    // 告警次数（次）
+    uint32 car_alert_times = 11;
+    // 车辆使用率（%）
+    float car_usage_rate = 12;
+    // 自动驾驶时长
+    float autodriving_duration = 13;
+    // 自动驾驶使用率（%）
+    float autodriving_usage_rate = 14;
+  }
+  uint32 code = 1;
+  string message = 2;
+  Data data = 3;
+}
+
+
+message CarSalesTrends24Request {
+  // 车辆ID
+  int32 car_id = 1;
+  // 时间范围
+  DateRange range_type = 2;
+} 
+
+message CarSalesTrends24Reply{
+  message Data {
+    // x轴名称 - 时间
+    repeated string category = 1;
+    // y轴对应值 - 销售额
+    repeated float value = 2;
+  }
+  uint32 code = 1;
+  string message = 2;
+  Data data = 3;
+}
+
+message CarAvgOrderAmount24Request {
+  // 车辆ID
+  int32 car_id = 1;
+  // 时间范围
+  DateRange range_type = 2;
+} 
+
+message CarAvgOrderAmount24Reply{
+  message Data {
+    // x轴名称 - 时间
+    repeated string category = 1;
+    // y轴对应值 - 笔单价
+    repeated float value = 2;
+  }
+  uint32 code = 1;
+  string message = 2;
+  Data data = 3;
+}
+
+message CarOrderFinishStatistics24Request {
+  // 车辆ID
+  int32 car_id = 1;
+  // 时间范围
+  DateRange range_type = 2;
+} 
+
+message CarOrderFinishStatistics24Reply{
+  message Data {
+    // x轴名称 - 时间
+    repeated string category = 1;
+    // y轴对应值-完成订单
+    repeated int32 value_finish = 2;
+    // y轴对应值-取消订单
+    repeated int32 value_cancel = 3;
+  }
+  uint32 code = 1;
+  string message = 2;
+  Data data = 3;
+}
+
+message CarDayOrderStatisticsList24Request {
+  // 车辆ID
+  int32 car_id = 1;
+  // 时间范围
+  DateRange range_type = 2;
+  int32 page_no = 3;
+  int32 page_size = 4;
+}
+
+message CarDayOrderStatisticsList24Reply{
+  message Data {
+    // 日期
+    string datetime = 1;
+    // 订单金额（元）
+    float order_amount = 2;
+    // 已完成订单数（个）
+    uint32 order_count_finish = 3;
+    // 已取消订单数（个）
+    uint32 order_count_cancel = 4;
+    // 笔单价（元）
+    float order_amount_avg = 5;
+  }
+  uint32 code = 1;
+  string message = 2;
+  repeated Data data = 3;
+  int32 page_no = 4;
+  int32 page_size = 5;
+  int32 total_page = 6;
+  int32 total_count = 7;
+}
+
+message CarOrderList24Request {
+  // 车辆ID
+  int32 car_id = 1;
+  // 时间范围
+  DateRange range_type = 2;
+  int32 page_no = 3;
+  int32 page_size = 4;
+} 
+
+message CarOrderList24Reply{
+  message Data {
+    uint32 id = 1;
+    // 订单编号
+    string order_no = 2;
+    // 订单状态(0-待付押金、1-待使用、2-进行中、3-待支付、4-待退费、5-已完成、6-已取消)
+    int32 order_status = 3;
+    // 用户昵称
+    string user_name = 4;
+    // 联系电话
+    string phone = 5;
+    // 订单里程（公里）
+    float order_mileage = 6;
+    // 订单时长（分钟）
+    float order_duration = 7;
+    // 订单金额（元）
+    float order_amount = 8;
+    // 押金（元）
+    float deposit_amount = 9;
+    // 用户评分
+    uint32 user_score = 10;
+    // 用户评价
+    string user_comment = 11;
+    // 押金状态(0-无押金、1-待付押金、2-已付押金、3-已退押金)
+    int32 deposit_status = 12;
+    // 订单创建时间
+    string create_time = 13;
+    // 订单更新时间
+    string update_time = 14;
+    // 订单完成时间
+    string finish_time = 15;
+  }
+  uint32 code = 1;
+  string message = 2;
+  repeated Data data = 3;
+  int32 page_no = 4;
+  int32 page_size = 5;
+  int32 total_page = 6;
+  int32 total_count = 7;
+}
+
+message CarPeakOrderCountStatistics24Request {
+  // 车辆ID
+  int32 car_id = 1;
+  // 时间范围
+  DateRange range_type = 2;
+} 
+
+message CarPeakOrderCountStatistics24Reply{
+  message Data {
+    // x轴名称 - 时间
+    repeated string category = 1;
+    // y轴对应值 - 订单数量
+    repeated uint32 value = 2;
+  }
+  uint32 code = 1;
+  string message = 2;
+  Data data = 3;
+}
+
+message CarPeakOrderAmountStatistics24Request {
+  // 车辆ID
+  int32 car_id = 1;
+  // 时间范围
+  DateRange range_type = 2;
+} 
+
+message CarPeakOrderAmountStatistics24Reply{
+  message Data {
+    // x轴名称 - 时间
+    repeated string category = 1;
+    // y轴对应值 - 订单金额
+    repeated float value = 2;
+  }
+  uint32 code = 1;
+  string message = 2;
+  Data data = 3;
+}
+message CarAlarmList24Request {
+  // 车辆ID
+  int32 car_id = 1;
+  // 时间范围
+  DateRange range_type = 2;
+  int32 page_no = 3;
+  int32 page_size = 4;
+} 
+
+message CarAlarmList24Reply{
+  message Data {
+    // 告警ID
+    uint32 id = 1;
+    // 告警名称
+    string name = 2;
+    // 告警类型
+    string type = 3;
+    // 告警模块
+    string module = 4;
+    // 告警内容
+    string content = 5;
+    // 告警级别
+    string level = 6;
+    // 告警时间
+    string create_time = 7;
+  }
+  uint32 code = 1;
+  string message = 2;
+  repeated Data data = 3;
+  int32 page_no = 4;
+  int32 page_size = 5;
+  int32 total_page = 6;
+  int32 total_count = 7;
+}
+
+message AppVersion {
+  enum State {
+    UnknownState = 0;
+    // 预发布
+    PreRelease = 1;
+    // 正式发布
+    Release = 2;
+    // 终止发布
+    Termination = 3;
+  }
+  int32 id = 1;
+  // 应用平台（android, ios）
+  string platform = 2;
+  // 应用名称（golf_app）
+  string app_name = 3;
+  // 版本号
+  string version = 4;
+  // 升级说明
+  string content = 5;
+  // 是否强制升级
+  bool is_force_upgrade = 7;
+  // 下载地址
+  string download_url = 8;
+  // 发布状态
+  State state = 9;
+  // 发布时间
+  string publish_time = 10;
+  // 创建时间
+  string create_time = 11;
+}
+
+message TerminateAppVersionRequest {
+  uint32 id = 1;
+}
+message TerminateAppVersionReply {
+  uint32 code = 1;
+  string message = 2;
+  AppVersion data = 3;
+}
+
+message PublishAppVersionRequest {
+  // 版本ID
+  uint32 id = 1;
+  // 发布时间戳（单位：秒），不填或为0则表示立即发布
+  uint32 publish_time = 2;
+}
+message PublishAppVersionReply {
+  uint32 code = 1;
+  string message = 2;
+  AppVersion data = 3;
+}
+
+message AddAppVersionRequest {
+  // 应用平台
+  string platform = 2;
+  // 应用名称
+  string app_name = 3;
+  // 版本号
+  string version = 4;
+  // 升级说明
+  string content = 5;
+  // 是否强制升级
+  bool is_force_upgrade = 7;
+  // 应用文件
+  File file = 8;
+}
+message AddAppVersionReply {
+  uint32 code = 1;
+  string message = 2;
+  AppVersion data = 3;
+}
+
+message GetAppVersionListRequest {
+  string platform = 1;
+  string app_name = 2;
+  int32 page_no = 4;
+  int32 page_size = 5;
+}
+message GetAppVersionListReply {
+  uint32 code = 1;
+  string message = 2;
+  repeated AppVersion data = 3;
+  int32 page_no = 4;
+  int32 page_size = 5;
+  int32 totalPage = 6;
+  int32 totalCount = 7;
+}
+
+message GetCarVersionsRequest {
+  int32 scenic_area_id = 1;
+  int32 model_id = 2;
+  int32 car_id = 3;
+}
+message GetCarVersionsReply {
+  uint32 code = 1;
+  string message = 2;
+  repeated string data = 3;
+}
+
+message AppUser {
+  // ID
+  int32 id = 1;
+  // 账号
+  string username = 2;
+  // 手机号
+  string phone = 3;
+  // 景区ID
+  int32 scenic_area_id = 4;
+  // 景区名称
+  string scenic_area_name = 5;
+  // 用户分类（1-正常用户 2-测试用户）
+  int32 user_cls = 6;
+  // 创建时间
+  string create_time = 7;
+}
+
+message GetAppUserListRequest {
+  // 景区ID
+  int32 scenic_area_id = 1;
+  // 关键词（昵称/手机号）
+  string keywords = 2;
+  // 分页
+  int32 page_no = 3;
+  int32 page_size = 4;
+}
+message GetAppUserListReply {
+  uint32 code = 1;
+  string message = 2;
+  repeated AppUser data = 3;
+  int32 page_no = 4;
+  int32 page_size = 5;
+  int32 totalPage = 6;
+  int32 totalCount = 7;
+}
+
+message AddAppUserRequest {
+  int32 scenic_area_id = 1;
+  string username = 2;
+  string password = 3;
+}
+message AddAppUserReply {
+  uint32 code = 1;
+  string message = 2;
+}
+
+message UpdateUserPasswordRequest {
+  int32 id = 1;
+  string password = 2;
+}
+message UpdateUserPasswordReply {
+  uint32 code = 1;
+  string message = 2;
+}
+
+message CarConfig {
+  int32 id = 1;
+  string name = 2;
+  string remark = 3;
+  string version = 4;
+  int32 scenic_area_id = 5;
+  string scenic_area_name = 6;
+  int32 model_id = 7;
+  string model_name = 8;
+  int32 car_id = 9;
+  string car_name = 10;
+  string car_version = 11;
+  string save_path = 12;
+  string create_time = 13;
+}
+
+message CarConfigPack {
+  int32 id = 1;
+  string name = 2;
+  string remark = 3;
+  string version = 4;
+  int32 scenic_area_id = 5;
+  string scenic_area_name = 6;
+  int32 model_id = 7;
+  string model_name = 8;
+  int32 car_id = 9;
+  string car_version = 11;
+  repeated int32 config_ids = 12;
+  string create_time = 13;
+}
+
+message GetFileConfigCategoriesRequest {}
+message GetFileConfigCategoriesReply {
+  message Category {
+    // 配置类别ID
+    uint32 id = 1;
+    // 配置类别名称
+    string name = 2;
+    // 配置存储路径
+    string save_path = 3;
+    // 配置文件后缀名
+    repeated string file_suffix = 4;
+  }
+  uint32 code = 1;
+  string message = 2;
+  repeated Category data = 3;
+}
+
+message GetServiceConfigCategoriesRequest {}
+message GetServiceConfigCategoriesReply {
+  message Category {
+    // 配置类别ID
+    uint32 id = 1;
+    // 配置类别名称
+    string name = 2;
+  }
+  uint32 code = 1;
+  string message = 2;
+  repeated Category data = 3;
+}
+
+message AddFileConfigRequest {
+  uint32 category_id = 1;
+  string remark = 3;
+  int32 scenic_area_id = 4;
+  int32 model_id = 5;
+  int32 car_id = 6;
+  string car_version = 7;
+  File file = 8;
+}
+
+message AddFileConfigReply {
+  uint32 code = 1;
+  string message = 2;
+  CarConfig data = 3;
+}
+
+message AddServerConfigRequest {
+  uint32 type = 1;
+  string remark = 2;
+  int32 scenic_area_id = 3;
+}
+
+message AddServerConfigReply {
+  uint32 code = 1;
+  string message = 2;
+  CarConfig data = 3;
+}
+
+message GetConfigListRequest {
+  string name = 1;
+  int32 scenic_area_id = 2;
+  int32 model_id = 3;
+  int32 car_id = 4;
+  string car_version = 5;
+  int32 page_no = 6;
+  int32 page_size = 7;
+}
+
+message GetConfigListReply {
+  uint32 code = 1;
+  string message = 2;
+  repeated CarConfig data = 3;
+  int32 page_no = 4;
+  int32 page_size = 5;
+  int32 total_page = 6;
+  int32 total_count = 7;
+}
+
+message DeleteConfigRequest {
+  int32 id = 1;
+}
+
+message DeleteConfigReply {
+  uint32 code = 1;
+  string message = 2;
+}
+
+message SendConfigToCarRequest {
+  int32 config_id = 1;
+  int32 scenic_area_id = 2;
+  int32 model_id = 3;
+  repeated int32 car_ids = 4;
+}
+
+message SendConfigToCarReply {
+  message Result {
+    int32 download_id = 1;
+    string errmsg = 2;
+  }
+  uint32 code = 1;
+  string message = 2;
+  map<int32,Result> data = 3;
+}
+
+
+message AddConfigPackRequest {
+  string name = 1;
+  string remark = 2;
+  int32 scenic_area_id = 3;
+  int32 model_id = 4;
+  int32 car_id = 5;
+  string car_version = 6;
+  repeated int32 config_ids = 7;
+}
+
+message AddConfigPackReply {
+  uint32 code = 1;
+  string message = 2;
+  CarConfigPack data = 3;
+}
+
+message GetConfigPackListRequest {
+  string name = 1;
+  int32 scenic_area_id = 2;
+  int32 model_id = 3;
+  string car_version = 4;
+  int32 page_no = 5;
+  int32 page_size = 6;
+}
+
+message GetConfigPackListReply {
+  uint32 code = 1;
+  string message = 2;
+  repeated CarConfigPack data = 3;
+  int32 page_no = 4;
+  int32 page_size = 5;
+  int32 total_page = 6;
+  int32 total_count = 7;
+}
+
+message DeleteConfigPackRequest {
+  uint32 id = 1;
+}
+
+message DeleteConfigPackReply {
+  uint32 code = 1;
+  string message = 2;
+}
+
+message SendConfigPackToCarRequest {
+  int32 config_pack_id = 1;
+  int32 scenic_area_id = 2;
+  int32 model_id = 3;
+  repeated int32 car_ids = 4;
+}
+
+message SendConfigPackToCarReply {
+  uint32 code = 1;
+  string message = 2;
+}
+
+message ScenicAreaCarsModelsRequest {
+  int32 scenic_area_id = 1;
+}
+message ScenicAreaCarsModelsReply {
+  uint32 code = 1;
+  string message = 2;
+  repeated CarsModels data = 3;
+}
+
+message Feedback {
+  int32 id = 1;
+  // 昵称
+  string nickname = 2;
+  // 手机号
+  string phone = 3;
+  // 景区ID
+  int32 scenic_area_id = 4;
+  // 景区名称
+  string scenic_area_name = 5;
+  // 反馈内容
+  string content = 6;
+  // 反馈时间
+  string create_time = 7;
+}
+message ListFeedbackRequest {
+  string nickname = 1;
+  int32 scenic_area_id = 2;
+  int64 start_time = 3;
+  int64 end_time = 4;
+  int32 page_no = 5;
+  int32 page_size = 6;
+}
+message ListFeedbackReply {
+  uint32 code = 1;
+  string message = 2;
+  repeated Feedback data = 3;
+  int32 page_no = 4;
+  int32 page_size = 5;
+  int32 totalPage = 6;
+  int32 totalCount = 7;
+}
+
+message SendMapVersionRequest {
+  // 景区ID
+  int32 scenic_area_id = 1;
+  // 车辆ID
+  repeated int32 car_id = 2;
+  // 型号ID
+  int32 model_id = 3;
+  // 版本号
+  string version = 4;
+}
+message SendMapVersionReply {
+  uint32 code = 1;
+  string message = 2;
+}
+
+// ----------------- 地图快照 -------------------
+message MapVersion {
+  int32 id = 1;
+  // 版本号
+  string version = 2;
+  // 版本名称
+  string name = 3;
+  // 备注内容
+  string remark = 4;
+  // 景区ID
+  int32 scenic_area_id = 5;
+  // 景区名称
+  string scenic_area_name = 6;
+  // 创建时间
+  string create_time = 7;
+  // 修改时间
+  string update_time = 8;
+}
+message CreateMapVersionRequest {
+  // 景区ID
+  int32 scenic_area_id = 1;
+  // 版本名称
+  string name = 2;
+  // 备注内容
+  string remark = 3;
+}
+message CreateMapVersionReply {
+  uint32 code = 1;
+  string message = 2;
+}
+
+message ListMapVersionsRequest {
+  // 景区编号
+  int32 scenic_area_id = 1;
+  // 版本名称
+  string name = 2;
+  int32 page_no = 9;
+  int32 page_size = 10;
+}
+message ListMapVersionsReply {
+  uint32 code = 1;
+  string message = 2;
+  repeated MapVersion data = 3;
+  int32 page_no = 4;
+  int32 page_size = 5;
+  int32 totalPage = 6;
+  int32 totalCount = 7;
+}
+
+
+// ----------------- 车辆监控 -------------------
+message Car {
+  // ID
+  int32 id = 1;
+  // 车辆名称
+  string car_name = 2;
+  // 设备ID
+  string device_id = 3;
+  // 型号
+  int32 model_id = 4;
+  // 型号名称
+  string model_name = 5;
+  // 景区ID
+  int32 scenic_area_id = 6;
+  // 景区名称
+  string scenic_area_name = 7;
+  // 车辆号牌
+  string license_plate = 8;
+  // 可乘坐人数
+  int32 passengers = 9;
+  // 全状态（1-未激活、3-运营中）
+  int32 state = 10;
+  // 运营子状态（1-空闲中、2-预约中、3-租用中、6-调度中）
+  int32 use_state = 11;
+  // 车辆状态（5-运营锁车、9-运营手动、17-运营自动、65-运营故障、6-运维锁车、10-运维手动、18-运维自动、34-运维远程、66-运维故障）
+  int32 driving_state = 12;
+  // 绑定订单号
+  int32 binding_order_id = 13;
+  // 当前位置(gps)
+  string curr_position = 14;
+  // 当前位置(描述)
+  string curr_position_desc = 15;
+  // 当前行驶里程(平均行驶里程)
+  int32 curr_mileage_meter = 16;
+  // 当前使用时长(平均行驶时长)
+  int32 curr_time_mintue = 17;
+  // 累积行驶里程
+  int32 total_mileage_meter = 18;
+  // 累积使用时长
+  int32 total_time_mintue = 19;
+  // 剩余电量
+  int32 power_remaining = 20;
+  // 异常数量
+  int32 error_count = 21;
+  // 当前异常
+  string error_message = 22;
+  // 是否在线（1-在线 -1-离线）
+  int32 is_online = 23;
+  // 更新时间
+  string update_time = 24;
+}
+message ListCarMonitorRequest {
+  // 车辆名称
+  string car_name = 1;
+  // 设备编号
+  string device_id = 2;
+  // 车牌号
+  string license_plate = 3;
+  // 景区ID
+  int32 scenic_area_id = 4;
+  // 型号ID
+  int32 model_id = 5;
+  // 状态（1-未激活、3-运营中）
+  int32 state = 6;
+  // 使用状态（1-空闲中、2-预约中、3-租用中、6-调度中）
+  int32 use_state = 7;
+  // 车辆状态（5-运营锁车、9-运营手动、17-运营自动、65-运营故障、6-运维锁车、10-运维手动、18-运维自动、34-运维远程、66-运维故障）
+  int32 driving_state = 8;
+  // 第几页
+  int32 page_no = 9;
+  int32 page_size = 10;
+}
+message ListCarMonitorReply {
+  uint32 code = 1;
+  string message = 2;
+  repeated Car data = 3;
+  int32 page_no = 4;
+  int32 page_size = 5;
+  int32 totalPage = 6;
+  int32 totalCount = 7;
+}
+
+// ----------------- 订单列表 -------------------
+
+message Order {
+  int32 id = 1;
+  // 订单单号
+  string order_no = 2;
+  // 景区ID
+  int32 scenic_area_id = 4;
+  // 景区名称
+  string scenic_area_name = 5;
+  // 用户ID
+  int32 user_id = 6;
+  // 用户昵称
+  string nickname = 7;
+  // 手机号
+  string phone = 8;
+  // 车辆ID
+  int32 car_id = 9;
+  // 汽车名称
+  string car_name = 10;
+  // 车辆号牌
+  string car_license_plate = 11;
+  // 车辆当前位置
+  string car_position = 12;
+  // 型号ID
+  int32 model_id = 13;
+  // 型号名称
+  string model_name = 14;
+  // 用车时长（秒）
+  float order_time_second = 15;
+  // 行驶里程（米）
+  float order_mileage_meter = 16;
+  // 押金金额（元）
+  float deposit_amount = 17;
+  // 退款金额（元）
+  float refund_amount = 18;
+  // 订单金额（元）
+  float order_amount = 19;
+  // 押金状态(0-无押金、1-待付押金、2-已付押金)
+  int32 deposit_state = 20;
+  // 退款状态(0-无退款 1-待退款 2-已退款)
+  int32 refund_state = 21;
+  // 订单状态(0-待付押金、1-待使用、2-进行中、4-待退费、5-已完成、6-已取消)
+  int32 order_state = 22;
+  // 紧急状态(0-无紧急、1-紧急呼救、2-已取消紧急呼救)
+  int32 emergency_state = 23;
+  // 订单备注
+  string remark = 24;
+  // 用户评分
+  int32 user_score = 25;
+  // 用户评价
+  string user_comment = 26;
+  // 结束时间
+  string finish_time = 27;
+  // 创建时间
+  string create_time = 28;
+  // 更新时间
+  string update_time = 29;
+}
+message ListOrderRequest {
+  // 订单号
+  string order_no = 1;
+  // 用户昵称
+  string nickname = 2;
+  // 联系电话
+  string phone = 3;
+  // 车辆号牌
+  string car_license_plate = 4;
+  // 景区ID
+  int32 scenic_area_id = 5;
+  // 订单状态(-1-全部、0-待付押金、1-待使用、2-进行中、4-待退费、5-已完成、6-已取消)
+  int32 order_state = 6;
+  // 押金状态(-1-全部、0-无押金、1-待付押金、2-已付押金)
+  int32 deposit_state = 7;
+    // 用户评分
+  int32 user_score = 8;
+  // 分页
+  int32 page_no = 9;
+  int32 page_size = 10;
+}
+message ListOrderReply {
+  uint32 code = 1;
+  string message = 2;
+  repeated Order data = 3;
+  int32 page_no = 4;
+  int32 page_size = 5;
+  int32 totalPage = 6;
+  int32 totalCount = 7;
+}
+
+message FinishOrderRequest {
+  // 订单ID
+  int32 order_id = 1;
+}
+message FinishOrderReply {
+  uint32 code = 1;
+  string message = 2;
+}
+
+message CancelOrderRequest {
+  // 订单ID
+  int32 order_id = 1;
+}
+message CancelOrderReply {
+  uint32 code = 1;
+  string message = 2;
+}
+
+message CancelOrderEmergencyRequest {
+  // 订单ID
+  int32 order_id = 1;
+}
+message CancelOrderEmergencyReply {
+  uint32 code = 1;
+  string message = 2;
+}
+
+// ----------------- 用户列表 -------------------
+message WxUser {
+  // ID
+  int32 id = 1;
+  // OpenID
+  string openid = 2;
+  // 昵称
+  string nickname = 3;
+  // 头像
+  string avatar_url = 4;
+  // 手机号
+  string phone = 5;
+  // 景区ID
+  int32 scenic_area_id = 6;
+  // 景区名称
+  string scenic_area_name = 7;
+  // 用户分类（1-正常用户 2-测试用户）
+  int32 user_cls = 8;
+  // 创建时间
+  string create_time = 9;
+}
+message ListUserRequest {
+  // 景区ID
+  int32 scenic_area_id = 1;
+  // 关键词（昵称/手机号）
+  string keywords = 2;
+  // 分页
+  int32 page_no = 3;
+  int32 page_size = 4;
+}
+message ListUserReply {
+  uint32 code = 1;
+  string message = 2;
+  repeated WxUser data = 3;
+  int32 page_no = 4;
+  int32 page_size = 5;
+  int32 totalPage = 6;
+  int32 totalCount = 7;
+}
+
+// ----------------- 园区地图 -------------------
+message ScenicAreaMap {
+  // ID
+  int32 id = 1;
+  // 地图名称
+  string name = 2;
+  // 景区ID
+  int32 scenic_area_id = 3;
+  // 景区名称
+  string scenic_area_name = 4;
+  // 规划使用地图
+  File base_map = 5;
+  // 路由地图
+  File routing_map = 6;
+  // dv使用，降采样
+  File sim_map = 7;
+  // 围栏地图
+  File fence_map = 8;
+  // CarUI地图图层
+  File carui_map = 9;
+  // CarUI地图-东北坐标
+  string carui_ne_coord = 10;
+  // CarUI地图-西南坐标
+  string carui_sw_coord = 11;
+  // 创建时间
+  string create_time = 12;
+  // 更新时间
+  string update_time = 13;
+}
+message CreateScenicAreaMapRequest {
+  // 地图名称
+  string name = 1;
+  // 景区ID
+  int32 scenic_area_id = 2;
+  // 规划使用地图
+  File base_map = 5;
+  // 路由地图
+  File routing_map = 6;
+  // dv使用，降采样
+  File sim_map = 7;
+  // 围栏地图
+  File fence_map = 8;
+}
+message CreateScenicAreaMapReply {
+  uint32 code = 1;
+  string message = 2;
+}
+
+message UpdateScenicAreaMapRequest {
+  // 地图名称
+  string name = 1;
+  // 景区ID
+  int32 scenic_area_id = 2;
+  // 规划使用地图
+  File base_map = 5;
+  // 路由地图
+  File routing_map = 6;
+  // dv使用，降采样
+  File sim_map = 7;
+  // 围栏地图
+  File fence_map = 8;
+  // CarUI地图图层
+  File carui_map = 9;
+  // CarUI地图-东北坐标
+  string carui_ne_coord = 10;
+  // CarUI地图-西南坐标
+  string carui_sw_coord = 11;
+}
+message UpdateScenicAreaMapReply {
+  uint32 code = 1;
+  string message = 2;
+}
+
+message DeleteScenicAreaMapRequest {
+  // 景区ID
+  int32 scenic_area_id = 2;
+}
+message DeleteScenicAreaMapReply {
+  uint32 code = 1;
+  string message = 2;
+}
+
+message ListScenicAreaMapRequest {
+  // 地图名称
+  string name = 1;
+  // 景区ID
+  int32 scenic_area_id = 2;
+  // 开始时间
+  int32 start_time = 3;
+  // 结束时间
+  int32 end_time = 4;
+  // 分页
+  int32 page_no = 5;
+  int32 page_size = 6;
+}
+message ListScenicAreaMapReply {
+  uint32 code = 1;
+  string message = 2;
+  repeated ScenicAreaMap data = 3;
+  int32 page_no = 4;
+  int32 page_size = 5;
+  int32 totalPage = 6;
+  int32 totalCount = 7;
+}
+
+// ----------------- 车辆计费策略 -------------------
+
+message BillingStrategy {
+  int32 id = 1;
+  // 策略名称
+  string name = 2;
+  // 景区ID
+  int32 scenic_area_id = 3;
+  // 景区名称
+  string scenic_area_name = 4;
+  // 型号ID
+  int32 model_id = 5;
+  // 型号名称
+  string model_name = 6;
+  // 主要模式（1-按时间 2-按里程 3-按站点）
+  int32 main_mode = 7;
+  // 起步价(按时)收费价格(单位：元)
+  float start_time_price = 8;
+  // 起步价(按时)计量单位（单位：分钟）
+  int32 start_time_unit = 9;
+  // 时间收费价格(单位：元)
+  float normal_time_price = 10;
+  // 时间计量单位（单位：分钟）
+  int32 normal_time_unit = 11;
+  // 起步价(按里程)收费价格(单位：元)
+  float start_mileage_price = 12;
+  // 起步价(按里程)计量单位（单位：米）
+  int32 start_mileage_unit = 13;
+  // 里程收费价格(单位：元)
+  float normal_mileage_price = 14;
+  // 里程计量单位（单位：米）
+  int32 normal_mileage_unit = 15;
+  // 每天封顶价格（单位：元）
+  float capped_day_price = 16;
+  // 押金金额
+  float depoit_amount = 17;
+  // 创建时间
+  string create_time = 18;
+  // 更新时间
+  string update_time = 19;
+}
+
+message CreateBillingStrategyRequest {
+  // 策略名称
+  string name = 2;
+  // 景区ID
+  int32 scenic_area_id = 3;
+  // 型号ID
+  int32 model_id = 4;
+  // 主要模式（0-按时间 1-按里程）
+  int32 main_mode = 5;
+  // 起步价(按时)收费价格(单位：元)
+  float start_time_price = 6;
+  // 起步价(按时)计量单位（单位：分钟）
+  int32 start_time_unit = 7 [(validate.rules).int32 = {gt:0}];
+  // 时间收费价格(单位：元)
+  float normal_time_price = 8;
+  // 时间计量单位（单位：分钟）
+  int32 normal_time_unit = 9 [(validate.rules).int32 = {gt:0}];
+  // 起步价(按里程)收费价格(单位：元)
+  float start_mileage_price = 10;
+  // 起步价(按里程)计量单位（单位：米）
+  int32 start_mileage_unit = 11;
+  // 里程收费价格(单位：元)
+  float normal_mileage_price = 12;
+  // 里程计量单位（单位：米）
+  int32 normal_mileage_unit = 13;
+  // 押金金额
+  float depoit_amount = 14;
+}
+
+message CreateBillingStrategyReply {
+  uint32 code = 1;
+  string message = 2;
+  int32 data = 3;
+}
+
+message UpdateBillingStrategyRequest {
+  int32 id = 1;
+  // 策略名称
+  string name = 2;
+  // 景区ID
+  int32 scenic_area_id = 3;
+  // 型号ID
+  int32 model_id = 4;
+  // 主要模式（0-按时间 1-按里程）
+  int32 main_mode = 5;
+  // 起步价(按时)收费价格(单位：分)
+  float start_time_price = 6;
+  // 起步价(按时)计量单位（单位：分钟）
+  int32 start_time_unit = 7 [(validate.rules).int32 = {gt:0}];
+  // 时间收费价格(单位：分)
+  float normal_time_price = 8;
+  // 时间计量单位（单位：分钟）
+  int32 normal_time_unit = 9 [(validate.rules).int32 = {gt:0}];
+  // 起步价(按里程)收费价格(单位：分)
+  float start_mileage_price = 10;
+  // 起步价(按里程)计量单位（单位：米）
+  int32 start_mileage_unit = 11;
+  // 里程收费价格(单位：分)
+  float normal_mileage_price = 12;
+  // 里程计量单位（单位：米）
+  int32 normal_mileage_unit = 13;
+  // 每天封顶价格（单位：分）
+  float capped_day_price = 14;
+  // 押金金额
+  float depoit_amount = 15;
+}
+message UpdateBillingStrategyReply {
+  uint32 code = 1;
+  string message = 2;
+}
+
+message DeleteBillingStrategyRequest {
+  // 策略ID
+  int32 id = 1;
+}
+message DeleteBillingStrategyReply {
+  uint32 code = 1;
+  string message = 2;
+}
+
+message GetBillingStrategyListRequest {
+  // 策略名称
+  string name = 1;
+  // 景区ID
+  int32 scenic_area_id = 2;
+  // 分页
+  int32 page_no = 3;
+  int32 page_size = 4;
+}
+message GetBillingStrategyListReply {
+  uint32 code = 1;
+  string message = 2;
+  // 策略列表
+  repeated BillingStrategy data = 3;
+  int32 page_no = 4;
+  int32 page_size = 5;
+  int32 totalPage = 6;
+  int32 totalCount = 7;
+}
+
+// ----------------- 支付流水 -------------------
+
+message PayTxLog {
+  // 流水号
+  string tx_id = 1;
+  // 订单号
+  string order_no = 2;
+  // 景区ID
+  int32 scenic_area_id = 3;
+  // 景区名称
+  string scenic_area_name = 4;
+  // 类型（收入/支出）
+  int32 tx_type = 5;
+  // 渠道（1-微信支付 2-微信分账）
+  int32 tx_channel = 6;
+  // 对方账户
+  string tx_account = 7;
+  // 对方账户名称
+  string tx_account_name = 8;
+  // 金额（元）
+  string tx_amount = 9;
+  // 备注
+  string remark = 10;
+  // 结束时间
+  string create_time = 11;
+}
+
+message GetPayTxBillListRequest {
+  // 支付流水号
+  string tx_id = 1;
+  // 订单号
+  string order_no = 2;
+  // 景区ID
+  int32 scenic_area_id = 3;
+  // 账号名称
+  string account_name = 4;
+  // 交易类型(0-支出 1-收入)
+  int32 tx_type = 5;
+  // 开始时间
+  int32 start_time = 7;
+  // 结束时间
+  int32 end_time = 8;
+  // 分页
+  int32 page_no = 9;
+  int32 page_size = 10;
+}
+
+message GetPayTxBillListReply {
+  uint32 code = 1;
+  string message = 2;
+  repeated PayTxLog data = 3;
+  int32 page_no = 4;
+  int32 page_size = 5;
+  int32 totalPage = 6;
+  int32 totalCount = 7;
+}
+
+message GetProfitTxBillListRequest {
+  // 支付流水号
+  string tx_id = 1;
+  // 订单号
+  string order_no = 2;
+  // 景区ID
+  int32 scenic_area_id = 3;
+  // 账号名称
+  string account_name = 4;
+  // 交易类型(0-支出 1-收入)
+  int32 tx_type = 5;
+  // 开始时间
+  int32 start_time = 7;
+  // 结束时间
+  int32 end_time = 8;
+  // 分页
+  int32 page_no = 9;
+  int32 page_size = 10;
+}
+
+message GetProfitTxBillListReply {
+  uint32 code = 1;
+  string message = 2;
+  repeated PayTxLog data = 3;
+  int32 page_no = 4;
+  int32 page_size = 5;
+  int32 totalPage = 6;
+  int32 totalCount = 7;
+}
+
+// ----------------- 文件上传 -------------------
+
+// UploadFileRequest
+message UploadFileRequest {
+  enum Type {
+    // 未知
+    Unknown0 = 0;
+    // 图片
+    Image = 1;
+    // 音频
+    Audio = 2;
+    // 音频
+    Video = 3;
+    // Protobuf文件
+    Protobuf = 4;
+    // Bin文件
+    Bin = 5;
+  }
+
+  enum Category {
+    // 未知
+    Unknown1 = 0;
+    // POI点
+    POI = 1;
+    // 停车点
+    ParkingSpot = 2;
+    // 地图文件
+    HDMap = 3;
+  }
+
+  // 景区ID
+  int32 scenicAreaID = 1;
+  // 文件类型(1-图片、2-音频、3-视频、4-Pb文件、5-Bin文件)
+  Type fileType = 2;
+  // 文件分类（1-POI点、2-停车点、3-地图文件）
+  Category fileCategory = 3;
+  // MimeType（选填）
+  string mimeType = 4;
+  // 文件后缀
+  string fileSuffix = 5;
+  // 文件数据
+  bytes fileData = 6;
+}
+
+message File {
+  // ID
+  int32 id = 1;
+  // URL
+  string url = 2;
+}
+
+message UploadFileReply {
+  uint32 code = 1;
+  string message = 2;
+  // 文件
+  File file = 3;
+}
+
+// ----------------- POI -------------------
+
+message POI {
+  enum Type {
+    // 未知
+    Unknown = 0;
+    // 停车点（还车点）
+    ParkingSpot = 1;
+    // 景点
+    TouristSpots = 2;
+    // 厕所
+    Toilet = 3;
+    // 商铺
+    Shop = 4;
+    // 出入口
+    EntranceAndExit = 5;
+    // 公交站点
+    BusStop = 6;
+  }
+
+  // ID
+  int32 id = 1;
+  // POI 名称
+  string name = 2;
+  // POI 分类
+  Type category = 3;
+  // 景区ID
+  int32 scenicAreaID = 4;
+  // 景区名称
+  string scenicAreaName = 5;
+  // 经度
+  double longitude = 6;
+  // 纬度
+  double latitude = 7;
+  // 介绍文本
+  string introText = 8;
+  // 图集
+  repeated File images = 9;
+  // 语音播报
+  File introAudio = 10;
+  // 视频
+  File introVideo = 11;
+  // 播报半径
+  int32 broadcast_radius = 12;
+  // 停车半径
+  int32 parking_radius = 13;
+  // 景区经度
+  double scenic_area_longitude = 14;
+  // 景区纬度
+  double scenic_area_latitude = 15;
+  // POI层级（如：0,1）
+  int32 level = 16;
+  // 停车朝向
+  double stop_heading = 17;
+  // 是否yokee项目
+  bool is_yokee = 18;
+  // 停车点ID
+  int32 yokee_stop_id = 19;
+  // 停车点名称
+  string yokee_stop_name = 20;
+}
+
+message CreatePoiRequest {
+  // 名称
+  string name = 1;
+  // POI分类(1-还车点 2-景点 3-厕所 4-商铺 5-出入口 6-公交站点)
+  POI.Type category = 2;
+  // 景区ID
+  int32 scenicAreaID = 3;
+  // 经度（百度坐标系， 经纬度和utm-xy二选一，优先utm-xy坐标）
+  double longitude = 4;
+  // 纬度
+  double latitude = 5;
+  // utm-x（UTM坐标系， 经纬度和utm-xy二选一，优先utm-xy坐标）
+  double utm_x = 6;
+  // utm-y
+  double utm_y = 7;
+  // 简介文本
+  string intro_text = 8;
+  // 图片集
+  repeated File images = 9;
+  // 语音播报
+  File intro_audio = 10;
+  // 视频
+  File intro_video = 11;
+  // 播报半径
+  int32 broadcast_radius = 12;
+  // POI层级（如：0,1）
+  int32 level = 13;
+  // 停车朝向
+  double stop_heading = 14;
+  // 是否yokee项目
+  bool is_yokee = 15;
+  // 停车点ID
+  int32 yokee_stop_id = 16;
+  // 停车点名称
+  string yokee_stop_name = 17;
+  // 站点ID
+  int32 yokee_station_id = 18;
+  // 站点名称
+  string yokee_station_name = 19;
+}
+message CreatePoiReply {
+  uint32 code = 2;
+  string message = 3;
+}
+
+message UpdatePoiRequest {
+  // ID
+  int32 id = 1;
+  // POI名称
+  string name = 2;
+  // POI分类(1-还车点 2-景点 3-厕所 4-商铺 5-出入口 6-公交站点)
+  POI.Type category = 3;
+  // 景区ID
+  int32 scenicAreaID = 4;
+  // 经度（百度坐标系， 经纬度和utm-xy二选一，优先utm-xy坐标）
+  double longitude = 5;
+  // 纬度
+  double latitude = 6;
+  // utm-x（UTM坐标系， 经纬度和utm-xy二选一，优先utm-xy坐标）
+  double utm_x = 7;
+  // utm-y
+  double utm_y = 8;
+  // 介绍文本
+  string introText = 9;
+  // 图集
+  repeated File images = 10;
+  // 语音播报
+  File introAudio = 11;
+  // 视频
+  File introVideo = 12;
+  // 播报半径
+  int32 broadcast_radius = 13;
+  // POI层级（如：0,1）
+  int32 level = 14;
+  // 停车朝向
+  double stop_heading = 15;
+  // 是否yokee项目
+  bool is_yokee = 16;
+  // 停车点ID
+  int32 yokee_stop_id = 17;
+  // 停车点名称
+  string yokee_stop_name = 18;
+  // 站点ID
+  int32 yokee_station_id = 19;
+  // 站点名称
+  string yokee_station_name = 20;
+}
+message UpdatePoiReply {
+  uint32 code = 1;
+  string message = 2;
+}
+
+message DeletePoiRequest {
+  int32 id = 1; // ID
+}
+message DeletePoiReply {
+  uint32 code = 2;
+  string message = 3;
+}
+
+message ListPoiRequest {
+  // 名称
+  string name = 1;
+  // POI分类(1-还车点 2-景点 3-厕所 4-商铺 5-出入口 6-公交站点)
+  POI.Type category = 2;
+  // 景区名称
+  int32 scenicAreaID = 3;
+  // 经度
+  double longitude = 4;
+  // 纬度
+  double latitude = 5;
+  // 分页
+  int32 page_no = 6;
+  int32 page_size = 7;
+}
+message ListPoiReply {
+  uint32 code = 1;
+  string message = 2;
+  // POI 点列表
+  repeated POI data = 3;
+  int32 page_no = 4;
+  int32 page_size = 5;
+  int32 totalPage = 6;
+  int32 totalCount = 7;
+}
+
+// ----------------- 车辆操作日志 -------------------
+
+message CarOperateLog {
+  int32 id = 1;
+  // 景区ID
+  int32 scenic_area_id = 2;
+  // 客户端（用户端、运维端、后台）
+  string client = 3;
+  // 操作人
+  string user = 4;
+  // 操作IP
+  string ip = 5;
+  // 操作动作
+  string operate_action = 6;
+  // 操作结果
+  string operate_result = 7;
+  // 设备ID
+  string device_id = 8;
+  // 车辆ID
+  int32 car_id = 9;
+  // 车辆经度
+  optional double car_longitude = 10;
+  // 车辆纬度
+  optional double car_latitude = 11;
+  // 车辆里程
+  optional double car_mileage = 12;
+  // 车辆速度
+  optional double car_speed = 13;
+  // 车辆电量
+  optional double car_power = 14;
+  // 车辆状态
+  optional string car_status = 15;
+  // 创建时间
+  string create_time = 16;
+}
+
+message ListCarOperateLogRequest {
+  int32 car_id = 1;
+  // 景区
+  int32 scenic_area_id = 2;
+  // 用户
+  string user = 3;
+  // IP
+  string ip = 4;
+  // 开始时间
+  int32 start_time = 5;
+  // 结束时间
+  int32 end_time = 6;
+  // 备注
+  string remark = 7;
+  // 分页
+  int32 page_no = 8;
+  int32 page_size = 9;
+}
+
+message ListCarOperateLogReply {
+  uint32 code = 1;
+  string message = 2;
+  // 停车点点列表
+  repeated CarOperateLog data = 3;
+  int32 page_no = 4;
+  int32 page_size = 5;
+  int32 totalPage = 6;
+  int32 totalCount = 7;
+}
+
+// ----------------- 分润方管理 -------------------
+message CreateProfitReceiverRequest {
+  // 景区ID
+  int32 scenic_area_id = 1;
+  // 接收方类型(1-商户ID,2-个人openid)
+  int32 receiver_type = 2;
+  // 接收方账号
+  string receiver_account = 3;
+  // 接收方姓名
+  string receiver_name = 4;
+  // 手机号
+  string phone = 5;
+  // 分润比例
+  float sharing_ratio = 6;
+}
+message CreateProfitReceiverReply {
+  uint32 code = 1;
+  string message = 2;
+}
+
+message UpdateProfitReceiverRequest {
+  int32 id = 1 [
+    (google.api.field_behavior) = REQUIRED,
+    (validate.rules).int32 = {gte : 1}
+  ];
+  // 景区ID
+  int32 scenic_area_id = 2;
+  // 接收方类型(1-商户ID,2-个人openid)
+  int32 receiver_type = 3;
+  // 接收方账号
+  string receiver_account = 4;
+  // 接收方姓名
+  string receiver_name = 5;
+  // 手机号
+  string phone = 6;
+  // 分润比例
+  float sharing_ratio = 7;
+}
+message UpdateProfitReceiverReply {
+  uint32 code = 1;
+  string message = 2;
+}
+
+message DeleteProfitReceiverRequest { int32 id = 1; }
+message DeleteProfitReceiverReply {
+  uint32 code = 1;
+  string message = 2;
+}
+
+message ProfitReceiver {
+  int32 id = 1;
+  // 景区ID
+  int32 scenic_area_id = 2;
+  // 景区名称
+  string scenic_area_name = 3;
+  // 接收方类型(1-商户ID,2-个人openid)
+  int32 receiver_type = 4;
+  // 接收方账号
+  string receiver_account = 5;
+  // 接收方姓名
+  string receiver_name = 6;
+  // 手机号
+  string phone = 7;
+  // 分润比例
+  float sharing_ratio = 8;
+  // 创建时间
+  string create_time = 9;
+  // 更新时间
+  string update_time = 10;
+}
+message GetProfitReceiverListRequest {
+  string receiver_name = 1;
+  int32 scenic_area_id = 2;
+  int32 page_no = 3;
+  int32 page_size = 4;
+}
+message GetProfitReceiverListReply {
+  uint32 code = 1;
+  string message = 2;
+  repeated ProfitReceiver data = 3;
+  int32 page_no = 4;
+  int32 page_size = 5;
+  int32 totalPage = 6;
+  int32 totalCount = 7;
+}
+
+// 返回信息
+message Reply {
+  uint32 code = 1;
+  string message = 2;
+}
+
+// ----------------- 景区管理 -------------------
+message ScenicArea {
+  // 景区id
+  int32 id = 1;
+  // 景区编号
+  string code = 2;
+  // 景区名称
+  string name = 3;
+  // 景区地址
+  string address = 4;
+  // 负责人
+  string manager = 5;
+  // 联系电话
+  string phone = 6;
+  // 景区状态
+  int32 status = 7;
+  // 经度（百度坐标系）
+  double longitude = 8;
+  // 纬度（百度坐标系）
+  double latitude = 9;
+  // 时区
+  int32 timezone = 10;
+  // 子商户ID
+  string mch_id = 11;
+  // 子商户名称
+  string mch_name = 12;
+  // 是否yokee项目（为true时，yokee相关字段才有用）
+  bool is_yokee = 13;
+  // appId
+  string yokee_app_id = 14;
+  // appKey
+  string yokee_app_key = 15;
+  // 公司ID
+  int32 yokee_org_id = 16;
+  // 公司名称
+  string yokee_org_name = 17;
+  // 站点ID
+  int32 yokee_station_id = 18;
+  // 站点名称
+  string yokee_station_name = 19;
+  // 创建时间
+  string create_time = 21;
+  // 更新时间
+  string update_time = 22;
+}
+
+message ListScenicAreaRequest {
+  string search_name = 1;
+  int32 page_no = 2;
+  int32 page_size = 3;
+}
+message ListScenicAreaReply {
+  uint32 code = 1;
+  string message = 2;
+  repeated ScenicArea data = 3;
+  int32 page_no = 4;
+  int32 page_size = 5;
+  int32 totalPage = 6;
+  int32 totalCount = 7;
+}
+
+message GetScenicAreaRequest {
+  // 景区id
+  int32 id = 1;
+}
+message GetScenicAreaReply {
+  uint32 code = 1;
+  string message = 2;
+  ScenicArea info = 3;
+}
+
+message CreateScenicAreaRequest {
+  // 景区编号
+  string code = 2;
+  // 景区名称
+  string name = 3;
+  // 景区地址
+  string address = 4;
+  // 负责人
+  string manager = 5;
+  // 联系电话
+  string phone = 6;
+  // 经度（百度坐标系）
+  double longitude = 7;
+  // 纬度（百度坐标系）
+  double latitude = 8;
+  // 时区
+  int32 timezone = 9;
+  // 子商户ID
+  string mch_id = 10;
+  // 子商户名称
+  string mch_name = 11;
+  // 是否yokee项目（为true时，yokee相关字段才有用）
+  bool is_yokee = 12;
+  // appId
+  string yokee_app_id = 13;
+  // appKey
+  string yokee_app_key = 14;
+  // 公司ID
+  int32 yokee_org_id = 15;
+  // 公司名称
+  string yokee_org_name = 16;
+  // 站点ID
+  int32 yokee_station_id = 17;
+  // 站点名称
+  string yokee_station_name = 18;
+}
+message CreateScenicAreaReply {
+  uint32 code = 1;
+  string message = 2;
+  ScenicArea info = 3;
+}
+
+message UpdateScenicAreaRequest {
+  int32 id = 1;
+  // 景区编号
+  string code = 2;
+  // 景区名称
+  string name = 3;
+  // 景区地址
+  string address = 4;
+  // 负责人
+  string manager = 5;
+  // 联系电话
+  string phone = 6;
+  // 经度（百度坐标系）
+  double longitude = 7;
+  // 纬度（百度坐标系）
+  double latitude = 8;
+  // 时区
+  int32 timezone = 9;
+  // 子商户ID
+  string mch_id = 10;
+  // 子商户名称
+  string mch_name = 11;
+  // 是否yokee项目（为true时，yokee相关字段才有用）
+  bool is_yokee = 12;
+  // appId
+  string yokee_app_id = 13;
+  // appKey
+  string yokee_app_key = 14;
+  // 公司ID
+  int32 yokee_org_id = 15;
+  // 公司名称
+  string yokee_org_name = 16;
+  // 站点ID
+  int32 yokee_station_id = 17;
+  // 站点名称
+  string yokee_station_name = 18;
+}
+message UpdateScenicAreaReply {
+  uint32 code = 1;
+  string message = 2;
+  ScenicArea info = 3;
+}
+
+message DeleteScenicAreaRequest {
+    int32 id = 1;
+}
+message DeleteScenicAreaReply {
+  uint32 code = 1;
+  string message = 2;
+}
+
+// ----------------- 账号管理 -------------------
+
+message Account {
+  // ID
+  int32 id = 1;
+  // 账户名称
+  string name = 2;
+  // 账号
+  string account = 4;
+  // 密码
+  string password = 5;
+  // 角色ID
+  int32 role_id = 6;
+  // 角色名称
+  string role_name = 7;
+  // 景区ID
+  int32 scenic_area_id = 8;
+  // 景区名称
+  string scenic_area_name = 9;
+  // 是否超管
+  bool is_super = 10;
+  // 权限码
+  repeated string access_codes = 11;
+  // 创建时间
+  string create_time = 12;
+  // 更新时间
+  string update_time = 13;
+}
+
+message CreateAccountRequest {
+  // 名称
+  string name = 2;
+  // 账号
+  string account = 4;
+  // 密码
+  string password = 5;
+  // 角色ID
+  int32 role_id = 6;
+  // 景区ID
+  int32 scenic_area_id = 8;
+  // 是否平台管理员
+  // Deprecated: 是否平台管理员
+  bool is_super = 9;
+  // 是否平台管理员
+  bool is_platform = 10;
+}
+
+message CreateAccountReply {
+  uint32 code = 1;
+  string message = 2;
+  Account info = 3;
+}
+
+message ListAccountRequest {
+  // 名称
+  string name = 1;
+  // 账号
+  string account = 2;
+  // 角色
+  int32 role_id = 3;
+  // 景区
+  int32 scenic_area_id = 4;
+  // 分页
+  int32 page_no = 5;
+  int32 page_size = 6;
+}
+message ListAccountReply {
+  uint32 code = 1;
+  string message = 2;
+  repeated Account data = 3;
+  int32 page_no = 4;
+  int32 page_size = 5;
+  int32 totalPage = 6;
+  int32 totalCount = 7;
+}
+
+message UpdateAccountRequest {
+  // ID
+  int32 id = 1;
+  // 账户名称
+  string name = 2;
+  // 角色ID
+  int32 role_id = 6;
+  // 景区ID
+  int32 scenic_area_id = 8;
+  // 是否超管
+  bool is_super = 9;
+}
+
+message UpdateAccountReply {
+  uint32 code = 1;
+  string message = 2;
+}
+
+message UpdateAccountPasswordRequest {
+  // ID
+  int32 id = 1;
+  // 密码
+  string password = 5;
+}
+message UpdateAccountPasswordReply {
+  uint32 code = 1;
+  string message = 2;
+}
+
+
+message DeleteAccountRequest {
+  // ID
+  int32 id = 1;
+}
+message DeleteAccountReply {
+  uint32 code = 1;
+  string message = 2;
+}
+
+
+message GetAccountRequest { 
+  int32 id = 1; 
+}
+message GetAccountReply {
+  uint32 code = 1;
+  string message = 2;
+  Account info = 3;
+}
+
+message UpdatePasswordRequest {
+  string password_old = 1;
+  string password_new = 2;
+}
+message UpdatePasswordReply {
+  uint32 code = 1;
+  string message = 2;
+}
+
+// ----------------- 角色管理 -------------------
+message Role {
+  int32 id = 1;
+  string name = 2;
+  repeated Access accesses = 3;
+  string create_time = 4;
+  string update_time = 5;
+}
+
+message ListRoleRequest {
+  string search_name = 1;
+  int32 page_no = 2;
+  int32 page_size = 3;
+}
+message ListRoleReply {
+  repeated Role data = 1;
+  int32 page_no = 2;
+  int32 page_size = 3;
+  int32 totalPage = 4;
+  int32 totalCount = 5;
+}
+
+message GetRoleRequest {
+  int32 id = 1;
+}
+message GetRoleReply {
+  uint32 code = 1;
+  string message = 2;
+  Role info = 3;
+}
+
+message CreateRoleRequest {
+  string name = 1;
+}
+message CreateRoleReply {
+  uint32 code = 1;
+  string message = 2;
+  Role info = 3;
+}
+
+message UpdateRoleRequest {
+  int32 id = 1;
+  string name = 2;
+}
+message UpdateRoleReply {
+  uint32 code = 1;
+  string message = 2;
+}
+
+message DeleteRoleRequest { 
+  int32 id = 1; 
+}
+message DeleteRoleReply { 
+  uint32 code = 1;
+  string message = 2;
+}
+
+message UpdateRoleAccessRequest {
+  int32 id = 1;
+  repeated int32 access_ids = 2;
+}
+message UpdateRoleAccessReply {
+  uint32 code = 1;
+  string message = 3;
+}
+
+// ----------------- 权限管理 -------------------
+// 权限规则
+message Access {
+  int32 id = 1;
+  string name = 2;
+  int32 pid = 3;
+  string url = 5;
+}
+
+
+message SystemAccessReply {
+  message Auth {
+    int32 id = 1;
+    string name = 2;
+    string code = 3;
+    string url = 4;
+    repeated Auth subs = 5;
+  }
+  
+  uint32 code = 1;
+  string message = 2;
+  repeated Auth auths = 4;
+}
+
+// 登陆
+message LoginRequest {
+  string account = 1;
+  string password = 2;
+}
+
+message LoginReply {
+  message Data {
+    int32 id = 1;
+    string name = 2;
+    string account = 3;
+    int32 role_id = 4;
+    string role_name = 5;
+    int32 scenic_area_id = 6;
+    string scenic_area_name = 7;
+    string token = 8;
+    bool is_super = 9;
+    repeated string access_codes = 10;
+  }
+
+  uint32 code = 1;
+  string message = 2;
+  Data data = 3;
+}
+
+message LogoutReply {
+  uint32 code = 1;
+  string message = 2;
+}
+
+// 定义Sub消息类型
+message Sub {
+  int32 id = 1;
+  string name = 2;
+  string code = 3;
+  string url = 4;
+}
+
+// 定义主消息类型，其中包含一个Sub类型的数组
+message Main {
+  int32 id = 1;
+  string name = 2;
+  string code = 3;
+  string url = 4;
+  repeated Sub sub = 5;
+}
+
+// 获取左侧菜单栏
+message MenuListReply {
+  repeated Main list = 1;
+  uint32 code = 2;
+  string message = 3;
+}
+
+// 车辆型号
+message CarsModels {
+  // 主键ID
+  int32 id = 1;         
+  // 型号名称
+  string model_name = 2; 
+  // 型号名称（中文）
+  string model_remark = 3; 
+  // 分组数量
+  int32 group_count = 4;
+  // 车辆描述文件（.pb.txt）[可选]
+  File vehicle_desc_file = 5;
+}
+
+message ListCarsModelsRequest {
+  string search_name = 1;
+  int32 page_no = 2;
+  int32 page_size = 4;
+}
+message ListCarsModelsReply {
+  uint32 code = 1;
+  string message = 2;
+  repeated CarsModels data = 3;
+  int32 page_no = 4;
+  int32 page_size = 5;
+  int32 totalPage = 6;
+  int32 totalCount = 7;
+}
+
+message CreateCarsModelsRequest { 
+  // 型号名称
+  string model_name = 1; 
+  // 型号名称（中文）
+  string model_remark = 2;
+  // 车辆描述文件（.pb.txt）[可选]
+  File vehicle_desc_file = 3;
+}
+message UpdateCarsModelsRequest {
+  int32 id = 1;
+  // 型号名称
+  string model_name = 2;
+  // 型号名称（中文）
+  string model_remark = 3; 
+  // 车辆描述文件（.pb.txt）[可选]
+  File vehicle_desc_file = 4;
+}
+message DeleteCarsModelsRequest { 
+  int32 id = 1; 
+}
+
+message CarsModelsReply {
+  uint32 code = 1;
+  string message = 2;
+  CarsModels info = 3;
+}
+message GetCarsModelsInfoRequest { int32 id = 1; }
+// 车辆型号分组
+message CarsModelsGroups {
+  int32 id = 1;
+  // 型号ID
+  int32 model_id = 2;
+  // 分组名称
+  string group_name = 3;
+  // 分组备注
+  string group_remark = 4;
+  // 数量
+  int32 count = 5;
+}
+message GetCarsModelsGroupsListRequest {
+  int32 model_id = 1;
+  string search_name = 2;
+  int32 page_no = 3;
+  int32 page_size = 4;
+}
+message CarsModelsGroupsListReply {
+  repeated CarsModelsGroups data = 1;
+  int32 page_no = 2;
+  int32 page_size = 3;
+  int32 totalPage = 4;
+  int32 totalCount = 5;
+}
+message CarsModelsGroupsReply {
+  CarsModelsGroups info = 1;
+  uint32 code = 2;
+  string message = 3;
+}
+
+message GetCarsModelsGroupsInfoRequest { int32 id = 1; }
+
+message CreateCarsModelsGroupsRequest {
+  // ID
+  int32 id = 1;
+  // 分组名称(英文)
+  string group_name = 2;
+  // 分组备注
+  string group_remark = 3;
+  // 型号ID
+  int32 model_id = 4;
+}
+message UpdateCarsModelsGroupsRequest {
+  // ID
+  int32 id = 1;
+  // 分组名称
+  string group_name = 2;
+  // 分组备注
+  string group_remark = 3;
+}
+message DeleteCarsModelsGroupsRequest { int32 id = 1; }
+
+// ----------------- 型号参数 -------------------
+message CarsModelsParams {
+  int32 id = 1;
+  // 型号ID
+  int32 model_id = 2;
+  // 分组ID
+  int32 group_id = 3;
+  // 参数描述
+  string param_remark = 4;
+  // 参数名称
+  string param_name = 5;
+  // 参数类型(int,double,string)
+  string param_type = 6;
+  // 取值范围
+  string value_range = 7;
+  // 创建时间
+  string create_time = 8;
+  // 更新时间
+  string update_time = 9;
+}
+
+message GetCarsModelsParamsListRequest {
+  int32 group_id = 1;
+  string search_name = 2;
+  int32 page_no = 3;
+  int32 page_size = 4;
+}
+message GetCarsModelsParamsListReply {
+  uint32 code = 1;
+  string message = 2;
+  repeated CarsModelsParams data = 3;
+  int32 page_no = 4;
+  int32 page_size = 5;
+  int32 totalPage = 6;
+  int32 totalCount = 7;
+}
+
+message GetCarsModelsParamsInfoRequest { int32 id = 1; }
+message GetCarsModelsParamsInfoReply {
+  uint32 code = 1;
+  string message = 2;
+  CarsModelsParams data = 3;
+}
+
+message CreateCarsModelsParamsRequest {
+  // 分组ID
+  int32 group_id = 3;
+  // 参数描述
+  string param_remark = 4;
+  // 参数名称
+  string param_name = 5;
+  // 参数类型(int,double,string)
+  string param_type = 6;
+  // 取值范围
+  string value_range = 7;
+}
+message CreateCarsModelsParamsReply {
+  uint32 code = 1;
+  string message = 2;
+}
+
+message UpdateCarsModelsParamsRequest {
+  int32 id = 1;
+  // 参数描述
+  string param_remark = 4;
+  // 参数名称
+  string param_name = 5;
+  // 参数类型(int,double,string)
+  string param_type = 6;
+  // 取值范围
+  string value_range = 7;
+}
+message UpdateCarsModelsParamsReply {
+  uint32 code = 1;
+  string message = 2;
+}
+
+message DeleteCarsModelsParamsRequest { int32 id = 1; }
+message DeleteCarsModelsParamsReply {
+  uint32 code = 1;
+  string message = 2;
+}
+
+// 车辆
+message ListCarsRequest {
+  string car_name = 1;
+  string device_id = 2;
+  string license_plate = 3;
+  int32 scenic_area_id = 4;
+  int32 model_id = 5;
+  // 全状态（1-未激活、3-运营中）
+  int32 status = 6;
+  // 运营子状态（1-空闲中、2-预约中、3-租用中、6-调度中）
+  int32 use_status = 7;
+  int32 page_no = 8;
+  int32 page_size = 9;
+}
+message Cars {
+  int32 id = 1;
+  string device_id = 2;
+  string activate_code = 3;
+  string car_name = 4;
+  int32 scenic_area_id = 5;
+  string scenic_area_name = 6 [ (google.api.field_behavior) = OUTPUT_ONLY ];
+  int32 model_id = 7;
+  string model_name = 8 [ (google.api.field_behavior) = OUTPUT_ONLY ];
+  string image = 9;
+  int32 power_threshold = 10;
+  string license_plate = 11;
+  // 总座位数
+  int32 passengers = 12;
+  // 保留座位数
+  int32 reserved_seats = 13;
+  string produce_time = 14;
+  // 用户二维码
+  string qrcode_user = 15 [ (google.api.field_behavior) = OUTPUT_ONLY ];
+  // 运维二维码
+  string qrcode_admin = 16 [ (google.api.field_behavior) = OUTPUT_ONLY ];
+  // 全状态（1-未激活、3-运营中）
+  int32 state = 17 [ (google.api.field_behavior) = OUTPUT_ONLY ];
+  // 运营子状态（1-空闲中、2-预约中、3-租用中、6-调度中）
+  int32 use_state = 18 [ (google.api.field_behavior) = OUTPUT_ONLY ];
+  // 激活时间
+  string register_time = 19 [ (google.api.field_behavior) = OUTPUT_ONLY ];
+  string create_time = 20 [ (google.api.field_behavior) = OUTPUT_ONLY ];
+  string update_time = 21 [ (google.api.field_behavior) = OUTPUT_ONLY ];
+  // 是否yokee项目
+  bool is_yokee = 22;
+  // yokee车辆ID
+  int32 yokee_vehicle_id = 23;
+  // yokee车辆名称
+  string yokee_vehicle_name = 24;
+}
+message ListCarsReply {
+  repeated Cars data = 1;
+  int32 page_no = 2;
+  int32 page_size = 3;
+  int32 totalPage = 4;
+  int32 totalCount = 5;
+}
+message CarsReply {
+  Cars info = 1;
+  uint32 code = 2;
+  string message = 3;
+}
+message CarsRequest { 
+  int32 id = 1; 
+}
+
+// ----------------- 运维管理 -------------------
+message OperationUser {
+  int32 id = 1;
+  string username = 2;
+  string phone = 3;
+  string openid = 4;
+  string nickname = 5;
+  string avatar_url = 6;
+  repeated int32 scenic_area_ids = 7;
+  repeated string scenic_area_names = 8;
+  string create_time = 9;
+  string update_time = 10;
+}
+
+message ListOperationUserRequest {
+  int32 scenic_area_id = 1;
+  string username = 2;
+  string phone = 3;
+  int32 page_no = 4;
+  int32 page_size = 5;
+}
+message ListOperationUserReply {
+  uint32 code = 1;
+  string message = 2;
+  repeated OperationUser data = 3;
+  int32 page_no = 4;
+  int32 page_size = 5;
+  int32 totalPage = 6;
+  int32 totalCount = 7;
+}
+
+message GetOperationUserRequest { 
+  int32 id = 1; 
+}
+message GetOperationUserReply {
+  uint32 code = 1;
+  string message = 2;
+  OperationUser info = 3;
+}
+
+message CreateOperationUserRequest {
+  // Deprecated 使用username代替
+  string name = 1; 
+  string username = 2;
+  string phone = 3;
+  string password = 4;
+  repeated int32 scenic_area_ids = 5;
+}
+message CreateOperationUserReply {
+  uint32 code = 1;
+  string message = 2;
+  OperationUser info = 3;
+}
+
+message UpdateOperationUserRequest { 
+  int32 id = 1;
+  // Deprecated 使用username代替
+  string name = 2; 
+  string username = 3;
+  string phone = 4;
+  repeated int32 scenic_area_ids = 5;
+}
+message UpdateOperationUserReply {
+  uint32 code = 1;
+  string message = 2;
+  OperationUser info = 3;
+}
+
+message UpdateOperationUserPasswordRequest { 
+  int32 id = 1;
+  string password = 2;
+}
+message UpdateOperationUserPasswordReply {
+  uint32 code = 1;
+  string message = 2;
+}
+
+message DeleteOperationUserRequest { 
+  int32 id = 1;
+}
+message DeleteOperationUserReply {
+  uint32 code = 1;
+  string message = 2;
+}
+
+message GetSystemLogsRequest {
+  // 账号
+  string user = 1;
+  // ip
+  string clientIp = 2;
+  // 景区
+  string scenicArea = 3;
+  // 备注
+  string remark = 4;
+  // 开始时间
+  int32 startTime = 5;
+  // 结束时间
+  int32 endTime = 6;
+  // Login-登录日志 ""-所有操作日志
+  string action = 7;
+  // 第几页
+  int32 page_no = 8;
+  int32 page_size = 9;
+}
+
+message SystemLog {
+  int32 id = 1;
+  // 时间戳
+  int32 timestamp = 2;
+  // 账号
+  string user = 4;
+  // 景区
+  string scenicArea = 5;
+  // IP
+  string clientIp = 6;
+  // 登录类型
+  string loginType = 7;
+  // 日志内容
+  string content = 8;
+  // 状态
+  string status = 9;
+  // 备注
+  string remark = 10;
+}
+
+message GetSystemLogsReply {
+  uint32 code = 1;
+  string message = 2;
+  int32 page_no = 3;
+  int32 page_size = 4;
+  int32 totalPage = 5;
+  int32 totalCount = 6;
+  repeated SystemLog list = 7;
+}
+
+message GetSystemConfigsRequest {
+  // 分组名称（base-基础设置 pay-支付设置）
+  string group_name = 1;
+}
+
+message GetSystemConfigsReply {
+  uint32 code = 1;
+  string message = 2;
+  // 键值对
+  map<string, string> configs = 3;
+}
+
+message UpdateSystemConfigsRequest {
+  // 分组名称（base-基础设置 pay-支付设置）
+  string group_name = 1;
+  // 键值对
+  map<string, string> configs = 2;
+}
+
+message UpdateSystemConfigsReply {
+  uint32 code = 1;
+  string message = 2;
+}

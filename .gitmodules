@@ -1,0 +1,6 @@
+[submodule "protos/grauto/ipark7"]
+	path = protos/grauto/ipark7
+	url = /Users/jianbo/workspace/grandrace/ipark7/.git
+[submodule "protos/grauto/ipark10"]
+	path = protos/grauto/ipark10
+	url = /Users/jianbo/workspace/grandrace/ipark10/.git

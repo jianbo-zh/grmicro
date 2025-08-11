@@ -1,0 +1,12 @@
+syntax = "proto2";
+
+package common.iproto;
+option go_package = "git.grandrace.cn/iproto/ipark/v3/parkdata;parkdata";
+
+message POIReportIds {
+  message POIReportSL {
+    optional int32 id = 1;
+    optional double dis = 2;
+  }
+  repeated POIReportSL pois = 1;
+};

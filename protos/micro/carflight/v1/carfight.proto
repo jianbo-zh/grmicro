@@ -1,0 +1,225 @@
+syntax = "proto3";
+
+package jiuyouzx.carflight.v1;
+option go_package = "grmicro/pkg/pb/micro/carflight/v1;carflightV1";
+
+import "google/protobuf/empty.proto";
+import "google/protobuf/timestamp.proto";
+import "zzz/v1/poi.proto";
+import "zzz/v1/coord.proto";
+
+service CarFlight {
+    rpc CreateFlight(CreateFlightRequest) returns (Flight);
+    rpc StartFlight(StartFlightRequest) returns (google.protobuf.Empty);
+    rpc EndFlight(EndFlightRequest) returns (google.protobuf.Empty);
+    rpc TempParking(TempParkingRequest) returns (google.protobuf.Empty);
+    rpc KeepDriving(KeepDrivingRequest) returns (google.protobuf.Empty);
+    rpc ArrivalStop(ArrivalStopRequest) returns (google.protobuf.Empty);
+    rpc GotoNextStop(GotoNextStopRequest) returns (google.protobuf.Empty);
+
+    rpc GetFlight(GetFlightRequest) returns (Flight);
+    // 班次到站预估
+    rpc GetFlightEstimate(GetFlightEstimateRequest) returns (FlightEstimate);
+    rpc GetOptionalFlights(GetOptionalFlightsRequest) returns (GetOptionalFlightsReply);
+    rpc GetFlightPath(GetFlightPathRequest) returns (GetFlightPathReply);
+    rpc GetRoutePath(GetRoutePathRequest) returns (GetRoutePathReply);
+    rpc UpdateFlightBooking(UpdateFlightBookingRequest) returns (google.protobuf.Empty);
+    rpc UpdateFlightCoord(UpdateFlightCoordRequest) returns (google.protobuf.Empty);
+
+    // 获取九识车辆详情
+    rpc GetYokeeCarDetail(GetYokeeCarDetailRequest) returns (GetYokeeCarDetailReply);
+    rpc UpdateFlightSeatTable(UpdateFlightSeatTableRequest) returns (UpdateFlightSeatTableReply);
+}
+
+message UpdateFlightSeatTableRequest {
+    int32 flight_id = 1; // 班次ID
+    string device_id = 2; // 设备ID
+    repeated bool seat_table = 3; // 座位占用信息，例如: [true, false, true] 表示1号座位占用，2号座位未占用，3号座位占用
+    int32 change_seat_num = 4; // 变更座位数（大于0 表示增加占座数量 小于0表示减少占座数量）
+}
+
+message UpdateFlightSeatTableReply {
+    repeated bool seat_table = 1;
+}
+
+message GetFlightEstimateRequest {
+    int32 flight_id = 1;
+    // int32 arrival_stop_id = 2;
+    int32 arrival_stop_index = 3;
+}
+
+message Stop {
+    int32 id = 1;
+    string name = 2;
+    double lon_wgs84 = 3;
+    double lat_wgs84 = 4;
+    double lon_gcj02 = 5;
+    double lat_gcj02 = 6;
+}
+message Goal {
+    int32 stop_id = 1;
+    string stop_name = 2;
+    int32 goal_index = 3;
+}
+message GetYokeeCarDetailRequest {
+    string vehicle_name = 1;
+}
+message GetYokeeCarDetailReply {
+    int32     id = 1;
+    string    name = 2;
+    string    number = 3;
+    string    vin = 4;
+    int32     station_id = 5;
+    string    station_name = 6;
+    string    business_status = 7;
+    string    business_status_name = 8;
+    string    model = 9;
+    double    box_volume = 10;
+    string    box_size = 11;
+    double    weight = 12;
+    string    vehicle_size = 13;
+    double    no_load_endurance = 14;
+    double    full_load_endurance = 15;
+    double    max_speed = 16;
+    repeated  Stop stops = 17;
+    double    lon_wgs84 = 18;
+    double    lat_wgs84 = 19;
+    double    lon_gcj02 = 20;
+    double    lat_gcj02 = 21;
+    bool      online = 22;
+    bool      battery_charging = 23;
+    double    battery_power = 24;
+    int64     dispatch_id = 25;
+    int32     current_goal_index = 26;
+    repeated  Goal goals = 27;
+}
+
+message UpdateFlightBookingRequest {
+    int32 flight_id = 1;
+    int32 start_stop_index = 2;
+    int32 end_stop_index = 3;
+    int32 change_ticket_count = 4;
+}
+
+message GetFlightRequest {
+    int32 flight_id = 1;
+}
+
+message GetRoutePathRequest {
+    int32 route_id = 1;
+}
+message GetRoutePathReply {
+    int32 route_id = 1;
+    repeated jiuyouzx.zzz.v1.Poi0 stops = 4;
+    repeated jiuyouzx.zzz.v1.CoordPath paths = 5;
+}
+
+message FlightEstimate {
+    Flight flight = 1;
+    int32 start_stop_id = 2;
+    int32 start_stop_index = 3;
+    int32 end_stop_id = 4;
+    int32 end_stop_index = 5;
+    int32 remaining_duration = 6;
+    float remaining_mileage = 7;
+    int32 remaining_stops = 8;
+    int32 seat_table_occupied_seats = 9;
+}
+
+message GetOptionalFlightsRequest {
+    int32 scenic_area_id = 1;
+	int32 start_stop_id = 2;
+	int32 end_stop_id = 3;
+	int32 ticket_count = 4;
+}
+message GetOptionalFlightsReply {
+    repeated FlightEstimate flight_estimates = 1;
+}
+
+message GetFlightPathRequest {
+    int32 flight_id = 1;
+}
+message GetFlightPathReply {
+    int32 flight_id = 1;
+    int32 route_id = 2;
+    int32 curr_stop_id = 3;
+    repeated jiuyouzx.zzz.v1.Poi0 stops = 4;
+    repeated jiuyouzx.zzz.v1.CoordPath paths = 5;
+}
+
+message FlightStock {
+    message StopStock {
+        int32 stop_id = 1;
+        int32 sales = 2;
+        int32 ups =3;
+        int32 downs = 4;
+    }
+    int32 sales_seats = 1;
+    repeated StopStock stop_stocks = 2;
+}
+
+message Flight {
+    int32 id = 1;
+    string flight_no = 2;
+    int32 car_id = 3;
+    string car_name = 4;
+    jiuyouzx.zzz.v1.Coord car_coord = 5;
+    string device_id = 6;
+    int32 route_id = 7;
+    string route_name = 8;
+    int32 seats_num = 9;
+    int32 state = 10;
+    int32 curr_stop_id = 11;
+    int32 curr_stop_index = 12;
+    repeated int32 stop_ids = 13;
+    repeated int32 pass_ids = 14;
+    string remark = 15;
+    int32 yokee_task_id = 16;
+    FlightStock stock = 17;
+    google.protobuf.Timestamp create_time = 18;
+    google.protobuf.Timestamp departure_time = 19;
+    google.protobuf.Timestamp finish_time = 20;
+}
+
+message CreateFlightRequest {
+    string device_id = 1;
+    int32 route_id = 2;
+}
+
+message StartFlightRequest {
+    string device_id = 1;
+    int32 flight_id = 2;
+}
+
+message EndFlightRequest {
+    string device_id = 1;
+    int32 flight_id = 2;
+}
+
+message TempParkingRequest {
+    string device_id = 1;
+}
+
+message KeepDrivingRequest {
+    string device_id = 1;
+    int32 flight_id = 2;
+}
+
+message ArrivalStopRequest {
+    string device_id = 1;
+    int32 flight_id = 2;
+    int32 stop_id = 3;
+    int32 stop_index = 4;
+}
+
+message GotoNextStopRequest {
+    string device_id = 1;
+    int32 flight_id = 2;
+    int32 stop_id = 3;
+    int32 stop_index = 4;
+}
+
+message UpdateFlightCoordRequest {
+    int32 flight_id = 2;
+    jiuyouzx.zzz.v1.Coord coord = 4;
+}

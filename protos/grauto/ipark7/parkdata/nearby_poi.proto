@@ -1,0 +1,12 @@
+syntax = "proto2";
+
+package apollo.communication;
+option go_package = "parkdata/v2;v2";
+
+message POIReportIds {
+  message POIReportSL {
+    optional int32 id = 1;
+    optional double dis = 2;
+  }
+  repeated POIReportSL pois = 1;
+};

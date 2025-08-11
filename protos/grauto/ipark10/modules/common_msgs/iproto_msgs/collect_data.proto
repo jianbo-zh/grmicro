@@ -1,0 +1,130 @@
+syntax = "proto2";
+
+package common.iproto;
+option go_package = "git.grandrace.cn/iproto/ipark/v3/parkdata;parkdata";
+import "modules/common_msgs/iproto_msgs/header.proto";
+
+// 算法端使用
+message AdapterManagerConf {
+  message Aggregation {
+    // 仅支持"Count", "Sum", "Distribution", "LastValue", "AllValue"
+    // 默认为"LastValue(更新数据时，会把之前的数据全部清除，包括本次未更新的数据)"
+    // AllValue会保存周期内所有数据，同时更新到导出器进行导出
+    enum AggregationType {
+      Count = 0;
+      Sum = 1;
+      Distribution = 2;
+      LastValue = 3;
+      AllValue = 4;
+    }
+    optional AggregationType type = 1 [default = LastValue];
+    message BucketBoundary {
+      repeated double boundaries = 1;
+    }
+    // 默认为空{}
+    optional BucketBoundary bucket = 2;
+  }
+  message Measure {
+    // 仅支持"Int64", "Double", "String"
+    // 默认为"Double"
+    enum MeasureType {
+      Int64 = 0;
+      Double = 1;
+      String = 2;
+      Bytes = 3;
+    }
+    optional MeasureType type = 1 [default = Double];
+    optional string name = 2;
+    optional string description = 3;
+    optional string units = 4;
+  }
+  message ExportConf {
+    // 受公共库采集导出频率限制,
+    // 导出频率最高为10hz[100ms]，为0时则指定为事件，立即更新并导出
+    optional uint64 interval_ms = 1 [default = 0];
+    // 允许导出次数，为0时则指定为允许一直导出
+    optional uint64 export_times = 2 [default = 0];
+    // 缓存机制默认不开启
+    optional bool cache_enable = 3 [default = false];
+    optional common.iproto.SendTo send_to = 4;
+    optional bool resend_enable = 5 [default = false];
+  }
+  message ViewDescription {
+    optional string description = 1;
+    // measure.name默认为name##Measure
+    optional Measure measure = 2;
+    optional Aggregation aggregation = 3;
+
+    // column数量被我们的公共库限定为1, column.name默认为name##Column
+    message Column {
+      optional string name = 1;
+    }
+    optional Column column = 4;
+  }
+  message AdapterConf {
+    // 采集项名字
+    optional string name = 1;
+    // view的详细概况
+    optional ViewDescription view = 2;
+    repeated ExportConf export_conf = 3;
+  }
+  repeated AdapterConf adapters = 1;
+}
+// end 算法端使用
+
+message CollectData {
+  // 包含指标发送出来的时间，来自apollo的哪个模块等信息
+  optional string module_name = 1;  // 数据来源模块
+  optional string name = 2;         // 这是指标的名字
+  optional string des = 3;          // 这是指标的描述
+  // 这是指标数据更新时间，精度到ns
+  optional uint64 uuid = 4;
+
+  message MeasureValue {
+    oneof measure_type {
+      int64 int64_value = 1;
+      double double_value = 2;
+      string string_value = 3;
+      bytes bytes_value = 4;
+    }
+  }
+  // 指标的数据形式为键值对，value可以是int，double，string中的任意类型
+  map<string, MeasureValue> data = 5;
+  // 以下为指标的统计，用于数据的统计和展示页面的直方图绘制
+  repeated double boundaries = 6;                // 直方图的刻度划分
+  optional int64 count = 7;                      // 数据总量，计次
+  optional double mean = 8;                      // 数据的均值
+  optional double sum_of_squared_deviation = 9;  // 数据的平差和
+  optional double min = 10;                      // 数据的最小值
+  optional double max = 11;                      // 数据的最大值
+  repeated int64 counts = 12;                    // 数据的直方图分布
+  // example:
+  // boundaries: 0 10 50 100
+  // 记录数据: 2 7 9 30 56 201 78 29 3 66
+  // count:10
+  // counts: 0   4    2     3      1
+  //        <0 0-10 10-50 50-100 >100
+}
+
+message CollectDataReply {
+  // 回复
+  required uint64 uuid = 1;
+  // 算法端使用
+  optional string module_name = 2;
+  // end 算法端使用
+}
+
+// 算法端使用
+message StatsReq {
+  optional bool need_res = 1;
+  optional CollectData data = 2;
+  repeated common.iproto.SendTo send_to = 3;
+}
+
+// end 算法端使用
+
+message ResendMeasures {
+  optional bool ok = 1 [default = false];
+  repeated string measures = 2;
+  optional common.iproto.SendTo from = 3;
+}

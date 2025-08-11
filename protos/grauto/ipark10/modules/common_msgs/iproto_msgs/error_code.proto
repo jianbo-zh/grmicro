@@ -1,0 +1,169 @@
+syntax = "proto2";
+
+package common.iproto;
+option go_package = "git.grandrace.cn/iproto/ipark/v3/common;common";
+
+// 错误码定义规范
+// 公共错误，值范围：1-999
+// S4_开头的表示服务端返回的错误信息，值范围为：1000-9999
+// D5_开头的表示智驾系统返回的错误，值范围为：10000-99999
+enum ErrCode {
+  // 成功，无错误
+  OK = 0;
+
+  /**
+   * 公共错误 [1-999]
+   */
+  // 未知错误
+  UNKNOWN_ERROR = 1;
+  // 参数错误
+  PARAM_ERROR = 2;
+  CONNECTION_ERROR = 3;
+  PROTO_SERIALIZE_ERROR = 4;
+  PROTO_PARSE_ERROR = 5;
+  SET_PROTO_TO_FILE_ERROR = 6;
+  GET_PROTO_FROM_FILE_ERROR = 7;
+  COORDINATE_TF_ERROR = 8;
+  FILE_NOT_EXIST = 9;
+  FILE_LOCK_ERROR = 10;
+  METADATA_ERROR = 11;
+  // 数据未找到
+  NOT_FOUND = 12;
+  // 断言失败
+  TYPE_ASSERT_FAILED = 13;
+  //超时
+  TIME_OUT = 14;
+
+  /**
+   * 服务器错误 [1000-9999]
+   */
+  // [1000-1999]用户相关
+  // 用户令牌缺失
+  S4_TOKEN_MISSING = 1000;
+  // 用户令牌不可用
+  S4_TOKEN_INVALID = 1001;
+  // 用户令牌已过期
+  S4_TOKEN_EXPIRED = 1002;
+  // 用户无权限
+  S4_USER_NO_AUTH = 1003;
+  // 用户不存在
+  S4_USER_NOT_FOUND = 1004;
+  // 用户密码错误
+  S4_USER_PASSWD_WRONG = 1005;
+
+  // [2000-2999]订单相关
+  // 订单未找到
+  S4_ORDER_NOT_FOUND = 2000;
+  // 订单状态异常
+  S4_ORDER_STATE_ERROR = 2001;
+
+  // [3000-3999]车辆相关
+  // 车辆离线
+  S4_CAR_OFFLINE = 3000;
+  // 车辆指标未找到
+  S4_CAR_MEASURE_NOT_FOUND = 3001;
+  // 车辆不支持切换类型
+  S4_CAR_NOT_SUPPORT_TYPE = 3002;
+  // 车辆电量低
+  S4_CAR_LOW_POWER = 3003;
+  // 车辆激活码错误
+  S4_CAR_ACTIVATE_CODE_WRONG = 3004;
+  // 激活码已使用过了
+  S4_CAR_ACTIVATE_CODE_USED = 3005;
+  // 车辆正在调度
+  S4_CAR_IS_DISPATCHING = 3006;
+  // 车辆不在运营状态
+  S4_CAR_NOT_IN_OPERATION = 3007;
+  // 车辆不在运维状态
+  S4_CAR_NOT_IN_MAINTENANCE = 3008;
+  // 车辆POI点不可达
+  S4_CAR_POI_UNREACHABLE = 3009;
+  // 车辆未停稳
+  S4_CAR_NOT_STOPPED = 3010;
+  // 车辆未上锁
+  S4_CAR_UNLOCKED = 3011;
+  // 车辆处于急停状态
+  S4_CAR_ESTOPPED = 3012;
+  // 车辆坐标未知
+  S4_CAR_COORD_UNKNOWN = 3013;
+  // 车辆不支持自动驾驶
+  S4_CAR_NOT_SUPPORT_AUTO = 3014;
+  // 车辆不在道路内
+  S4_CAR_NOT_IN_ROAD = 3015;
+
+  /**
+   * 智驾端错误 [10000-99999]
+   */
+  // GRPC 10000-10999
+  GRPC_CLIENT_UNREGISTED = 10000;
+  // CMD_ACTIVATE_CAR 11000-11999
+  // CMD_VEHICLE_CHANGE_STATE 12000-12999
+  FSM_SWITCH_ERR = 12000;
+  FSM_SWITCH_ERR_VEHICLE_NOT_CHANGE = 12001;
+  FSM_SWITCH_ERR_VEHICLE_CHANGEED = 12002;
+  // CMD_RETURN_CAR 13000-13999
+  RETURN_CAR_NOT_SUPPORT = 13000;
+  RETURN_CAR_NOT_STANDSTILL = 13001;
+  RETURN_CAR_TOO_FAR = 13002;
+  // CMD_CHANGE_END_POINT 14000-14999
+  ROUTING_SEARCH_ERR = 14000;
+  ROUTING_PATH_PRASE_ERR = 14001;
+  ROUTING_START_POINT_ERR = 14002;
+  ROUTING_END_POINT_ERR = 14003;
+  ROUTING_POINT_LATLON_ERROR = 14004;
+  // CMD_UPDATE_MAP_VERSION 15000-15999
+  // CMD_GET_MAP_VERSION 16000-16999
+  // CMD_UPDATE_CAR_CONFIG 17000-17999
+  // CMD_SEND_SOS 18000-18999
+  // CMD_FUNCTION_SWITCH 19000-19999
+  FUNCTION_SWITCH_REQ_FAIL = 19000;
+  // CMD_SELF_CHECKING 20000-20999
+  SELF_CHECKING_FAIL = 20000;
+  // CMD_ROUTING_REQ 21000-21100
+  // routing 请求没有 start
+  ROUTING_REQUEST_NOT_HAVE_START_POINT = 21000;
+  // routing 请求没有 heading
+  ROUTING_REQUEST_NOT_HAVE_HEADING = 21001;
+  // routing 请求没有 type
+  ROUITNG_REQUEST_NOT_HAVE_TYPE = 21002;
+  // routing 请求 type 与实际场景不同
+  ROUTING_REQUEST_TYPE_ERROR = 21003;
+  // routing 起点距离车辆当前位置过远
+  ROUTING_REQUEST_START_POINT_OUT_OT_RANGE = 21004;
+  // routing 终点没在地图上
+  ROUTING_REQUEST_END_POINT_NOT_IN_MAP = 21005;
+  // routing 没有可达路径
+  ROUTING_REQUEST_SEARCH_FAILED = 21006;
+  // routing 没有起点
+  ROUTING_REQUEST_NOT_HAVE_END_POINT = 21007;
+  // routing 没有heading
+  //
+  // CMD_CAR_DISPATCH 21100-21200
+  // 调度命令没有起点终点
+  CAR_DISPATCH_NOT_HAVE_POINT = 21100;
+  // 当前车辆非锁车状态
+  CAR_DISPATCH_VEHICLE_NOT_IN_LOCK = 21101;
+  // 当前调度指令没有路径
+  CAR_DISPATCH_ROUTING_NOT_HAVE_PATH = 21102;
+  // 当前调度指令的type与预期不符合
+  CAR_DISPATCH_TYPE_UNKOWN = 21103;
+  // 调度发布路径失败
+  CAR_DISPATCH_PUBLISH_ROUTING_RESPONSE_FAILED = 21104;
+  // EVENT_RESEND_MEASURES
+  // EVENT_UPDATE_UOC_DATA
+  // EVENT_RESTART
+  // EVENT_IGNORE_ALARM
+  //主动安全蠕行功能 21200-21300
+  FUNCTION_GUARDIAN_CRAWING = 21200;
+  // OTA功能 21300-21400
+  OTA_REQUEST_FAIL = 21300;
+}
+
+message StatusPb {
+  // 错误码
+  optional ErrCode error_code = 1 [default = OK];
+  // 错误描述
+  optional string msg = 2;
+  // 调试信息
+  optional string detail = 3;
+}

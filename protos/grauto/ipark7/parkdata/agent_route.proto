@@ -1,0 +1,62 @@
+syntax = "proto3";
+package agent.route;
+option go_package = "parkdata/v2;v2";
+
+import "parkdata/header.proto";
+service AgentInteraction {
+// send a poi
+rpc SendPOI (POIRequest) returns (POIReply) {}
+// rpc play audio
+rpc PlayAudio (AudioRequest) returns (AudioPlayReply) {}
+// 改变生命周期
+rpc ChangeLifeCycle(AgentLifeCycleMsg)returns (ReplyMsg){}
+
+}
+
+// POIRequest Body
+message POIRequest {
+    apollo.communication.Header header = 1;
+    double latitude = 2;
+    double longitude = 3;
+    string ok_audio_file = 4;
+    string error_audio_file= 5;
+    int64 poi_id =6;
+}
+
+// AudioRequest Body
+message AudioRequest {
+    apollo.communication.Header header = 1;
+    string audio_file_url = 2;
+    string captions=3;
+}
+// desc: 生命周期枚举
+enum AgentLifeCycle {
+    UNKNOWN = 0;
+    STARTING = 1;
+    LISTENING = 2;
+    LISTENED = 3;
+    SLEEPING = 4;
+    STOP = 5;
+
+}
+//当前生命周期
+message AgentLifeCycleMsg{
+    apollo.communication.Header header = 1;
+    AgentLifeCycle CycleStatus = 2;
+}
+
+message ReplyMsg {
+    bool result = 1;
+}
+
+// poi response result
+message POIReply {
+
+    bool result = 1;
+
+}
+
+// audio response result
+message AudioPlayReply {
+    bool result = 1;
+}

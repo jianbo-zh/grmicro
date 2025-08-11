@@ -1,0 +1,38 @@
+
+syntax = "proto3";
+
+package jiuyouzx.wxnotify.v1;
+option go_package = "grmicro/pkg/pb/portal/wxnotify/v1;wxnotifyV1";
+
+import "google/api/annotations.proto";
+
+service Notify {
+  rpc WxNotify (WxNotifyRequest) returns (WxNotifyReply) {
+      option (google.api.http) = {
+          post : "/payment/wxnotify",
+          body : "*",
+      };
+  }
+}
+
+message WxNotifyRequest {
+  message EncryptedResource {  
+    string original_type = 1;  
+    string algorithm = 2;  
+    string ciphertext = 3;  
+    string associated_data = 4;  
+    string nonce = 5;  
+  }
+
+  string id = 1;  
+  string create_time = 2;  
+  string resource_type = 3;  
+  string event_type = 4;  
+  string summary = 5;  
+  EncryptedResource resource = 6;
+}
+
+message WxNotifyReply {
+  string code = 1;
+  string message = 2;
+}

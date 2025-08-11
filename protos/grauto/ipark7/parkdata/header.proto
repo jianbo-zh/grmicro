@@ -1,0 +1,49 @@
+syntax = "proto2";
+
+package apollo.communication;
+option go_package = "parkdata/v2;v2";
+
+import "parkdata/error_code.proto";
+
+message Header {
+
+  // 发送方系统名称,
+  enum SysName {
+    // CarUI
+    CARUI = 0;
+    // 管理后台
+    ADMIN = 1;
+    // 用户小程序端
+    USER = 2;
+    // 运维小程序端
+    DEVOPS = 3;
+    // 后端系统
+    SERVER = 4;
+    // 车端
+    VEHICLE = 5;
+    // 用户APP端
+    USER_APP = 6;
+    // 调度中心
+    DISPATCH_CENTER = 7;
+    // Agent
+    AGENT = 8;
+  }
+
+  // 时间戳
+  optional double timestamp_sec = 1;
+
+  // 每转发到一个节点，信息增加
+  repeated SysName from_system = 2;
+
+  // 接收方系统名称
+  optional SysName to_system = 3;
+
+  // 唯一序列号，使用系统名+userid+时间戳(ns)做sha1 hash
+  optional string trace_id = 4;
+
+  // uuid ns时间戳
+  optional uint64 uuid = 5;
+
+  // 消息状态, 请求不带该信息，回复必须带
+  optional StatusPb status = 8;
+}

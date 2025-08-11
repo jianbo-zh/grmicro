@@ -1,0 +1,215 @@
+syntax = "proto3";
+
+package jiuyouzx.cardispatch.v1;
+option go_package = "grmicro/pkg/pb/micro/cardispatch/v1;cardispatchV1";
+
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/empty.proto";
+
+// 调度服务
+service Dispatch {
+  rpc CheckCarSchedulability(CheckCarSchedulabilityRequest) returns (CheckCarSchedulabilityReply);
+  rpc CheckCarReachability(CheckCarReachabilityRequest) returns (CheckCarReachabilityReply);
+  rpc StartScheTask(StartScheTaskRequest) returns (ScheTask);
+  rpc PauseScheTask(PauseScheTaskRequest) returns (google.protobuf.Empty);
+  rpc PauseScheTaskTemp(PauseScheTaskTempRequest) returns (google.protobuf.Empty);
+  rpc RestartScheTask(RestartScheTaskRequest) returns (google.protobuf.Empty);
+  rpc GetScheTask(GetScheTaskRequest) returns (ScheTask);
+  rpc GetLastScheTask(GetLastScheTaskRequest) returns (ScheTask);
+  rpc GetScheTaskEvents(GetScheTaskEventsRequest) returns (GetScheTaskEventsReply);
+  rpc CancelScheTask(CancelScheTaskRequest) returns (google.protobuf.Empty);
+  rpc FinishScheTask(FinishScheTaskRequest) returns (google.protobuf.Empty);
+  
+  // 通知释放使用权
+  rpc ReleaseUseRightsNotify(ReleaseUseRightsNotifyRequest) returns (google.protobuf.Empty);
+}
+
+message ReleaseUseRightsNotifyRequest {
+  bytes param = 1;
+  string reason = 2;
+}
+
+message CheckCarSchedulabilityRequest {
+  int32 car_id = 1;
+  ScheMode sche_mode = 5;
+}
+message CheckCarSchedulabilityReply {
+  message Data {
+    bool Enable         = 1;
+    bool CarOnline      = 2;
+    bool CarEstopOk     = 3;
+    bool CarState       = 4;
+    bool CarPower       = 5;
+    bool CarCoord       = 6;
+    bool CarAutoSupport = 7;
+    bool CarInRoad      = 8;
+  }
+  Data data = 3;
+}
+
+message EndPoint {
+  uint32 id = 1;
+  double lon = 2;
+  double lat = 3;
+}
+
+message PointWgs84 {
+  double lon = 2;
+  double lat = 3;
+}
+
+// 地图路径
+message MapPath {
+  message Segement {
+    repeated PointWgs84 point = 1;
+  }
+
+  repeated Segement segement = 1;
+}
+
+message CheckCarReachabilityRequest {
+  int32 car_id = 1;
+  // 终点目的地
+  EndPoint end_point = 2;
+  // 是否绕障
+  bool is_around_obstacles = 3;
+
+}
+message CheckCarReachabilityReply {
+  message Data {
+    // 可达路径
+    repeated MapPath path = 3;
+  }
+
+  Data data = 3;
+}
+
+enum ScheMode {
+  ScheMode_Unknown = 0; // 未知
+  ScheMode_UserFreeScheduling = 1;     // 【用户】自由调度
+  ScheMode_OpsAttractionCustomers = 2; // 【运营】揽客模式
+  ScheMode_OpsDeploymentVehicles = 3;  // 【运营】部署模式
+}
+
+message ScheArgs {
+  enum LoadLimit {
+    LoadLimit_None = 0; // 无限制
+    LoadLimit_NoLoadDispatch = 1; // 无负载调度
+    LoadLimit_HaveLoadDispatch = 2; // 有负载调度
+  }
+  enum AroundObstacles {
+    AroundObstacles_No = 0; // 不绕障
+    AroundObstacles_Yes = 1; // 绕障
+  }
+  enum EndLockState {
+    EndLockState_Unknown = 0; // 未知
+    EndLockState_OperationLock = 5; // 运营锁车
+    EndLockState_MaintainLock = 6; // 运维锁车
+  }
+  // 负载限制
+  LoadLimit load_limit = 1;
+  // 是否绕障
+  AroundObstacles around_obstacles = 2;
+  // 结束锁车态
+  EndLockState end_lock_state = 3;
+}
+
+message ScheTask {
+  // 调度ID
+  int32 id = 1;
+  // 调度名称
+  string name = 2;
+  // 车辆ID
+  int32 car_id = 3;
+  // 车辆设备ID
+  string device_id = 4;
+  // 终点目的地
+  EndPoint end_point = 5;
+  // 调度模式（1-自由调度 2-揽客模式）
+  ScheMode sche_mode = 6;
+  // 调度参数
+  ScheArgs sche_args = 7;
+  // 调度状态（1-初始化 2-调度中 3-已暂停 5-停滞不前 6-已完成 7-已取消 8-系统终止 9-异常状态）
+  int32 state = 8;
+  // 异常状态（1-无异常 2-离线 3-道路外 4-有载人或物 5-驾驶状态异常 6-紧急制动中）
+  int32 abnormal_state = 9;
+  // 执行路径
+  MapPath path = 10;
+  // 备注
+  string remark = 11;
+  // 开始时间
+  google.protobuf.Timestamp start_time = 12;
+  // 结束时间
+  google.protobuf.Timestamp end_time = 13;
+}
+
+message StartScheTaskRequest {
+  // 车辆ID
+  int32 car_id = 1;
+  // 终点目的地
+  EndPoint end_point = 3;
+  // 道路索引
+  int32 path_index = 4;
+  // 调度模式（1-自由调度 2-揽客模式）
+  ScheMode sche_mode = 5;
+  // 调度参数
+  ScheArgs sche_args = 6;
+  // 调度备注
+  string remark = 7;
+}
+
+message PauseScheTaskRequest {
+  int32 car_id = 1;
+}
+
+message PauseScheTaskTempRequest {
+  int32 car_id = 1;
+  // 暂停时长（单位：纳秒）
+  int64 pause_duration = 3;
+}
+
+message RestartScheTaskRequest {
+  int32 car_id = 1;
+}
+
+message GetScheTaskRequest {
+  int32 car_id = 1;
+  int32 sche_task_id = 2;
+}
+
+message GetLastScheTaskRequest {
+  int32 car_id = 1;
+}
+
+message ScheEvent {
+  int32 id = 1;
+  int32 sche_task_id = 2;
+  int32 scenic_area_id = 3;
+  int32 car_id = 4;
+  int32 sche_state = 5;
+  int32 sche_abnormal_state = 6;
+  repeated int32 image_ids = 7;
+  double lon_wgs84 = 8;
+  double lat_wgs84 = 9;
+  string remark = 10;
+  google.protobuf.Timestamp create_time = 11;
+}
+
+message GetScheTaskEventsRequest {
+  int32 scenic_area_id = 1;
+  int32 car_id = 2;
+  int32 sche_task_id = 3;
+  int32 page_size = 5;
+  int32 last_event_id = 6; // 最后事件ID（用于分页）
+}
+message GetScheTaskEventsReply {
+  repeated ScheEvent events = 1;
+}
+
+message CancelScheTaskRequest {
+  int32 car_id = 1;
+}
+
+message FinishScheTaskRequest {
+  int32 car_id = 1;
+}
